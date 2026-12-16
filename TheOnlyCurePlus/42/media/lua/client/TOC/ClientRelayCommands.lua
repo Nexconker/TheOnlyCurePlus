@@ -71,8 +71,8 @@ function ClientRelayCommands.ReceiveZombieCrawler(args)
         local list = getCell():getZombieList()
         for i = 0, list:size() - 1 do
             local z = list:get(i)
-            if z and z:getOnlineID() == args.zombieID and not z:isCrawling() then
-                z:toggleCrawling()
+            if z and z:getOnlineID() == args.zombieID then
+                require("TOC/Plus/ZombieCrawl").Make(z)                -- 3.3.11
                 return
             end
         end

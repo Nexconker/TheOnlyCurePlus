@@ -148,7 +148,9 @@ end
 -- con ellas el modelo recortado dejaba el miembro vacío ("brazo invisible con camisa").
 local BL = ItemBodyLocation
 local LEG_COVER = { BL.PANTS, BL.PANTS_EXTRA, BL.BOILERSUIT, BL.FULL_SUIT, BL.FULL_SUIT_HEAD, BL.BATH_ROBE, BL.FULL_ROBE }
-local ARM_COVER = { BL.JERSEY, BL.JACKET_SUIT, BL.JACKET, BL.JACKET_DOWN, BL.SWEATER, BL.SWEATER_HAT, BL.JACKET_BULKY, BL.JACKET_HAT,
+-- 3.3.10 (Workshop, judesg): fuera JERSEY: la camiseta de fútbol es de manga corta (malla hasta el hombro) y con el
+-- modelo alternativo el antebrazo de la prótesis quedaba invisible
+local ARM_COVER = { BL.JACKET_SUIT, BL.JACKET, BL.JACKET_DOWN, BL.SWEATER, BL.SWEATER_HAT, BL.JACKET_BULKY, BL.JACKET_HAT,
                     BL.JACKET_HAT_BULKY, BL.BOILERSUIT, BL.FULL_SUIT_HEAD, BL.FULL_SUIT, BL.BATH_ROBE, BL.FULL_ROBE }
 
 local function tocId(name) return ItemBodyLocation.get(ResourceLocation.of(name)) end

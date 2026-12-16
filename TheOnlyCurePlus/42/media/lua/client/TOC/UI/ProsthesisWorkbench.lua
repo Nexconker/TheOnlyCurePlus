@@ -170,11 +170,30 @@ function TOC_ProsthesisWorkbench:selected(list)
     return row and row.item or nil
 end
 
+---3.3.11 (Workshop, Wizol: "attaching the prosthetic legs don't work in workbench"): el banco enseñaba las piernas pero
+---ningún botón las ponía. El primero pone la base o la pierna: la de la última lista tocada.
+function TOC_ProsthesisWorkbench:fitTarget()
+    local b, l = self:selected(self.bases), self:selected(self.legs)
+    if self.lastList == self.legs then return l or b end
+    return b or l
+end
+
+---Pieza puesta que se quitaría: pierna si es la última lista tocada; si no, cabezal, base o pierna
+function TOC_ProsthesisWorkbench:removeTarget()
+    local b, h, l = self:selected(self.bases), self:selected(self.heads), self:selected(self.legs)
+    local order = self.lastList == self.legs and { l } or { h or false, b or false, l }
+    for i = 1, 3 do
+        local it = order[i]
+        if it and wornBy(self.player, it) then return it end
+    end
+    return nil
+end
+
 function TOC_ProsthesisWorkbench:updateButtons()
-    local b, h = self:selected(self.bases), self:selected(self.heads)
-    self.btnFitBase:setEnable(b ~= nil and not wornBy(self.player, b))
+    local f, h = self:fitTarget(), self:selected(self.heads)
+    self.btnFitBase:setEnable(f ~= nil and not wornBy(self.player, f))
     self.btnMountHead:setEnable(h ~= nil and not wornBy(self.player, h))
-    self.btnRemove:setEnable((b ~= nil and wornBy(self.player, b)) or (h ~= nil and wornBy(self.player, h)))
+    self.btnRemove:setEnable(self:removeTarget() ~= nil)
     self.btnPaint:setEnable(Paint.IsPaintable(self:paintTarget()))
 end
 
@@ -184,8 +203,8 @@ local function queueWear(player, item)
 end
 
 function TOC_ProsthesisWorkbench:onFitBase()
-    local b = self:selected(self.bases)
-    if b then queueWear(self.player, b) end
+    local it = self:fitTarget()
+    if it and not wornBy(self.player, it) then queueWear(self.player, it) end
 end
 
 function TOC_ProsthesisWorkbench:onMountHead()
@@ -208,8 +227,7 @@ function TOC_ProsthesisWorkbench:onPaint()
 end
 
 function TOC_ProsthesisWorkbench:onRemove()
-    local h, b = self:selected(self.heads), self:selected(self.bases)
-    local target = (h and wornBy(self.player, h)) and h or ((b and wornBy(self.player, b)) and b or nil)
+    local target = self:removeTarget()
     if target then ISTimedActionQueue.add(ISUnequipAction:new(self.player, target, 50)) end
 end
 

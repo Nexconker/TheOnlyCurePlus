@@ -1,5 +1,37 @@
 # Changelog
 
+## 3.3.11
+
+- Build 42.23, multiplayer: no prosthesis could be put on. `ProsthesisHandler.Validate` asked `getPlayer()`, which is nil
+  on a server, so the server rejected the action. It now checks the character doing the action. Found by s0muchm0tta and
+  medrawr; MrFuFu's unofficial "Multiplayer Prosthesis Fix" add-on is no longer needed (and does no harm if kept).
+- Build 42.23, singleplayer too: "install on the other side" left the prosthesis marked as worn in the health panel while
+  it stayed in the inventory. The game's `ISClothingExtraAction:complete` now calls `isValid` again and rejected the
+  stump variant TOC+ asked for. The game does the swap first now; the fit to the stump and the saved state come after.
+- Characters left in that state are repaired after a few seconds (`ProsthesisResync`).
+- The server works out the amputation cache when it is still empty (just started) instead of rejecting prostheses.
+- A player who dies missing a leg, with no prosthesis on it, rises as a crawling zombie. Player zombies already walking
+  around without a leg start crawling too. Sandbox option "Zombies that lose a leg become crawlers".
+- Zombies that lose a leg can no longer stand up again (`setCanWalk(false)`).
+- Workbench: the first button also fits legs, and "remove" takes them off. They were listed but could only be painted.
+- `tools/test_prosthesis_mp.py`: runs the game's own wear actions against the mod, as singleplayer and as a server.
+
+## 3.3.10
+
+- The mod vanished from the list when the mod manager's auto-sort was used (Workshop, Piranha). `mod.info` had
+  `loadModAfter=FancyHandwork,BrutalHandwork,TwoWeaponsOnBackRework`; the vanilla `ModLoadOrderPanel:autoSort` puts
+  every `loadModAfter` id into the order even when that mod is not installed, and the missing entries leave holes that
+  cut the list short. The line is gone (none of those mods exist for Build 42).
+- Carry weight: with another mod that also adjusts `maxWeightDelta` (Survivor PDA), each hour TOC+ took the other mod's
+  value as a new base and applied its -20% per missing hand again, so capacity sank to 1 (Workshop, 12-oz.Mouse). Now only
+  the change of factor is applied, when a prosthesis comes off or goes on, and it is never re-asserted. Values below 0.4
+  (only possible through that bug) are rebuilt from the Strong/Stout/Weak/Feeble traits.
+- Arm prostheses were invisible from the elbow down under the football jersey (short sleeves): `JERSEY` no longer
+  switches the prosthesis to its "under the sleeve" model.
+- Viewpoint: the workbench model pack is also registered with a literal `Viewpoint.ModelPacks.register(...)` call, which
+  newer Viewpoint versions look for when they read the mods' Lua.
+- The Simple Wood Saw (`Base.CrudeSaw`) can amputate (crude tier).
+
 ## 3.3.9
 
 - Stumps no longer have a `BloodLocation` (`TOC_amputation_items.txt`): blood landed on the stump item, which cannot be

@@ -338,8 +338,8 @@ function ServerRelayCommands.RelayZombieCrawler(playerObj, args)
         for i = 0, list:size() - 1 do
             local z = list:get(i)
             if z and z:getOnlineID() == args.zombieID then
-                if Near(playerObj, z, 6) and not z:isCrawling() then
-                    z:toggleCrawling()
+                if Near(playerObj, z, 6) and (not z:isCrawling() or z:isCanWalk()) then
+                    require("TOC/Plus/ZombieCrawl").Make(z)            -- 3.3.11
                     sendServerCommand(CommandsData.modules.TOC_RELAY, CommandsData.client.Relay.ReceiveZombieCrawler, {zombieID = args.zombieID})
                 end
                 return

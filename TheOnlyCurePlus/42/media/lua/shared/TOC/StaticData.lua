@@ -22,7 +22,7 @@ local StaticData = {}
 ---Mod name, used to setup Global Mod Data and various stuff. Kept as "TOC" so that
 ---saves made with the original mod keep working after switching to TOC+.
 StaticData.MOD_NAME = "TOC"
-StaticData.PLUS_VERSION = "3.3.9"
+StaticData.PLUS_VERSION = "3.3.11"
 
 StaticData.COMPAT_42 = luautils.stringStarts(getGameVersion(), "42")
 
@@ -229,6 +229,7 @@ StaticData.SAWS_TYPES = {
     ["Base.GardenSaw"] = 2,
     ["Base.Plank_Saw"] = 2,
     ["Base.SmallSaw"] = 2,
+    ["Base.CrudeSaw"] = 3,                -- 3.3.10: "Simple Wood Saw"
     ["Base.Machete"] = 3,
     ["Base.MacheteForged"] = 3,
     ["Base.Hatchet"] = 3,

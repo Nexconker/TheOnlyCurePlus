@@ -41,6 +41,24 @@ function ProsthesisHandler.GetTier(fullType)
     return StaticData.GetProsthesisTier(fullType)
 end
 
+---3.3.11: la amputación más alta por grupo. En el servidor la caché puede no estar calculada todavía (recién
+---arrancado): sin ella toda prótesis se rechazaba.
+---@param username string
+---@return table?
+local function GetHighest(username)
+    local highest = CachedDataHandler.GetHighestAmputatedLimbs(username)
+    local empty = true
+    for _ in pairs(highest or {}) do empty = false; break end
+    if empty and not isClient() then
+        local dcInst = DataController.GetReady(username)
+        if dcInst and dcInst:getIsAnyLimbCut() then
+            CachedDataHandler.CalculateCacheableValues(username)
+            highest = CachedDataHandler.GetHighestAmputatedLimbs(username)
+        end
+    end
+    return highest
+end
+
 ---Recipes and loot give the LEFT variant. If that side has no amputation in this group but the other side does,
 ---the prosthesis goes on the other side (same tier and level): the player does not have to find the
 ---"install on the right" option. Tiers that exist on one side only (chainsaw arm) are never flipped.
@@ -52,14 +70,14 @@ function ProsthesisHandler.ResolveSide(username, fullType)
     if not tier then return fullType end
     local side = CommonMethods.GetSide(fullType)
     local other = side == "L" and "R" or "L"
-    local highest = CachedDataHandler.GetHighestAmputatedLimbs(username)
+    local highest = GetHighest(username)
     if not highest or highest[tier.group .. "_" .. side] or not highest[tier.group .. "_" .. other] then return fullType end
     local flipped = string.gsub(fullType, "_" .. side .. "$", "_" .. other)
     if flipped ~= fullType and getScriptManager():FindItem(flipped) then return flipped end
     return fullType
 end
 
----Can the LOCAL player wear this prosthesis? Needs an amputation on that side (or on the other side, see
+---Can this player (the local one if not given) wear this prosthesis? Needs an amputation on that side (or on the other side, see
 ---ResolveSide), in that group, and not the highest part of the group (upper arm / upper leg: nothing to strap it to).
 ---@param fullType string
 ---@param player IsoPlayer?
@@ -71,7 +89,7 @@ function ProsthesisHandler.CheckIfEquippable(fullType, player)
     local side = CommonMethods.GetSide(fullType)
     local tier = ProsthesisHandler.GetTier(fullType)
     if not tier then return false end
-    local highest = CachedDataHandler.GetHighestAmputatedLimbs(player:getUsername())
+    local highest = GetHighest(player:getUsername())
     if not highest then return false end
     local hal = highest[tier.group .. "_" .. side]
     if not hal then return false end
@@ -89,7 +107,7 @@ function ProsthesisHandler.GetFittedType(username, fullType)
     if not tier then return fullType end
     fullType = ProsthesisHandler.ResolveSide(username, fullType)
     local side = CommonMethods.GetSide(fullType)
-    local highest = CachedDataHandler.GetHighestAmputatedLimbs(username)
+    local highest = GetHighest(username)
     local hal = highest and highest[tier.group .. "_" .. side]
     if not hal then return fullType end
     local part = string.match(hal, "^(%a+)_")
@@ -242,14 +260,18 @@ end
 
 ---@param item InventoryItem
 ---@param isEquippable boolean
+---@param character IsoPlayer quien hace la acción
 ---@return boolean
-function ProsthesisHandler.Validate(item, isEquippable)
+function ProsthesisHandler.Validate(item, isEquippable, character)
     if not ProsthesisHandler.CheckIfProst(item) then return isEquippable end
     if not isEquippable then return false end
-    local ok = ProsthesisHandler.CheckIfEquippable(item:getFullType())
-    if not ok then
+    -- 3.3.11 (Workshop, s0muchm0tta y medrawr; juego 42.23): esto también corre en el servidor, donde getPlayer() es nil:
+    -- sin el personaje se rechazaba siempre y en multijugador no se podía poner ninguna prótesis. El aviso lo da sólo
+    -- el cliente, que hace la misma comprobación.
+    local ok = ProsthesisHandler.CheckIfEquippable(item:getFullType(), character)
+    if not ok and not isServer() then
         local Messages = require("TOC/Plus/Messages")
-        Messages.Say(getPlayer(), getText("UI_Say_CantEquip"), false)
+        Messages.Say(character or getPlayer(), getText("UI_Say_CantEquip"), false)
     end
     return ok
 end
@@ -261,7 +283,7 @@ local og_ISWearClothing_isValid = ISWearClothing.isValid
 ---@diagnostic disable-next-line: duplicate-set-field
 function ISWearClothing:isValid()
     local isEquippable = og_ISWearClothing_isValid(self)
-    return ProsthesisHandler.Validate(self.item, isEquippable)
+    return ProsthesisHandler.Validate(self.item, isEquippable, self.character)
 end
 
 ---3.3.4 (Workshop, Mr Beehead: dos manos cibernéticas y "I need something to hold this"): las recetas dan siempre la
@@ -330,28 +352,31 @@ local og_ISClothingExtraAction_isValid = OverridenMethodsArchive.Save("ISClothin
 function ISClothingExtraAction:isValid()
     local isEquippable = og_ISClothingExtraAction_isValid(self)
     if not self._tocExtraItem and self.extra then self._tocExtraItem = instanceItem(self.extra) end     -- 3.3.5: uno por acción
-    return ProsthesisHandler.Validate(self._tocExtraItem, isEquippable)
+    return ProsthesisHandler.Validate(self._tocExtraItem, isEquippable, self.character)
 end
 
 local og_ISClothingExtraAction_complete = OverridenMethodsArchive.Save("ISClothingExtraAction_complete", ISClothingExtraAction.complete)
 ---@diagnostic disable-next-line: duplicate-set-field
 function ISClothingExtraAction:complete()
-    if ProsthesisHandler.CheckIfProst(self.item) then
-        -- vanilla creates the other-side item from self.extra: ask for the variant of that stump directly
-        self.extra = ProsthesisHandler.GetFittedType(self.character:getUsername(), self.extra)
-    end
-    local extraItem = instanceItem(self.extra)
+    -- 3.3.11 (Workshop: "health says it is on but it is not equipped"): en la 42.23 el complete del juego vuelve a llamar
+    -- a isValid, que sólo acepta los tipos de ClothingItemExtra. Antes se cambiaba self.extra por la variante del muñón
+    -- (muñeca / tobillo) y se daba la prótesis por puesta ANTES de llamarlo: fallaba y quedaba "puesta" sin estarlo.
+    -- Ahora primero lo hace el juego, y si salió bien se ajusta al muñón y se guarda el estado.
+    if not ProsthesisHandler.CheckIfProst(self.item) then return og_ISClothingExtraAction_complete(self) end
     -- the old side is unequipped by the swap, but ONLY if this very item was being worn: converting a
     -- spare prosthesis from the inventory must not clear the state of the one on the other leg/arm
-    if ProsthesisHandler.CheckIfProst(self.item) then
-        local wornHere = false
-        pcall(function() wornHere = self.character:getWornItem(self.item:getBodyLocation()) == self.item end)
-        if wornHere then
-            ProsthesisHandler.SearchAndSetupProsthesis(self.character, self.item, false)
-        end
+    local oldItem, wornHere = self.item, false
+    pcall(function() wornHere = self.character:getWornItem(oldItem:getBodyLocation()) == oldItem end)
+    local result = og_ISClothingExtraAction_complete(self)
+    if not result then return result end
+    if wornHere then ProsthesisHandler.SearchAndSetupProsthesis(self.character, oldItem, false) end
+    local sample = instanceItem(self.extra)
+    local group = sample and ProsthesisHandler.CheckIfProst(sample) and ProsthesisHandler.GetGroup(sample)
+    local newItem = group and ProsthesisHandler.FindWornProsthesis(self.character, group)
+    if newItem then
+        ProsthesisHandler.SearchAndSetupProsthesis(self.character, ProsthesisHandler.FitToStump(self.character, newItem), true)
     end
-    ProsthesisHandler.SearchAndSetupProsthesis(self.character, extraItem, true)
-    return og_ISClothingExtraAction_complete(self)
+    return result
 end
 
 local og_ISUnequipAction_complete = ISUnequipAction.complete

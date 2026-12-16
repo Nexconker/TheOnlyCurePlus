@@ -32,9 +32,9 @@ end
 local function MakeCrawler(zombie)
     if not sv("ZombieCrawlerOnLegHit", true) then return end
     local crawling = false
-    pcall(function() crawling = zombie:isCrawling() end)
+    pcall(function() crawling = zombie:isCrawling() and not zombie:isCanWalk() end)
     if crawling then return end
-    pcall(function() zombie:toggleCrawling() end)
+    pcall(function() require("TOC/Plus/ZombieCrawl").Make(zombie) end)     -- 3.3.11: y que no vuelva a ponerse de pie
     if isClient() then
         pcall(function()
             sendClientCommand(CommandsData.modules.TOC_RELAY, CommandsData.server.Relay.RelayZombieCrawler, {zombieID = zombie:getOnlineID()})

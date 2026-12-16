@@ -393,8 +393,11 @@ function LocalPlayerController.ApplyCarryPenalty()
         end
     end
     local plus = dcInst:plus()
-    -- 3.3.5 (revisión): la base y el último valor puesto van en el modData del personaje. En los datos del mod el servidor
-    -- los reescribía (no conoce carryLastSet) y en MP la penalización se volvía a aplicar sobre la ya aplicada cada hora.
+    -- 3.3.10 (Workshop, 12-oz.Mouse: "unequipping a prosthetic drops max carry weight down to 1", con Survivor PDA):
+    -- antes, si el valor no era el último que pusimos, lo tomábamos como base nueva y le volvíamos a aplicar el -20 %
+    -- cada hora; con otro mod que hace lo mismo (adoptar el valor ajeno como base) la carga bajaba sin fin. Ahora sólo
+    -- se aplica el CAMBIO de factor (quitar o poner la prótesis) sobre el valor que haya, nunca se reafirma, y se
+    -- recuerda el factor que hay dentro (cs.factor).
     local md = pl:getModData()
     local cs = md.TOC_carry
     if type(cs) ~= "table" then
@@ -403,20 +406,36 @@ function LocalPlayerController.ApplyCarryPenalty()
     end
     pcall(function()
         local cur = pl:getMaxWeightDelta()
-        local base
-        if cs.last and math.abs(cur - cs.last) < 0.0001 then
-            base = cs.base                               -- lo que pusimos nosotros: la base sigue siendo la guardada
-        else
-            base = cur                                   -- primera vez, o el juego lo cambió (rasgos de fuerza)
+        local applied = cs.factor
+        if type(applied) ~= "number" or applied <= 0 then
+            -- partidas de antes de la 3.3.10: si el valor es el último que pusimos, dentro está last/base; si no, se
+            -- da por bueno el valor actual con el factor de ahora (no se toca)
+            if cs.last and cs.base and cs.base > 0 and math.abs(cur - cs.last) < 0.0001 then
+                applied = cs.last / cs.base
+            else
+                applied = factor
+            end
         end
-        if not base or base <= 0 then                    -- partidas con el fallo anterior (delta negativo)
-            base = (cs.base and cs.base > 0) and cs.base or 1
+        local want = cur
+        -- reparación: ningún rasgo deja el multiplicador por debajo de 0.75 (Weak) y dos manos menos son x0.64, así que
+        -- menos de 0.4 sólo sale del fallo anterior; se rehace desde los rasgos de fuerza
+        if cur < 0.4 then
+            local t = 1
+            pcall(function()
+                if pl:hasTrait(CharacterTrait.STRONG) then t = 1.5
+                elseif pl:hasTrait(CharacterTrait.STOUT) then t = 1.25
+                elseif pl:hasTrait(CharacterTrait.FEEBLE) then t = 0.9
+                elseif pl:hasTrait(CharacterTrait.WEAK) then t = 0.75 end
+            end)
+            want = t * factor
+        elseif math.abs(factor - applied) > 0.0001 then
+            want = cur * factor / applied
         end
-        cs.base = base
-        local want = base * factor
         if math.abs(cur - want) > 0.0001 then pl:setMaxWeightDelta(want) end
+        cs.factor = factor
+        cs.base = want / factor
         cs.last = want
-        plus.carryDelta = base
+        plus.carryDelta = cs.base
         plus.carryLastSet = want
         plus.carryApplied = nil
     end)

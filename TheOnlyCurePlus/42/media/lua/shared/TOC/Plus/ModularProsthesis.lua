@@ -240,7 +240,7 @@ function ISClothingExtraAction:complete()
     -- otro brazo, que se quedaba sin mano para el mod: "I need something to hold it with")
     local wasWorn = wasHead and self.character:isEquippedClothing(self.item)
     local result = og_extra_complete(self)
-    if wasHead then
+    if wasHead and result then                  -- 3.3.11: si el juego no hizo el cambio, el estado se queda como estaba
         if wasWorn then Modular.SetupHead(self.character, oldItem, false) end
         local _, side = StaticData.GetProsthesisBase(self.extra)
         local head = side and Modular.GetWornHead(self.character, side)

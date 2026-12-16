@@ -12,6 +12,7 @@ local CommandsData = require("TOC/CommandsData")
 ------------------
 
 local ProsthesisResync = {}
+local misses = {}           -- 3.3.11: comprobaciones seguidas en que los datos dicen "puesta" y no lleva nada
 
 ---@param player IsoPlayer
 function ProsthesisResync.Check(player)
@@ -20,6 +21,25 @@ function ProsthesisResync.Check(player)
     for _, side in ipairs({ "L", "R" }) do
         local group = "Top_" .. side
         local base = Modular.GetWornBase(player, side)
+        -- 3.3.11: al revés: los datos dicen que la prótesis está puesta y no lo está (el fallo de la 42.23 al ponerla en el
+        -- otro lado dejó personajes así). Dos comprobaciones seguidas (~10 s), por si la ropa aún viaja desde el servidor.
+        if dc:getIsProstEquippedGroup(group) and not ProsthesisHandler.FindWornProsthesis(player, group) then
+            misses[group] = (misses[group] or 0) + 1
+            if misses[group] >= 2 then
+                misses[group] = 0
+                dc:setIsProstEquipped(group, false)
+                dc:setProstType(group, nil)
+                dc:setProstHead(group, nil)
+                if isClient() then
+                    sendClientCommand(CommandsData.modules.TOC_RELAY, CommandsData.server.Relay.RelayProsthesisState, {group = group, isEquipped = false})
+                else
+                    local CachedDataHandler = require("TOC/Handlers/CachedDataHandler")
+                    CachedDataHandler.SendCache(player, player:getUsername(), true)
+                end
+            end
+        else
+            misses[group] = 0
+        end
         if base and dc:getIsCut("Hand_" .. side) then
             if not dc:getIsProstEquippedGroup(group) or dc:getProstType(group) ~= base:getFullType() then
                 ProsthesisHandler.SearchAndSetupProsthesis(player, base, true)
