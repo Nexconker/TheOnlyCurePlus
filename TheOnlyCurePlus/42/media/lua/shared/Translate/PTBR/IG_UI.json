@@ -75,6 +75,7 @@
     "IGUI_TOC_Sepsis_Dying": "A sepse está me matando.",
     "IGUI_TOC_PhantomPain": "Dói o membro que não está mais aqui.",
     "IGUI_TOC_Convalescent": "Ainda sem forças por causa da cirurgia.",
+    "IGUI_TOC_CrutchWouldHelp": "Minha perna está ruim. Me apoiar numa muleta ajudaria.",
     "IGUI_TOC_NeedCrutch": "Não consigo andar assim. Preciso de uma muleta ou de uma prótese.",
     "IGUI_TOC_Crawling": "Sem pernas. Só me resta rastejar.",
     "IGUI_TOC_NeedBothHands": "Isso precisa das duas mãos.",
@@ -141,5 +142,13 @@
     "IGUI_TOC_WB_ArmLeft": "Braço esquerdo",
     "IGUI_TOC_WB_Legs": "Pernas",
     "IGUI_TOC_NoHeadCantHold": "Me falta algo para segurar isso.",
-    "IGUI_TOC_BenchNoRoom": "Não há espaço aqui para a bancada."
+    "IGUI_TOC_BenchNoRoom": "Não há espaço aqui para a bancada.",
+    "IGUI_TOC_CrutchBroke": "A muleta quebrou!",
+    "IGUI_TOC_CrutchCreaks": "Esta muleta está prestes a ceder.",
+    "IGUI_TOC_HP_Rehab": "Reabilitação:",
+    "IGUI_TOC_Rehab_Start": "Esta prótese é desajeitada. Preciso de tempo e exercício para me acostumar.",
+    "IGUI_TOC_Rehab_LegRun": "Já consigo correr com esta perna.",
+    "IGUI_TOC_Rehab_LegSprint": "Já consigo disparar de novo.",
+    "IGUI_TOC_Rehab_ArmHalf": "Estou pegando o jeito deste braço.",
+    "IGUI_TOC_Rehab_Done": "A prótese já faz parte de mim."
 }

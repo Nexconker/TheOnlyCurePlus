@@ -75,6 +75,7 @@
     "IGUI_TOC_Sepsis_Dying": "Сепсис мене вбиває.",
     "IGUI_TOC_PhantomPain": "Болить кінцівка, якої немає.",
     "IGUI_TOC_Convalescent": "Тіло ще слабке після операції.",
+    "IGUI_TOC_CrutchWouldHelp": "З ногою зовсім погано. Милиця допомогла б.",
     "IGUI_TOC_NeedCrutch": "Я не можу так ходити. Мені потрібна милиця або протез.",
     "IGUI_TOC_Crawling": "Ніг немає. Залишається тільки повзти.",
     "IGUI_TOC_NeedBothHands": "Для цього потрібні дві руки.",
@@ -141,5 +142,13 @@
     "IGUI_TOC_WB_ArmLeft": "Ліва рука",
     "IGUI_TOC_WB_Legs": "Ноги",
     "IGUI_TOC_NoHeadCantHold": "Мені нема чим це тримати.",
-    "IGUI_TOC_BenchNoRoom": "Тут немає місця для верстата."
+    "IGUI_TOC_BenchNoRoom": "Тут немає місця для верстата.",
+    "IGUI_TOC_CrutchBroke": "Милиця зламалася!",
+    "IGUI_TOC_CrutchCreaks": "Ця милиця ось-ось зламається.",
+    "IGUI_TOC_HP_Rehab": "Реабілітація:",
+    "IGUI_TOC_Rehab_Start": "Протез поки що незручний. Щоб звикнути, потрібні час і вправи.",
+    "IGUI_TOC_Rehab_LegRun": "Тепер на цій нозі можна бігати.",
+    "IGUI_TOC_Rehab_LegSprint": "Я знову можу бігти щодуху.",
+    "IGUI_TOC_Rehab_ArmHalf": "Починаю звикати до цієї руки.",
+    "IGUI_TOC_Rehab_Done": "Протез тепер ніби частина мене."
 }

@@ -1,0 +1,1587 @@
+/* GENERADO por tools/make_stump_look.py: no son objetos del juego, sólo aspectos del muñón que elige TOC/Plus/StumpLook.lua
+   según la ropa (ItemVisual:setItemType). Nunca se crean ni se guardan como objetos. */
+module TOC
+{
+	imports { Base }
+
+	item StumpLook_ForeArm_L_N
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_N,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_N
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_N,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_R_N
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_R_N,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_R_N
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_R_N,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_N
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_N,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_N
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_N,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_R_N
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_R_N,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_R_N
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_R_N,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_R_0001
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_R_0001,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_R_0002
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_R_0002,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_0010
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_0010,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_0011
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_0011,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_0012
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_0012,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_0020
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_0020,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_0021
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_0021,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_0022
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_0022,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_R_0100
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_R_0100,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_R_0101
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_R_0101,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_R_0102
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_R_0102,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_0110
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_0110,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_0111
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_0111,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_0112
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_0112,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_0120
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_0120,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_0121
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_0121,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_0122
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_0122,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_R_0200
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_R_0200,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_R_0201
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_R_0201,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_R_0202
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_R_0202,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_0210
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_0210,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_0211
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_0211,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_0212
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_0212,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_0220
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_0220,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_0221
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_0221,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_0222
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_0222,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1000
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1000,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_R_1001
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_R_1001,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_R_1002
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_R_1002,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_1010
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_1010,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_1011
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_1011,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_1012
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_1012,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_1020
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_1020,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_1021
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_1021,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_1022
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_1022,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1100
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1100,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_R_1101
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_R_1101,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_R_1102
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_R_1102,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_1110
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_1110,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_1111
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_1111,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_1112
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_1112,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_1120
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_1120,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_1121
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_1121,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_1122
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_1122,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1200
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1200,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_R_1201
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_R_1201,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_R_1202
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_R_1202,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_1210
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_1210,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_1211
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_1211,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_1212
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_1212,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_1220
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_1220,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_1221
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_1221,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_1222
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_1222,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2000
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2000,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_R_2001
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_R_2001,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_R_2002
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_R_2002,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_2010
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_2010,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_2011
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_2011,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_2012
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_2012,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_2020
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_2020,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_2021
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_2021,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_2022
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_2022,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2100
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2100,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_R_2101
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_R_2101,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_R_2102
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_R_2102,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_2110
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_2110,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_2111
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_2111,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_2112
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_2112,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_2120
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_2120,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_2121
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_2121,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_2122
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_2122,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2200
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2200,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_R_2201
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_R_2201,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_R_2202
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_R_2202,
+		BodyLocation = toc:Leg_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_2210
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_2210,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_2211
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_2211,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_LowerLeg_L_2212
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_LowerLeg_L_2212,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_2220
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_2220,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_2221
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_2221,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperLeg_L_2222
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperLeg_L_2222,
+		BodyLocation = toc:Leg_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_R_0100_v1
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_R_0100_v1,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_R_0200_v1
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_R_0200_v1,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1000_v1
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1000_v1,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1100_v1
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1100_v1,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1200_v1
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1200_v1,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2000_v1
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2000_v1,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2100_v1
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2100_v1,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2200_v1
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2200_v1,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_R_0100_v2
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_R_0100_v2,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_R_0200_v2
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_R_0200_v2,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1000_v2
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1000_v2,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1100_v2
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1100_v2,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1200_v2
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1200_v2,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2000_v2
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2000_v2,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2100_v2
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2100_v2,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2200_v2
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2200_v2,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_R_0100_v3
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_R_0100_v3,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_R_0200_v3
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_R_0200_v3,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1000_v3
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1000_v3,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1100_v3
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1100_v3,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1200_v3
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1200_v3,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2000_v3
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2000_v3,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2100_v3
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2100_v3,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2200_v3
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2200_v3,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_R_0100_v4
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_R_0100_v4,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_R_0200_v4
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_R_0200_v4,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1000_v4
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1000_v4,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1100_v4
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1100_v4,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1200_v4
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1200_v4,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2000_v4
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2000_v4,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2100_v4
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2100_v4,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2200_v4
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2200_v4,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_R_0100_v5
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_R_0100_v5,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_R_0200_v5
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_R_0200_v5,
+		BodyLocation = toc:Arm_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1000_v5
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1000_v5,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1100_v5
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1100_v5,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_ForeArm_L_1200_v5
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_ForeArm_L_1200_v5,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2000_v5
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2000_v5,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2100_v5
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2100_v5,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item StumpLook_UpperArm_L_2200_v5
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = StumpLook_UpperArm_L_2200_v5,
+		BodyLocation = toc:Arm_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseCyberUpper_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseCyberUpper_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseCyberUpper_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseCyberUpper_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseCyberWrist_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseCyberWrist_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseCyberWrist_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseCyberWrist_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseCyber_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseCyber_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseCyber_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseCyber_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseMechUpper_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseMechUpper_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseMechUpper_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseMechUpper_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseMechWrist_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseMechWrist_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseMechWrist_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseMechWrist_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseMech_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseMech_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseMech_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseMech_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseMedUpper_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseMedUpper_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseMedUpper_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseMedUpper_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseMedWrist_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseMedWrist_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseMedWrist_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseMedWrist_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseMed_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseMed_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseMed_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseMed_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseScrapUpper_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseScrapUpper_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseScrapUpper_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseScrapUpper_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseScrapWrist_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseScrapWrist_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseScrapWrist_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseScrapWrist_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseScrap_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseScrap_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseScrap_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseScrap_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseWoodUpper_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseWoodUpper_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseWoodUpper_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseWoodUpper_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseWoodWrist_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseWoodWrist_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseWoodWrist_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseWoodWrist_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseWood_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseWood_L,
+		BodyLocation = toc:ArmProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstFull_BaseWood_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstFull_BaseWood_R,
+		BodyLocation = toc:ArmProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+}

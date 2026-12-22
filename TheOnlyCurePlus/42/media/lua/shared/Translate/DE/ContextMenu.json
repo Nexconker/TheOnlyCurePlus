@@ -38,5 +38,6 @@
     "ContextMenu_TOC_Paint": "Lackieren",
     "ContextMenu_TOC_StripPaint": "Lack abkratzen",
     "ContextMenu_TOC_NoPaint": "Keine Farbe",
-    "ContextMenu_TOC_PlaceBench": "Werkbank hier aufstellen"
+    "ContextMenu_TOC_PlaceBench": "Werkbank hier aufstellen",
+    "ContextMenu_TOC_Rehab": "Rehabilitationsübungen"
 }

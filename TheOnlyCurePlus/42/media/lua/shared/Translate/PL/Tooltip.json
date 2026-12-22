@@ -8,5 +8,12 @@
     "Tooltip_TOC_CantSelfHigh": "Nie przetniesz sobie kończyny tak wysoko. Musi to zrobić ktoś inny.",
     "Tooltip_TOC_NeedDoctor": "Wymaga pierwszej pomocy na poziomie %1 lub Poradnika amputacji polowej",
     "Tooltip_TOC_NeedBrush": "Potrzebny pędzel.",
-    "Tooltip_TOC_NeedBench": "Stań przy stole do protez (przepis stolarski)."
+    "Tooltip_TOC_NeedBench": "Stań przy stole do protez (przepis stolarski).",
+    "Tooltip_TOC_Rehab": "Szybsze przyzwyczajenie do protezy. Męczy i trochę boli.",
+    "Tooltip_TOC_Rehab_Done": "Rehabilitacja już zakończona",
+    "Tooltip_TOC_Rehab_Shock": "Nie podczas wstrząsu",
+    "Tooltip_TOC_Rehab_NeedProst": "Kikut jest gotowy: do dalszych ćwiczeń potrzebna jest proteza",
+    "Tooltip_TOC_Rehab_Wait": "Kończyna musi odpocząć: jeszcze %1 godz.",
+    "Tooltip_TOC_Rehab_Tired": "Zbyt duże zmęczenie na ćwiczenia",
+    "Tooltip_TOC_Rehab_Vehicle": "Nie w pojeździe"
 }

@@ -51,6 +51,7 @@ La prótesis de brazo ahora son dos piezas: una [b]base[/b] en el muñón y un [
 [*]Madera y gancho no sujetan armas a dos manos ni nada que exija dedos. Con una base sin cabezal no puedes sujetar nada.
 [*]Las manos mecánica, médica y cibernética [b]se cierran al agarrar[/b]: el arma o la herramienta queda en el puño.
 [*]Las acciones de una mano usan la mano que te queda: se acabó la mano fantasma.
+[*][b]Rehabilitación[/b]: una prótesis nueva es torpe; mejora con el uso y los ejercicios del panel de salud.
 [*]Se desgastan con el uso. A condición 0 se caen. Repáralas. La habilidad [b]Familiaridad con prótesis[/b] te hace más rápido con el tiempo.
 [/list]
 
@@ -62,8 +63,8 @@ La prótesis de brazo ahora son dos piezas: una [b]base[/b] en el muñón y un [
 
 [h2]✚ Piernas, muletas y arrastre[/h2]
 [list]
-[*]Sin una pierna, sin [b]muleta[/b] ni prótesis solo puedes arrastrarte. Con muleta cojeas y no corres.
-[*]Sin las dos piernas y sin prótesis te [b]arrastras[/b] por el suelo, despacio, y puedes pelear desde ahí. Los zombis te encontrarán igual ahí abajo.
+[*]Sin una pierna, sin [b]muleta[/b] ni prótesis solo puedes arrastrarte. Con muleta cojeas y no corres. Con una [b]pierna rota[/b] te hace el doble de rápido. ¿Lejos de casa? Ata una con ramas y trapos.
+[*]Sin las dos piernas y sin prótesis te [b]arrastras[/b] por el suelo, despacio, y puedes pelear desde ahí. Los zombis te encontrarán igual.
 [*][b]Zombis rastreros[/b]: golpea fuerte la pierna de un zombi y caerá para arrastrarse tras de ti (opción de sandbox).
 [/list]
 
@@ -81,9 +82,9 @@ English, Español, Deutsch, Français, Italiano, Polski, Русский, Укр�
 ¿Usas Tomb's Player Body? Activa el mod opcional incluido [b]The Only Cure+ - TombBody fit[/b] y cárgalo después de ambos. Muñones y prótesis quedan ajustados al cuerpo de Tomb, con tu propia textura de Tomb.
 
 [h2]Cambios[/h2]
-[b]3.3.10-3.3.11[/b]: [b]arreglado para la 42.23[/b]: las prótesis se ponen otra vez en MP y en el otro lado; quien muere sin pierna vuelve arrastrándose; el banco pone piernas; la carga ya no baja sin fin.
-[b]3.3.8-3.3.9[/b]: +1 de Fuerza cibernético y quitarse las piernas arreglados en MP; muñones sin sangre fija.
-[b]3.3.1-3.3.7[/b]: dos brazos cibernéticos sujetan armas a dos manos; un mordisco en otro miembro ya no se cura; antibióticos frenan la sepsis; sin correr con muleta; muchos arreglos de MP.
+[b]3.4.0[/b]: [b]rehabilitación[/b]; [b]muleta improvisada[/b]; modelo nuevo de muleta, apoyada al apuntar, girar y pelear.
+[b]3.3.12-3.3.13[/b]: [b]los muñones ya no rompen la ropa[/b]; [b]descarga 4 veces menor[/b]; muleta útil.
+[b]3.3.1-3.3.11[/b]: arreglado para la 42.23; arreglos de MP.
 [b]3.3.0[/b]: prótesis modulares, tier cibernético, banco y pintura.
 Historial completo: [url=https://github.com/Nexconker/TheOnlyCurePlus/blob/main/CHANGELOG.md]CHANGELOG en GitHub[/url].
 

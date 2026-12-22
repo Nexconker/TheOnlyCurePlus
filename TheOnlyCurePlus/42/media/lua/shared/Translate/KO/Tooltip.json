@@ -8,5 +8,12 @@
     "Tooltip_TOC_CantSelfHigh": "그렇게 높은 곳은 스스로 자를 수 없습니다. 다른 사람이 해야 합니다.",
     "Tooltip_TOC_NeedDoctor": "의료 레벨 %1 또는 야전 절단술 안내서 필요",
     "Tooltip_TOC_NeedBrush": "붓이 필요합니다.",
-    "Tooltip_TOC_NeedBench": "의수족 작업대 옆에 서야 합니다 (목공 제작법)."
+    "Tooltip_TOC_NeedBench": "의수족 작업대 옆에 서야 합니다 (목공 제작법).",
+    "Tooltip_TOC_Rehab": "의수족에 더 빨리 익숙해집니다. 지구력을 소모하고 조금 아픕니다.",
+    "Tooltip_TOC_Rehab_Done": "이미 재활이 끝났습니다",
+    "Tooltip_TOC_Rehab_Shock": "쇼크 상태에서는 할 수 없습니다",
+    "Tooltip_TOC_Rehab_NeedProst": "절단부는 준비됐습니다. 계속하려면 의수족이 필요합니다",
+    "Tooltip_TOC_Rehab_Wait": "팔다리를 쉬게 해야 합니다: %1시간 남음",
+    "Tooltip_TOC_Rehab_Tired": "너무 지쳐서 운동할 수 없습니다",
+    "Tooltip_TOC_Rehab_Vehicle": "차량 안에서는 할 수 없습니다"
 }

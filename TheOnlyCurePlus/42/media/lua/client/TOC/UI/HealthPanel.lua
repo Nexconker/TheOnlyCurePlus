@@ -3,6 +3,7 @@ local DataController = require("TOC/Controllers/DataController")
 local CachedDataHandler = require("TOC/Handlers/CachedDataHandler")
 local Compat = require("TOC/Compat")
 local PostOp = require("TOC/Plus/PostOp")
+local Rehab = require("TOC/Plus/Rehab")
 
 ---3.3.5: la marca de "intento fallido" dura 3 días de juego (antes no se quitaba nunca)
 local function BotchedShown(dc, limbName)
@@ -13,6 +14,7 @@ end
 local CutLimbInteractionHandler = require("TOC/UI/Interactions/CutLimbInteractionHandler")
 local WoundCleaningInteractionHandler = require("TOC/UI/Interactions/WoundCleaningInteractionHandler")
 local ExamineWoundInteractionHandler = require("TOC/UI/Interactions/ExamineWoundInteractionHandler")
+local RehabInteractionHandler = require("TOC/UI/Interactions/RehabInteractionHandler")
 ------------------------
 
 local isReady = false
@@ -77,6 +79,8 @@ function ISHealthPanel:doBodyPartContextMenu(bodyPart, x, y)
 
         local examine = ExamineWoundInteractionHandler:new(self, bodyPart)
         examine:addToMenu(context)
+
+        RehabInteractionHandler:new(self, bodyPart):addToMenu(context)
     end)
     if not ok then TOC_DEBUG.print("doBodyPartContextMenu error: " .. tostring(err)) end
 end
@@ -217,6 +221,14 @@ function ISHealthBodyPartListBox:doDrawItem(y, item, alt)
                 if ok and si then label = label .. " (" .. si:getDisplayName() .. ")" end
             end
             self:drawText("- " .. label, x, y, 0.28, 0.89, 0.28, 1, UIFont.Small)
+            y = y + fontHgt
+        end
+        -- 3.4.0: rehabilitation, until it is complete
+        local rehabGroup = StaticData.LIMBS_TO_AMP_GROUPS_MATCH_IND_STR[limbName]
+        local rehab = Rehab.Get(dcInst, rehabGroup)
+        if rehab < 100 then
+            local f = rehab / 100
+            self:drawText("- " .. getText("IGUI_TOC_HP_Rehab") .. string.format(" %d", math.floor(rehab)) .. "%", x, y, 0.95 - 0.67 * f, 0.6 + 0.29 * f, 0.25, 1, UIFont.Small)
             y = y + fontHgt
         end
     end

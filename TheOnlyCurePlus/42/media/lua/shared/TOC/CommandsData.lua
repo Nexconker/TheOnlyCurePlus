@@ -62,6 +62,8 @@ CommandsData.server = {
         RelayProsthesisState = "RelayProsthesisState",                   ---@alias relayProsthesisStateParams {group : string, isEquipped : boolean, prostType : string?}
         RelayProsthesisWear = "RelayProsthesisWear",                     ---@alias relayProsthesisWearParams {group : string, wear : number}
 
+        RelayRehab = "RelayRehab",                                       ---@alias relayRehabParams {group : string, rehab : number, nextSession : number?} (3.4.0)
+
         --* TOC+ SURGERY *--
         RelayExecuteSurgery = "RelayExecuteSurgery",                     ---@alias relayExecuteSurgeryParams {patientNum : number, limbName : string, plan : table}
         RelaySurgeryBotched = "RelaySurgeryBotched",                     ---@alias relaySurgeryBotchedParams {patientNum : number, limbName : string}

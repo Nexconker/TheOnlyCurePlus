@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>Prosthesis\baseMechUpper_R_M</m_MaleModel>
+    <m_FemaleModel>Prosthesis\baseMechUpper_R_F</m_FemaleModel>
+    <m_GUID>64a2f98c-2048-5201-ae85-503b11548aaf</m_GUID>
+    <m_Static>false</m_Static>
+    <m_AllowRandomHue>false</m_AllowRandomHue>
+    <m_AllowRandomTint>false</m_AllowRandomTint>
+    <m_MasksFolder>none</m_MasksFolder>
+    <textureChoices>Prosthesis\normalArm</textureChoices>
+    <textureChoices>Prosthesis\Paint\normalArm_black</textureChoices>
+    <textureChoices>Prosthesis\Paint\normalArm_white</textureChoices>
+    <textureChoices>Prosthesis\Paint\normalArm_grey</textureChoices>
+    <textureChoices>Prosthesis\Paint\normalArm_red</textureChoices>
+    <textureChoices>Prosthesis\Paint\normalArm_orange</textureChoices>
+    <textureChoices>Prosthesis\Paint\normalArm_yellow</textureChoices>
+    <textureChoices>Prosthesis\Paint\normalArm_green</textureChoices>
+    <textureChoices>Prosthesis\Paint\normalArm_blue</textureChoices>
+    <textureChoices>Prosthesis\Paint\normalArm_purple</textureChoices>
+    <textureChoices>Prosthesis\Paint\normalArm_pink</textureChoices>
+</clothingItem>

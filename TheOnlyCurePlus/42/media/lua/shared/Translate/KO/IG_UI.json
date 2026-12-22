@@ -75,6 +75,7 @@
     "IGUI_TOC_Sepsis_Dying": "패혈증이 나를 죽이고 있다.",
     "IGUI_TOC_PhantomPain": "없는 팔다리가 아프다.",
     "IGUI_TOC_Convalescent": "수술 후라 아직 기운이 없다.",
+    "IGUI_TOC_CrutchWouldHelp": "다리 상태가 안 좋아. 목발을 짚으면 나을 텐데.",
     "IGUI_TOC_NeedCrutch": "이대로는 걸을 수 없어. 목발이나 의족이 필요해.",
     "IGUI_TOC_Crawling": "다리가 없다. 기어갈 수밖에 없다.",
     "IGUI_TOC_NeedBothHands": "양손이 필요해.",
@@ -141,5 +142,13 @@
     "IGUI_TOC_WB_ArmLeft": "왼팔",
     "IGUI_TOC_WB_Legs": "다리",
     "IGUI_TOC_NoHeadCantHold": "잡을 수 있는 게 없어.",
-    "IGUI_TOC_BenchNoRoom": "여기에는 작업대를 놓을 공간이 없습니다."
+    "IGUI_TOC_BenchNoRoom": "여기에는 작업대를 놓을 공간이 없습니다.",
+    "IGUI_TOC_CrutchBroke": "목발이 부러졌다!",
+    "IGUI_TOC_CrutchCreaks": "이 목발은 곧 부러질 것 같다.",
+    "IGUI_TOC_HP_Rehab": "재활:",
+    "IGUI_TOC_Rehab_Start": "이 의수족은 아직 어색하다. 익숙해지려면 시간과 운동이 필요하다.",
+    "IGUI_TOC_Rehab_LegRun": "이제 이 다리로 달릴 수 있다.",
+    "IGUI_TOC_Rehab_LegSprint": "다시 전력 질주할 수 있다.",
+    "IGUI_TOC_Rehab_ArmHalf": "이 팔에 점점 익숙해지고 있다.",
+    "IGUI_TOC_Rehab_Done": "의수족이 이제 내 몸 같다."
 }

@@ -52,6 +52,7 @@ An arm prosthesis is now two pieces: a [b]base[/b] on the stump and an [b]attach
 [*]Wood and hooks cannot hold two-handed weapons or anything that needs fingers. With a bare base and no attachment you cannot hold anything.
 [*]Mechanical, medical and cybernetic hands [b]close when gripping[/b]: weapons and tools sit in a fist.
 [*]One-handed actions (pills, drinking, smoking, eating, reading...) use the hand you still have: no more ghost hand.
+[*][b]Rehabilitation[/b]: a new prosthesis is clumsy. Wear it and do the exercises in the health panel to get back to normal (sandbox option).
 [*]They wear out with use. At 0 condition they fall off. Repair them. The [b]Prosthesis Familiarity[/b] skill speeds you up over time.
 [/list]
 
@@ -63,8 +64,8 @@ An arm prosthesis is now two pieces: a [b]base[/b] on the stump and an [b]attach
 
 [h2]✚ Legs, crutches and crawling[/h2]
 [list]
-[*]One leg missing: without a [b]crutch[/b] (craftable) or a prosthesis you can only crawl. On a crutch you limp, you cannot run, and your stamina drains.
-[*]Both legs missing with no prosthesis: you [b]crawl[/b], slowly, and you can still fight from the ground. Zombies will still find you down there.
+[*]One leg missing: without a [b]crutch[/b] (craftable) or a prosthesis you can only crawl. On a crutch you limp and cannot run. With a [b]broken leg[/b], it makes you twice as fast. Far from home? Tie one from branches and rags.
+[*]Both legs missing with no prosthesis: you [b]crawl[/b], slowly, and you can still fight from the ground. Zombies still find you.
 [*][b]Crawler zombies[/b]: hit a zombie's leg hard enough and it drops and crawls after you (sandbox option).
 [/list]
 
@@ -82,9 +83,9 @@ English, Español, Deutsch, Français, Italiano, Polski, Русский, Укр�
 Using Tomb's Player Body? Enable the included optional mod [b]The Only Cure+ - TombBody fit[/b] and load it after both. Stumps and every prosthesis are refitted to Tomb's body, with your own Tomb texture.
 
 [h2]Changelog[/h2]
-[b]3.3.10-3.3.11[/b]: [b]fixed for 42.23[/b]: prostheses can be worn again in MP and on the other side; legless players rise as crawling zombies; the workbench fits legs; carry weight no longer sinks with other mods.
-[b]3.3.8-3.3.9[/b]: cybernetic +1 Strength and taking off legs fixed in MP; no more unwashable blood on stumps.
-[b]3.3.1-3.3.7[/b]: two cybernetic arms hold two-handed weapons; a bite on another limb is no longer cured; antibiotics slow sepsis; no running on a crutch; many MP fixes.
+[b]3.4.0[/b]: [b]rehabilitation[/b]; [b]improvised crutch[/b]; new crutch model, planted when aiming, turning and fighting.
+[b]3.3.12-3.3.13[/b]: [b]stumps no longer break clothes[/b], also modded; [b]download 4 times smaller[/b]; useful crutch.
+[b]3.3.1-3.3.11[/b]: fixed for 42.23; many MP fixes.
 [b]3.3.0[/b]: modular prostheses, cybernetic tier, workbench and paint.
 Full history: [url=https://github.com/Nexconker/TheOnlyCurePlus/blob/main/CHANGELOG.md]CHANGELOG on GitHub[/url].
 

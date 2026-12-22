@@ -8,5 +8,12 @@
     "Tooltip_TOC_CantSelfHigh": "Você não consegue se cortar tão alto. Outra pessoa precisa fazer isso.",
     "Tooltip_TOC_NeedDoctor": "Requer Primeiros Socorros nível %1 ou o Guia de Amputação de Campo",
     "Tooltip_TOC_NeedBrush": "Precisa de um pincel.",
-    "Tooltip_TOC_NeedBench": "Fique ao lado de uma bancada de próteses (receita de Carpintaria)."
+    "Tooltip_TOC_NeedBench": "Fique ao lado de uma bancada de próteses (receita de Carpintaria).",
+    "Tooltip_TOC_Rehab": "Acostume-se mais rápido à prótese. Cansa e dói um pouco.",
+    "Tooltip_TOC_Rehab_Done": "Reabilitação já concluída",
+    "Tooltip_TOC_Rehab_Shock": "Não durante o choque",
+    "Tooltip_TOC_Rehab_NeedProst": "O coto está pronto: é preciso uma prótese para continuar",
+    "Tooltip_TOC_Rehab_Wait": "O membro precisa descansar: faltam %1 h",
+    "Tooltip_TOC_Rehab_Tired": "Cansaço demais para se exercitar",
+    "Tooltip_TOC_Rehab_Vehicle": "Não dentro de um veículo"
 }

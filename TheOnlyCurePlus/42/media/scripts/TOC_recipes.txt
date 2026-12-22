@@ -369,6 +369,25 @@ module TOC
 		}
 	}
 
+	/************* 3.4.0: improvised crutch: no tools, no skill, for a leg broken far from home *******************/
+	craftRecipe Craft_CrutchBranch
+	{
+		timedAction = Making,
+		Time = 150,
+		Tags = InHandCraft;CanBeDoneInDark,
+		category = Medical,
+		NeedToBeLearn = false,
+		inputs
+		{
+			item 2 [Base.TreeBranch2;Base.LongStick;Base.Sapling],
+			item 2 [Base.RippedSheets;Base.RippedSheetsDirty],
+		}
+		outputs
+		{
+			item 1 TOC.CrutchBranch,
+		}
+	}
+
 	/************* 3.1.2: torniquete improvisado (antes sólo salía como botín: "no me deja poner el torniquete")
 	   tiras de tela o un cinturón + algo con lo que retorcerlo (rama, palo, lápiz, cuchara) *******************/
 	craftRecipe Craft_Tourniquet_Arm

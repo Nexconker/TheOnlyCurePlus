@@ -382,6 +382,9 @@ end
 local og_ISUnequipAction_complete = ISUnequipAction.complete
 ---@diagnostic disable-next-line: duplicate-set-field
 function ISUnequipAction:complete()
+    -- 3.3.12 (GitHub #9): en un servidor el objeto puede haber desaparecido entre medias (otro mod lo quitó) y el complete del
+    -- juego falla con "isTwoHandWeapon of non-table: null". No hay nada que desequipar.
+    if self.item == nil then return false end
     local isProst = ProsthesisHandler.SearchAndSetupProsthesis(self.character, self.item, false)
     local result = og_ISUnequipAction_complete(self)
     if isProst then

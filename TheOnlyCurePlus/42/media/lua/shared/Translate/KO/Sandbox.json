@@ -42,12 +42,18 @@
     "Sandbox_TOC_SleepingPillAnesthesia_tooltip": "수술 중 수면제가 마취로 인정되는 최대 비율(퍼센트, 0 = 인정 안 됨). 진통제는 60, 알코올은 50까지 인정된다.",
     "Sandbox_TOC_SelfAmputationHigh": "팔꿈치·무릎 위 자가 절단",
     "Sandbox_TOC_SelfAmputationHigh_tooltip": "생존자가 스스로 위팔이나 허벅지를 절단할 수 있다. 실패하거나 도중에 기절할 확률이 훨씬 높다.",
+    "Sandbox_TOC_CrutchHelpsInjuredLeg": "다친 다리에 목발 도움",
+    "Sandbox_TOC_CrutchHelpsInjuredLeg_tooltip": "다리가 부러지거나 심하게 다쳤을 때 목발을 들고 있으면 심한 절뚝거림이 가벼워져 약 두 배 빨리 걷습니다.",
+    "Sandbox_TOC_CrutchSpeed": "목발 보행 속도 (%%)",
+    "Sandbox_TOC_CrutchSpeed_tooltip": "목발로 걷는 속도, 기본값 대비 퍼센트 (100 = 다리가 없으면 평소 걷는 속도의 절반을 조금 넘고, 다친 다리라면 평소에 가까움).",
     "Sandbox_TOC_CrutchStaminaDrain": "목발 사용 시 지구력 소모 (%%)",
-    "Sandbox_TOC_CrutchStaminaDrain_tooltip": "목발로 걸을 때 추가로 소모되는 지구력, 기본값 대비 퍼센트 (100 = 쉬지 않고 약 1분 걸으면 지침, 0 = 추가 소모 없음).",
+    "Sandbox_TOC_CrutchStaminaDrain_tooltip": "목발로 걸을 때 추가로 소모되는 지구력, 기본값 대비 퍼센트 (100 = 쉬지 않고 약 2분 걸으면 지침, 0 = 추가 소모 없음).",
     "Sandbox_TOC_CrawlStaminaDrain": "기어갈 때 지구력 소모 (%%)",
     "Sandbox_TOC_CrawlStaminaDrain_tooltip": "기어갈 때 추가로 소모되는 지구력, 기본값 대비 퍼센트 (100 = 약 40초 후 지침, 0 = 추가 소모 없음).",
     "Sandbox_TOC_AmputeeTraitStaminaDrain": "숙련된 절단 장애인 (%%)",
     "Sandbox_TOC_AmputeeTraitStaminaDrain_tooltip": "다리 절단 특성을 가지고 시작한 캐릭터는 이미 목발 사용에 익숙하다: 목발과 기어가기 소모량이 위 값의 이 퍼센트가 된다 (50 = 절반).",
     "Sandbox_TOC_HideAmputeeTraits": "절단 특성 숨기기",
-    "Sandbox_TOC_HideAmputeeTraits_tooltip": "캐릭터 생성 화면에 절단 특성이 나타나지 않는다. 이미 가진 캐릭터는 그대로 유지된다."
+    "Sandbox_TOC_HideAmputeeTraits_tooltip": "캐릭터 생성 화면에 절단 특성이 나타나지 않는다. 이미 가진 캐릭터는 그대로 유지된다.",
+    "Sandbox_TOC_RehabDays": "재활 (일)",
+    "Sandbox_TOC_RehabDays_tooltip": "새 의수족을 착용하고 어색함이 사라질 때까지 걸리는 일수입니다. 건강 창의 재활 운동으로 줄일 수 있습니다. 0 = 끔, 처음부터 완전히 작동합니다."
 }

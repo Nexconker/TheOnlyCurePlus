@@ -64,6 +64,16 @@ function TOC_Compat.isCut(player, limbName)
     return dc and dc:getIsCut(limbName) or false
 end
 
+-- 3.4.0: how used to a prosthesis that limb is, 0..100 (100 when the limb is there or the system is off)
+---@param player IsoPlayer
+---@param limbName string
+---@return number
+function TOC_Compat.getRehab(player, limbName)
+    local dc = player and DataController.GetReady(player:getUsername())
+    if not dc or not dc:getIsCut(limbName) then return 100 end
+    return require("TOC/Plus/Rehab").Get(dc, StaticData.LIMBS_TO_AMP_GROUPS_MATCH_IND_STR[limbName])
+end
+
 -- 3.3: bases y cabezales de otros mods (TOC/Plus/ModularAPI, global TOC_Modular; ver API_MODULAR.md)
 local ModularAPI = require("TOC/Plus/ModularAPI")
 TOC_Compat.RegisterHead = ModularAPI.RegisterHead

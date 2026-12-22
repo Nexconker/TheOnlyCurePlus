@@ -90,6 +90,16 @@ option TOC.SleepingPillAnesthesia
     type = integer, min = 0, max = 50, default = 30,
     page = TOC, translation = TOC_SleepingPillAnesthesia,
 }
+option TOC.CrutchHelpsInjuredLeg
+{
+    type = boolean, default = true,
+    page = TOC, translation = TOC_CrutchHelpsInjuredLeg,
+}
+option TOC.CrutchSpeed
+{
+    type = integer, min = 50, max = 150, default = 100,
+    page = TOC, translation = TOC_CrutchSpeed,
+}
 option TOC.CrutchStaminaDrain
 {
     type = integer, min = 0, max = 300, default = 100,
@@ -161,6 +171,12 @@ option TOC.ProsthesisWearMultiplier
 {
     type = double, min = 0.1, max = 5.0, default = 1.0,
     page = TOC, translation = TOC_ProsthesisWearMultiplier,
+}
+
+option TOC.RehabDays
+{
+    type = integer, min = 0, max = 60, default = 7,
+    page = TOC, translation = TOC_RehabDays,
 }
 
 /* ---------- TOC+ : zombies ---------- */

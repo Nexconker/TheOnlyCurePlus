@@ -147,11 +147,13 @@ end
 -- largas (Legs1), vaqueros ajustados (PantsSkinny) y vestidos largos son sólo textura sobre el cuerpo:
 -- con ellas el modelo recortado dejaba el miembro vacío ("brazo invisible con camisa").
 local BL = ItemBodyLocation
-local LEG_COVER = { BL.PANTS, BL.PANTS_EXTRA, BL.BOILERSUIT, BL.FULL_SUIT, BL.FULL_SUIT_HEAD, BL.BATH_ROBE, BL.FULL_ROBE }
--- 3.3.10 (Workshop, judesg): fuera JERSEY: la camiseta de fútbol es de manga corta (malla hasta el hombro) y con el
--- modelo alternativo el antebrazo de la prótesis quedaba invisible
-local ARM_COVER = { BL.JACKET_SUIT, BL.JACKET, BL.JACKET_DOWN, BL.SWEATER, BL.SWEATER_HAT, BL.JACKET_BULKY, BL.JACKET_HAT,
+local LEG_COVER = { BL.PANTS, BL.PANTS_EXTRA, BL.BOILERSUIT, BL.FULL_SUIT, BL.FULL_SUIT_HEAD, BL.FULL_ROBE }      -- 3.3.12: sin BATH_ROBE (llega a la rodilla)
+-- Las prendas de estas ubicaciones que en realidad son de manga corta (ponchos, camiseta de fútbol, chalecos de punto...) las
+-- resuelve prenda por prenda TOC/Plus/StumpLook.lua (3.3.12); antes la prótesis perdía el antebrazo con ellas.
+local ARM_COVER = { BL.JERSEY, BL.JACKET_SUIT, BL.JACKET, BL.JACKET_DOWN, BL.SWEATER, BL.SWEATER_HAT, BL.JACKET_BULKY, BL.JACKET_HAT,
                     BL.JACKET_HAT_BULKY, BL.BOILERSUIT, BL.FULL_SUIT_HEAD, BL.FULL_SUIT, BL.BATH_ROBE, BL.FULL_ROBE }
+
+pcall(function() require("TOC/StaticData").ARM_COVER_LOCATIONS = ARM_COVER end)
 
 local function tocId(name) return ItemBodyLocation.get(ResourceLocation.of(name)) end
 

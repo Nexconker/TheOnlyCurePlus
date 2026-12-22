@@ -8,5 +8,12 @@
     "Tooltip_TOC_CantSelfHigh": "No puedes cortar tan arriba tú solo. Tiene que hacerlo otra persona.",
     "Tooltip_TOC_NeedDoctor": "Necesita Primeros auxilios %1, o la Guía de amputación de campo",
     "Tooltip_TOC_NeedBrush": "Hace falta un pincel.",
-    "Tooltip_TOC_NeedBench": "Ponte junto a un banco de prótesis (receta de Carpintería)."
+    "Tooltip_TOC_NeedBench": "Ponte junto a un banco de prótesis (receta de Carpintería).",
+    "Tooltip_TOC_Rehab": "Acostumbrarse antes a la prótesis. Cansa y duele un poco.",
+    "Tooltip_TOC_Rehab_Done": "Rehabilitación completa",
+    "Tooltip_TOC_Rehab_Shock": "No durante el shock",
+    "Tooltip_TOC_Rehab_NeedProst": "El muñón está listo: hace falta una prótesis para seguir",
+    "Tooltip_TOC_Rehab_Wait": "La extremidad tiene que descansar: faltan %1 h",
+    "Tooltip_TOC_Rehab_Tired": "Demasiado cansancio para hacer ejercicio",
+    "Tooltip_TOC_Rehab_Vehicle": "No dentro de un vehículo"
 }

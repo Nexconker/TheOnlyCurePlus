@@ -75,6 +75,7 @@
     "IGUI_TOC_Sepsis_Dying": "La septicémie me tue.",
     "IGUI_TOC_PhantomPain": "Le membre qui n'est plus là me fait mal.",
     "IGUI_TOC_Convalescent": "Encore affaibli par l'opération.",
+    "IGUI_TOC_CrutchWouldHelp": "Ma jambe est mal en point. M'appuyer sur une béquille aiderait.",
     "IGUI_TOC_NeedCrutch": "Je ne peux pas marcher comme ça. Il me faut une béquille ou une prothèse.",
     "IGUI_TOC_Crawling": "Plus de jambes. Je ne peux que ramper.",
     "IGUI_TOC_NeedBothHands": "Il faut deux mains pour ça.",
@@ -141,5 +142,13 @@
     "IGUI_TOC_WB_ArmLeft": "Bras gauche",
     "IGUI_TOC_WB_Legs": "Jambes",
     "IGUI_TOC_NoHeadCantHold": "Il me manque quelque chose pour le tenir.",
-    "IGUI_TOC_BenchNoRoom": "Pas de place ici pour l'établi."
+    "IGUI_TOC_BenchNoRoom": "Pas de place ici pour l'établi.",
+    "IGUI_TOC_CrutchBroke": "La béquille s'est cassée !",
+    "IGUI_TOC_CrutchCreaks": "Cette béquille est sur le point de céder.",
+    "IGUI_TOC_HP_Rehab": "Rééducation :",
+    "IGUI_TOC_Rehab_Start": "Cette prothèse me rend maladroit. Il me faut du temps et de l'exercice pour m'y habituer.",
+    "IGUI_TOC_Rehab_LegRun": "Je peux courir avec cette jambe maintenant.",
+    "IGUI_TOC_Rehab_LegSprint": "Je peux de nouveau sprinter.",
+    "IGUI_TOC_Rehab_ArmHalf": "Je commence à maîtriser ce bras.",
+    "IGUI_TOC_Rehab_Done": "La prothèse fait maintenant partie de moi."
 }

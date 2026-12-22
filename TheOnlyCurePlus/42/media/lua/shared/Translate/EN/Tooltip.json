@@ -8,5 +8,12 @@
     "Tooltip_TOC_CantSelfHigh": "You cannot cut that high on yourself. Somebody else has to do it.",
     "Tooltip_TOC_NeedDoctor": "Needs First Aid level %1, or the Field Amputation Guide",
     "Tooltip_TOC_NeedBrush": "Needs a paintbrush.",
-    "Tooltip_TOC_NeedBench": "Stand next to a prosthesis workbench (Carpentry recipe)."
+    "Tooltip_TOC_NeedBench": "Stand next to a prosthesis workbench (Carpentry recipe).",
+    "Tooltip_TOC_Rehab": "Get used to the prosthesis faster. Costs stamina and hurts a little.",
+    "Tooltip_TOC_Rehab_Done": "Already fully rehabilitated",
+    "Tooltip_TOC_Rehab_Shock": "Not while in shock",
+    "Tooltip_TOC_Rehab_NeedProst": "The stump is ready: it needs a prosthesis to go on",
+    "Tooltip_TOC_Rehab_Wait": "The limb has to rest: %1 h left",
+    "Tooltip_TOC_Rehab_Tired": "Too tired to exercise",
+    "Tooltip_TOC_Rehab_Vehicle": "Not inside a vehicle"
 }

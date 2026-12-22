@@ -1,5 +1,66 @@
 # Changelog
 
+## 3.4.0
+
+- Rehabilitation. A new prosthesis is clumsy at first and gets better with use. Each limb has its own percentage, shown in
+  the health panel.
+  - Arms: actions up to 25 % slower and melee attacks up to 15 % slower at 0 %, nothing at 100 %.
+  - Legs: under 25 % you limp and cannot run (a crutch helps), under 60 % you run but do not sprint.
+  - Wearing the prosthesis while awake takes about a week; better tiers are learnt a little faster.
+  - "Rehabilitation exercises" in the health panel: every 6 hours, costs stamina, hurts a little, gives XP for that side.
+    Three sessions a day halve the time. Without a prosthesis they prepare the stump up to 30 %.
+  - Amputating the same limb higher up keeps half of the progress. Healed amputations of existing saves and amputee traits
+    start at 100 %.
+  - Sandbox: `RehabDays` (7; 0 turns it off). API: `TOC_Compat.getRehab(player, limbName)`.
+- Crutch, second part.
+  - It stays planted when turning on the spot, aiming, walking while aiming and attacking with the other hand (one-handed
+    weapons, knives and handguns). Before, it was lifted off the ground.
+  - Its own attack: a short jab, and a downward one for zombies on the ground, without swinging it around.
+  - New model for the crutch: aluminium tubes, adjustment holes, wing nuts, foam pads and a rubber tip. New icon.
+- Improvised crutch: 2 branches, long sticks or saplings and 2 ripped sheets, no tools and no skill. 15 % slower, more
+  tiring, and it wears out as you walk (about 2 minutes per point, 10 points). Repaired with rags, tape or glue.
+- Tools: `make_crutch_combat.py`, `preview_crutch_combat.py`, `check_crutch_combat.py`, `make_rehab_nodes.py`, `test_rehab.py`.
+
+## 3.3.13
+
+- The download is about four times smaller, and models load about twice as fast.
+  - Prosthesis models are simplified with a maximum error of 0.5 mm (1 mm for the ones on the ground). The vertices that
+    stay keep their exact position, texture coordinates, normal and bone weight.
+  - The walk animation every garment file carried is gone: the game never uses it for clothes.
+  - The one-piece arms from before 3.3 use the models of the modular bases. They only exist until the save is converted.
+- A useful crutch.
+  - The character leans on it: tip on the ground, pad under the arm, in step with the bad leg, in either hand and also when
+    standing still. Until now it was carried across the chest like a bat and never touched the ground.
+  - With a broken or badly hurt leg, a crutch in either hand turns the heavy limp into a light one: about twice as fast and
+    no stamina cost. With a peg, mechanical or cyber leg on one side and the other leg hurt it helps too. On a bad break
+    you cannot run while leaning on it. The character says once per injury that a crutch would help.
+  - With a leg missing, walking on a crutch is 75 % faster than before and tires you half as fast.
+  - Heavy load, exhaustion and cold slow you down on a crutch as they do when walking.
+  - Sandbox: `CrutchHelpsInjuredLeg` (on) and `CrutchSpeed` (50-150 %).
+- Multiplayer: the crutch and crawling animations are shared with the other players through the game's own variable sync.
+  Before, others saw an amputee on a crutch or on the ground walking normally.
+- TombBody fit 1.2.1: the same smaller models.
+- Tools: `slim_models.py` (run it after the model generators), `make_crutch_anims.py`, `test_crutch.py`, and `sim_anim.py` /
+  `preview_crutch.py`, which draw the character moving with the game's own clips, speed and clothes rules.
+
+## 3.3.12
+
+- Stumps respect clothing. T-shirts, shirts, tights and underwear are painted on the body in this game; the old stump hid
+  the whole arm of the body from the neck down and drew a bare one instead, so any shirt lost its sleeve and shoulder and
+  a white bra strap showed. Now the body itself is cut exactly at the amputation, with its own skin, clothes, blood and
+  tattoos, and the stump is only the last 2 cm. Works with every combination of amputations.
+  - `StumpLook.lua` picks the look for what each character wears: cut body, a mask combined with the vest / dungarees /
+    bowling shirt on top, or the full stump inside a jacket sleeve. Only the look changes, never the worn item.
+  - Clothing mods: the XML of each modded garment is read in the game to know which body masks it brings.
+  - Tomb's Player Body and other body textures show through as they are (TombBody fit 1.2.0 has the new tips).
+  - The tip of a hand or foot stump no longer swings with the hand that is not there.
+- Prosthetic arms under ponchos, football jerseys, sweater vests and rolled-up sleeves are drawn whole again.
+- Surgery finds supplies on the floor and in nearby furniture, not only in the inventory and bags (GitHub #1, hwikuro).
+- Recipes show their names instead of `Craft_Tourniquet_Arm` in all languages (GitHub #3 and PR #4, jiratb).
+- Unequipping an item that no longer exists does not raise an error on servers (GitHub #9, jorgeperse).
+- Tools: `make_stump_look.py` (masks, tips, looks), `sim_clothes.py` (draws outfits with the game's own mask rules) and
+  `test_stump_look.py` (thousands of random outfits of vanilla and installed clothing mods).
+
 ## 3.3.11
 
 - Build 42.23, multiplayer: no prosthesis could be put on. `ProsthesisHandler.Validate` asked `getPlayer()`, which is nil

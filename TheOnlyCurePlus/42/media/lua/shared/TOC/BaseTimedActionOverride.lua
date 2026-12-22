@@ -3,6 +3,7 @@ local CachedDataHandler = require("TOC/Handlers/CachedDataHandler")
 local CommonMethods = require("TOC/CommonMethods")
 local StaticData = require("TOC/StaticData")
 local PostOp = require("TOC/Plus/PostOp")
+local Rehab = require("TOC/Plus/Rehab")
 
 --* Time to perform actions overrides
 local og_ISBaseTimedAction_adjustMaxTime = ISBaseTimedAction.adjustMaxTime
@@ -32,6 +33,7 @@ function ISBaseTimedAction:adjustMaxTime(maxTime)
             local base = StaticData.LIMBS_TIME_MULTIPLIER_IND_NUM[limbName] or 1
             -- level 10 (+prosthesis) brings the multiplier back to 1
             local mult = 1 + (base - 1) * (1 - perkLevelScaled)
+            mult = mult * Rehab.ActionMult(dcInst, group)           -- 3.4.0: a prosthesis you are not used to
             if mult > worst then worst = mult end
         end
     end

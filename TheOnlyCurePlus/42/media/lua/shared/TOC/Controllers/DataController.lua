@@ -25,7 +25,7 @@ end
 
 ---@return prosthesisData
 function DataController.DefaultProsthesis()
-    return { isProstEquipped = false, prostFactor = 0, prostType = nil, wear = 0 }
+    return { isProstEquipped = false, prostFactor = 0, prostType = nil, wear = 0, rehab = 0 }
 end
 
 ---@return plusDataType
@@ -63,6 +63,14 @@ function DataController.Migrate(tocData)
             if p.isProstEquipped == nil then p.isProstEquipped = false end
             if p.prostFactor == nil then p.prostFactor = 0 end
             if p.wear == nil then p.wear = 0 end
+            -- 3.4.0: saves from before the rehabilitation: whoever already healed is used to the prosthesis
+            if p.rehab == nil then
+                p.rehab = 0
+                for limbName, l in pairs(tocData.limbs) do
+                    if StaticData.LIMBS_TO_AMP_GROUPS_MATCH_IND_STR[limbName] == group and type(l) == "table"
+                        and l.isCut and l.isVisible and (l.isCicatrized or p.isProstEquipped) then p.rehab = 100 end
+                end
+            end
         end
     end
     if type(tocData.plus) ~= "table" then
@@ -201,6 +209,7 @@ function DataController:setIsProstEquipped(group, isProstEquipped) self:prost(gr
 function DataController:setProstFactor(group, prostFactor) self:prost(group).prostFactor = prostFactor end
 function DataController:setProstType(group, prostType) self:prost(group).prostType = prostType end
 function DataController:setProstWear(group, wear) self:prost(group).wear = math.max(0, wear or 0) end
+function DataController:setRehab(group, value) self:prost(group).rehab = math.max(0, math.min(100, value or 0)) end
 -- 3.3: cabezal de la prótesis modular puesto en ese grupo (fullType) o nil
 function DataController:setProstHead(group, headType) self:prost(group).headType = headType end
 
@@ -325,6 +334,13 @@ function DataController:getProstWear(group)
     return p and p.wear or 0
 end
 
+---@param group string
+---@return number 0..100, how used to a prosthesis this limb is (3.4.0)
+function DataController:getRehab(group)
+    local p = self.tocData and self.tocData.prostheses[group]
+    return p and p.rehab or 0
+end
+
 --* Limbs data handling *--
 
 ---Set a limb and its dependend limbs as cut
@@ -336,6 +352,18 @@ end
 ---@param cicMult number? multiplier on the cicatrization time (surgery outcome)
 ---@param dirt0 number? initial wound dirtyness
 function DataController:setCutLimb(limbName, isOperated, isCicatrized, isCauterized, surgeonFactor, cicMult, dirt0)
+    -- 3.4.0: rehabilitation starts over; a second, higher amputation of the same limb keeps half of it
+    local group = StaticData.LIMBS_TO_AMP_GROUPS_MATCH_IND_STR[limbName]
+    if group then
+        local hadStump = false
+        for other, g in pairs(StaticData.LIMBS_TO_AMP_GROUPS_MATCH_IND_STR) do
+            if g == group and self:limb(other).isCut then hadStump = true end
+        end
+        local Rehab = require("TOC/Plus/Rehab")
+        self:setRehab(group, Rehab.AfterAmputation(self:getRehab(group), hadStump))
+        self:prost(group).rehabNext = nil
+    end
+
     local cicatrizationTime = 0
     if isCicatrized == false or isCauterized == false then
         cicatrizationTime = math.max(12, (StaticData.LIMBS_CICATRIZATION_TIME_IND_NUM[limbName] - (surgeonFactor or 0)) * (cicMult or 1))

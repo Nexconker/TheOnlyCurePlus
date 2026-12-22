@@ -75,6 +75,7 @@
     "IGUI_TOC_Sepsis_Dying": "Сепсис меня убивает.",
     "IGUI_TOC_PhantomPain": "Болит конечность, которой больше нет.",
     "IGUI_TOC_Convalescent": "Всё ещё слабость в теле после операции.",
+    "IGUI_TOC_CrutchWouldHelp": "С ногой совсем плохо. Костыль бы помог.",
     "IGUI_TOC_NeedCrutch": "Я не могу так ходить. Мне нужен костыль или протез.",
     "IGUI_TOC_Crawling": "Ног нет. Остаётся только ползти.",
     "IGUI_TOC_NeedBothHands": "Для этого нужны две руки.",
@@ -141,5 +142,13 @@
     "IGUI_TOC_WB_ArmLeft": "Левая рука",
     "IGUI_TOC_WB_Legs": "Ноги",
     "IGUI_TOC_NoHeadCantHold": "Мне нечем это держать.",
-    "IGUI_TOC_BenchNoRoom": "Здесь нет места для верстака."
+    "IGUI_TOC_BenchNoRoom": "Здесь нет места для верстака.",
+    "IGUI_TOC_CrutchBroke": "Костыль сломался!",
+    "IGUI_TOC_CrutchCreaks": "Этот костыль вот-вот сломается.",
+    "IGUI_TOC_HP_Rehab": "Реабилитация:",
+    "IGUI_TOC_Rehab_Start": "Протез пока неудобный. Чтобы привыкнуть, нужны время и упражнения.",
+    "IGUI_TOC_Rehab_LegRun": "Теперь на этой ноге можно бегать.",
+    "IGUI_TOC_Rehab_LegSprint": "Я снова могу бежать изо всех сил.",
+    "IGUI_TOC_Rehab_ArmHalf": "Начинаю привыкать к этой руке.",
+    "IGUI_TOC_Rehab_Done": "Протез теперь как часть меня."
 }

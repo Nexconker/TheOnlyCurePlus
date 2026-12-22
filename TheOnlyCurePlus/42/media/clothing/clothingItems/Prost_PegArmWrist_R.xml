@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <clothingItem>
-    <m_MaleModel>Prosthesis\pegArmWrist_R_M</m_MaleModel>
-    <m_FemaleModel>Prosthesis\pegArmWrist_R_F</m_FemaleModel>
-    <m_AltMaleModel>Prosthesis\pegArmWristUnder_R_M</m_AltMaleModel>
-    <m_AltFemaleModel>Prosthesis\pegArmWristUnder_R_F</m_AltFemaleModel>
+    <m_MaleModel>Prosthesis\baseWoodWrist_R_M</m_MaleModel>
+    <m_FemaleModel>Prosthesis\baseWoodWrist_R_F</m_FemaleModel>
+    <m_AltMaleModel>Prosthesis\baseWoodWristUnder_R_M</m_AltMaleModel>
+    <m_AltFemaleModel>Prosthesis\baseWoodWristUnder_R_F</m_AltFemaleModel>
     <m_GUID>82fed6aa-6219-4e07-890c-7c16b5b39677</m_GUID>
     <m_Static>false</m_Static>
     <m_AllowRandomHue>false</m_AllowRandomHue>

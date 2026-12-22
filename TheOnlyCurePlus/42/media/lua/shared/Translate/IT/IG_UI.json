@@ -75,6 +75,7 @@
     "IGUI_TOC_Sepsis_Dying": "La sepsi mi sta uccidendo.",
     "IGUI_TOC_PhantomPain": "Mi fa male l'arto che non c'è più.",
     "IGUI_TOC_Convalescent": "Sono ancora debole per l'operazione.",
+    "IGUI_TOC_CrutchWouldHelp": "La gamba è messa male. Appoggiarmi a una stampella aiuterebbe.",
     "IGUI_TOC_NeedCrutch": "Non posso camminare così. Mi serve una stampella o una protesi.",
     "IGUI_TOC_Crawling": "Niente gambe. Posso solo strisciare.",
     "IGUI_TOC_NeedBothHands": "Servono due mani.",
@@ -141,5 +142,13 @@
     "IGUI_TOC_WB_ArmLeft": "Braccio sinistro",
     "IGUI_TOC_WB_Legs": "Gambe",
     "IGUI_TOC_NoHeadCantHold": "Mi manca qualcosa con cui tenerlo.",
-    "IGUI_TOC_BenchNoRoom": "Qui non c'è spazio per il banco."
+    "IGUI_TOC_BenchNoRoom": "Qui non c'è spazio per il banco.",
+    "IGUI_TOC_CrutchBroke": "La stampella si è rotta!",
+    "IGUI_TOC_CrutchCreaks": "Questa stampella sta per cedere.",
+    "IGUI_TOC_HP_Rehab": "Riabilitazione:",
+    "IGUI_TOC_Rehab_Start": "Questa protesi è goffa. Mi servono tempo ed esercizio per abituarmi.",
+    "IGUI_TOC_Rehab_LegRun": "Ora posso correre con questa gamba.",
+    "IGUI_TOC_Rehab_LegSprint": "Posso di nuovo scattare.",
+    "IGUI_TOC_Rehab_ArmHalf": "Comincio a prendere la mano con questo braccio.",
+    "IGUI_TOC_Rehab_Done": "La protesi ormai fa parte di me."
 }

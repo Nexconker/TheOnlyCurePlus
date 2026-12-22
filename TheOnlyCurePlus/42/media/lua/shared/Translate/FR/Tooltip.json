@@ -8,5 +8,12 @@
     "Tooltip_TOC_CantSelfHigh": "Vous ne pouvez pas couper aussi haut sur vous-même. Quelqu'un d'autre doit le faire.",
     "Tooltip_TOC_NeedDoctor": "Requiert Premiers secours niveau %1, ou le Guide d'amputation de terrain",
     "Tooltip_TOC_NeedBrush": "Nécessite un pinceau.",
-    "Tooltip_TOC_NeedBench": "Placez-vous près d'un établi à prothèses (recette de menuiserie)."
+    "Tooltip_TOC_NeedBench": "Placez-vous près d'un établi à prothèses (recette de menuiserie).",
+    "Tooltip_TOC_Rehab": "S'habituer plus vite à la prothèse. Fatigue et fait un peu mal.",
+    "Tooltip_TOC_Rehab_Done": "Rééducation déjà terminée",
+    "Tooltip_TOC_Rehab_Shock": "Pas en état de choc",
+    "Tooltip_TOC_Rehab_NeedProst": "Le moignon est prêt : il faut une prothèse pour continuer",
+    "Tooltip_TOC_Rehab_Wait": "Le membre doit se reposer : encore %1 h",
+    "Tooltip_TOC_Rehab_Tired": "Trop de fatigue pour faire de l'exercice",
+    "Tooltip_TOC_Rehab_Vehicle": "Pas dans un véhicule"
 }

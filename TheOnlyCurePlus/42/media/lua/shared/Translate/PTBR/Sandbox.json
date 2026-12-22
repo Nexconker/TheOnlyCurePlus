@@ -42,12 +42,18 @@
     "Sandbox_TOC_SleepingPillAnesthesia_tooltip": "Quanto os comprimidos soníferos contam para a anestesia durante a cirurgia, em porcentagem (0 = não contam). Analgésicos contam até 60 e álcool até 50.",
     "Sandbox_TOC_SelfAmputationHigh": "Autoamputação acima do cotovelo e do joelho",
     "Sandbox_TOC_SelfAmputationHigh_tooltip": "Permite que um sobrevivente ampute o próprio braço ou a própria coxa. A chance de falhar ou de desmaiar no meio é muito maior.",
+    "Sandbox_TOC_CrutchHelpsInjuredLeg": "A muleta ajuda com a perna ferida",
+    "Sandbox_TOC_CrutchHelpsInjuredLeg_tooltip": "Segurar uma muleta com a perna quebrada ou muito ferida transforma o mancar forte em leve: cerca de duas vezes mais rápido.",
+    "Sandbox_TOC_CrutchSpeed": "Velocidade com muleta (%%)",
+    "Sandbox_TOC_CrutchSpeed_tooltip": "Velocidade ao andar de muleta, em porcentagem do padrão (100 = um pouco mais da metade da caminhada normal sem uma perna, e quase a normal com a perna ferida).",
     "Sandbox_TOC_CrutchStaminaDrain": "Gasto de resistência com muleta (%%)",
-    "Sandbox_TOC_CrutchStaminaDrain_tooltip": "Resistência extra gasta ao andar de muleta, em porcentagem do padrão (100 = cansado após cerca de um minuto andando sem descanso, 0 = sem custo extra).",
+    "Sandbox_TOC_CrutchStaminaDrain_tooltip": "Resistência extra gasta ao andar de muleta, em porcentagem do padrão (100 = cansado após cerca de dois minutos andando sem descanso, 0 = sem custo extra).",
     "Sandbox_TOC_CrawlStaminaDrain": "Gasto de resistência ao rastejar (%%)",
     "Sandbox_TOC_CrawlStaminaDrain_tooltip": "Resistência extra gasta ao rastejar, em porcentagem do padrão (100 = cansado após cerca de 40 segundos, 0 = sem custo extra).",
     "Sandbox_TOC_AmputeeTraitStaminaDrain": "Amputados experientes (%%)",
     "Sandbox_TOC_AmputeeTraitStaminaDrain_tooltip": "Personagens que começam com um traço de perna amputada já sabem usar muletas: o gasto de resistência com muleta e ao rastejar é esta porcentagem dos valores acima (50 = metade).",
     "Sandbox_TOC_HideAmputeeTraits": "Ocultar características de amputado",
-    "Sandbox_TOC_HideAmputeeTraits_tooltip": "As características de amputado não aparecem na criação de personagem. Personagens que já as têm continuam com elas."
+    "Sandbox_TOC_HideAmputeeTraits_tooltip": "As características de amputado não aparecem na criação de personagem. Personagens que já as têm continuam com elas.",
+    "Sandbox_TOC_RehabDays": "Reabilitação (dias)",
+    "Sandbox_TOC_RehabDays_tooltip": "Dias usando uma prótese nova até ela deixar de ser desajeitada. Os exercícios do painel de saúde encurtam esse tempo. 0 = desativado, as próteses funcionam plenamente desde o início."
 }

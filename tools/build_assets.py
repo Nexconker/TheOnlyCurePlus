@@ -828,19 +828,63 @@ def leg_tourniquet(body, side):
     m.box((c[0], c[1] + 0.03, c[2] - 0.085), (0.008, 0.08, 0.008), bone, (0.8, 0.0, 1.0, 0.5))
     return m
 
+def pipe(m, pts, radii, segs, uv, u_repeat=1, seam=0.25, cap0=False, cap1=False, up=None):
+    """Tubo por una curva 3D: el marco gira con la curva y la costura de la textura lleva vértices propios (tube() no la separa).
+    radii: (r a lo largo de `up`, r perpendicular) por anillo. uv=(u0, v0, u1, v1), v a lo largo del tubo. seam: giro de la costura."""
+    pts = [np.array(p, float) for p in pts]; up = np.array(up if up is not None else (1.0, 0, 0), float); u0, v0, u1, v1 = uv; rings = []; first = len(m.f)
+    L = np.concatenate([[0], np.cumsum([np.linalg.norm(b - a) for a, b in zip(pts, pts[1:])])]); L = L / (L[-1] or 1)
+    for k, p in enumerate(pts):
+        t = pts[min(k + 1, len(pts) - 1)] - pts[max(k - 1, 0)]; t /= np.linalg.norm(t); a = up - t * np.dot(up, t); a /= np.linalg.norm(a); b = np.cross(t, a); r = radii[k]; ring = []
+        for q in range(segs + 1):
+            h = 2 * math.pi * (q / segs + seam); n = a * math.cos(h) / max(r[0], 1e-6) + b * math.sin(h) / max(r[1], 1e-6)
+            ring.append(len(m.v)); m.v.append(p + a * r[0] * math.cos(h) + b * r[1] * math.sin(h)); m.n.append(n / np.linalg.norm(n)); m.uv.append((u0 + (u1 - u0) * (q * u_repeat / segs % 1.0 if q < segs or u_repeat != 1 else 1.0), v0 + (v1 - v0) * L[k])); m.w.append(None)
+        rings.append(ring)
+    for a, b in zip(rings, rings[1:]):
+        for q in range(segs): m.add_tri(a[q], b[q], b[q + 1]); m.add_tri(a[q], b[q + 1], a[q + 1])
+    for on, ring, p, o in ((cap0, rings[0], pts[0], pts[1]), (cap1, rings[-1], pts[-1], pts[-2])):
+        if on:
+            n = p - o; n /= np.linalg.norm(n); c = len(m.v); um, vm = (u0 + u1) / 2, v0 if p is pts[0] else v1
+            m.v.append(p); m.n.append(n); m.uv.append((um, vm)); m.w.append(None)
+            for q in ring[:-1]: m.v.append(m.v[q]); m.n.append(n); m.uv.append((um, vm)); m.w.append(None)
+            for q in range(segs): m.add_tri(c, c + 1 + q, c + 1 + (q + 1) % segs)
+    m.orient(first)
+
 def crutch():
-    """Muleta axilar en el espacio de armas: +Y arriba, origen en la empuñadura, 'hoja' en el plano YZ."""
-    m = MeshB()
-    # dos barras laterales (en Z) desde la contera (-0.55) hasta la almohadilla (+0.35), empuñadura en 0
-    # escala del juego: un bate mide 0.49 unidades (~0.85 m) -> muleta de 1.2 m = 0.70 unidades
-    for dz in (-0.025, 0.025):
-        m.box((0, -0.10, dz), (0.014, 0.70, 0.012), None, (0.0, 0.0, 0.3, 1.0))
-    m.box((0, -0.455, 0), (0.016, 0.03, 0.016), None, (0.3, 0.0, 0.4, 0.3))         # contera
-    m.box((0, -0.475, 0), (0.022, 0.016, 0.022), None, (0.3, 0.3, 0.4, 0.5))        # goma
-    m.box((0, 0.0, 0), (0.024, 0.024, 0.062), None, (0.4, 0.0, 0.6, 1.0))           # empuñadura
-    m.box((0, 0.235, 0), (0.036, 0.03, 0.12), None, (0.6, 0.0, 1.0, 1.0))           # almohadilla axilar
-    for yy in (-0.16, 0.12):
-        m.box((0, yy, 0), (0.007, 0.007, 0.06), None, (0.3, 0.6, 0.4, 0.7))          # travesaños
+    """Muleta axilar de aluminio en el espacio de armas: +Y arriba, origen en la empuñadura, los dos arcos en el plano YZ.
+    3.4.0: tubos de verdad (arcos que se cierran sobre el tubo telescópico, tornillos con palomilla, espuma, contera de goma).
+    MEDIDAS FIJAS por las animaciones: contera -0.444, empuñadura en 0, almohadilla con el centro a 0.186."""
+    m = MeshB(); METAL, HOLES, FOAM, RUBBER, BOLT = (0, 0, .24, 1), (.25, 0, .49, 1), (.50, 0, .74, .74), (.76, 0, .99, .60), (.76, .64, .99, .99)
+    r = .0062
+    for s in (-1, 1):                                                                    # arcos: rectos hasta la empuñadura y se cierran abajo
+        path = [(0, .176, .034), (0, .06, .034), (0, -.06, .034), (0, -.105, .0335), (0, -.135, .0295), (0, -.160, .0225), (0, -.183, .0163), (0, -.205, .0137), (0, -.262, .0135)]
+        pipe(m, [(x, y, s * z) for x, y, z in path], [(r, r)] * len(path), 8, METAL, cap1=True)
+    pipe(m, [(0, -.170, 0), (0, -.30, 0), (0, -.425, 0)], [(.0072, .0072)] * 3, 9, HOLES, cap0=True)                                          # tubo telescópico
+    pipe(m, [(0, -.262, 0), (0, -.274, 0)], [(.0088, .0088)] * 2, 9, (.76, .62, .99, .63), cap0=True, cap1=True)                              # casquillo
+    pipe(m, [(0, -.392, 0), (0, -.396, 0), (0, -.418, 0), (0, -.424, 0), (0, -.436, 0), (0, -.444, 0)], [(.0085, .0085), (.0098, .0098), (.0104, .0104), (.0128, .0128), (.0148, .0148), (.0138, .0138)], 10, RUBBER, cap0=True, cap1=True)   # contera
+    pipe(m, [(0, 0, z) for z in (-.030, -.026, -.013, 0, .013, .026, .030)], [(.0105, .0105), (.0130, .0125), (.0138, .0130), (.0128, .0122), (.0138, .0130), (.0130, .0125), (.0105, .0105)], 10, FOAM, cap0=True, cap1=True)      # empuñadura
+    pad = [(-.066, .1905, .006), (-.062, .1890, .0125), (-.048, .1865, .0165), (-.025, .1845, .0178), (0, .1838, .0180), (.025, .1845, .0178), (.048, .1865, .0165), (.062, .1890, .0125), (.066, .1905, .006)]
+    pipe(m, [(0, y, z) for z, y, _ in pad], [(w, w * .78) for _, _, w in pad], 10, FOAM, cap0=True, cap1=True)                                   # almohadilla: algo hundida en el centro
+    pipe(m, [(0, .105, -.034), (0, .105, .034)], [(.0042, .0042)] * 2, 6, METAL)                                                              # travesaño
+    for y, z in ((0, .034), (-.215, .0135), (-.248, .0135)):                              # tornillos pasantes: cabeza a un lado, palomilla al otro
+        pipe(m, [(0, y, -z - r - .0035), (0, y, -z - r + .002)], [(.0048, .0048)] * 2, 6, BOLT, cap0=True)
+        pipe(m, [(0, y, z + r - .002), (0, y, z + r + .0035)], [(.0045, .0045)] * 2, 6, BOLT, cap1=True)
+        pipe(m, [(0, y - .0085, z + r + .0050), (0, y, z + r + .0030), (0, y + .0085, z + r + .0050)], [(.0016, .0030), (.0026, .0024), (.0016, .0030)], 5, BOLT, cap0=True, cap1=True)
+    return m
+
+def crutch_branch():
+    """3.4.0, muleta improvisada: una rama en horquilla. Mismas medidas que crutch() (contera -0.444, axila +0.185, empuñadura
+    en 0) para que sirvan las mismas animaciones. Textura: v 0..0.62 corteza, 0.66..1 trapo."""
+    m = MeshB(); V = lambda *p: np.array(p, float); ax = (X, Z)
+    bark = dict(uv_u=(0.0, 1.0)); rag = dict(uv_u=(0.0, 1.0), uv_v=(0.68, 0.98))
+    m.tube([V(0, -.444, 0), V(.004, -.40, .003), V(-.005, -.30, -.004), V(.004, -.18, .004), V(-.003, -.07, -.002), V(0, .02, 0)],
+           [(.0085, .0085), (.0105, .010), (.0115, .011), (.012, .013), (.0135, .013), (.015, .017)], ax, segs=8, uv_v=(0.0, 0.62), close_start=True, close_end=True, **bark)
+    for s in (-1, 1):                                                                   # horquilla
+        m.tube([V(0, -.005, 0), V(.003, .06, s * .020), V(-.002, .125, s * .036), V(0, .178, s * .043)], [(.0125, .0125), (.011, .011), (.0095, .0095), (.0085, .0085)], ax, segs=8, uv_v=(0.05, 0.40), close_end=True, **bark)
+    m.tube([V(0, .172, -.064), V(0, .183, -.03), V(0, .180, 0), V(0, .184, .03), V(0, .171, .064)], [(.013, .012), (.018, .016), (.019, .017), (.018, .016), (.013, .012)], (X, Y), segs=9, close_start=True, close_end=True, **rag)   # travesaño forrado de trapo
+    m.tube([V(-.004, .002, -.040), V(0, 0, 0), V(.003, -.002, .044)], [(.0115, .011), (.0135, .0135), (.0115, .011)], (X, Y), segs=8, close_start=True, close_end=True, **rag)      # empuñadura, atada
+    for y, d in ((-.030, .019), (.030, .021), (-.135, .0155)):                           # ataduras
+        m.tube([V(0, y - .012, 0), V(0, y + .012, 0)], [(d, d), (d * .97, d * .97)], ax, segs=8, close_start=True, close_end=True, **rag)
+    m.tube([V(.002, -.205, .008), V(.004, -.185, .030)], [(.006, .006), (.0035, .0035)], ax, segs=6, uv_v=(0.1, 0.2), close_end=True, **bark)     # muñón de una ramita
     return m
 
 def bone_saw(teeth_scale=1.0, teeth_n=20, teeth_w=0.0062):
@@ -959,9 +1003,31 @@ def tex_tourniquet_leg(path):
     img.save(path)
 
 def tex_crutch(path):
-    img = noise_img((64, 64), (190, 190, 195), 6, 4); d = ImageDraw.Draw(img)
-    d.rectangle((19, 0, 25, 64), fill=(50, 50, 50, 255)); d.rectangle((25, 0, 38, 64), fill=(60, 60, 60, 255)); d.rectangle((38, 0, 64, 64), fill=(70, 70, 80, 255))
+    """atlas 128x256: aluminio | aluminio con agujeros de ajuste | espuma | goma y tornillos. El brillo va pintado (el juego apenas da volumen)."""
+    W, H = 128, 256; rng = np.random.default_rng(4); a = np.zeros((H, W, 3))
+    shade = lambda n, lo, hi: lo + (hi - lo) * (0.5 + 0.5 * np.cos((np.arange(n) / n * 2 + 0.0) * 2 * math.pi)) ** 1.6
+    for x0 in (0, 32):
+        a[:, x0:x0 + 32] = (shade(32, 138, 206)[None, :, None] + rng.normal(0, 5, (H, 1, 1)) + rng.normal(0, 2.5, (H, 32, 1))) * np.array([.985, 1, 1.03])
+    y = np.arange(H)[:, None]; foam = 58 + 9 * np.cos(np.arange(32) / 32 * 4 * math.pi)[None] + rng.normal(0, 3.5, (H, 32)) - 13 * ((y % 12) < 3)
+    a[:, 64:96] = foam[..., None] * np.array([1, 1, 1.05])
+    rub = 40 + 7 * np.cos(np.arange(32) / 32 * 4 * math.pi)[None] + rng.normal(0, 2.5, (H, 32)) + 12 * ((y % 22) < 3); a[:, 96:] = rub[..., None]
+    a[156:, 96:] = (shade(32, 96, 150)[None] + rng.normal(0, 4, (H - 156, 32)))[..., None]
+    img = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB").convert("RGBA"); d = ImageDraw.Draw(img); rnd = random.Random(3)
+    for k in range(20, 250, 15):                                                         # agujeros: en las dos caras (±X)
+        for x in (40, 56): d.ellipse((x - 2, k - 2, x + 2, k + 2), fill=(38, 39, 42, 255)); d.arc((x - 3, k - 3, x + 3, k + 3), 20, 160, fill=(222, 224, 230, 255))
+    for _ in range(26):                                                                  # arañazos y roña
+        x, yy = rnd.randrange(64), rnd.randrange(H); d.line((x, yy, x + rnd.randint(-2, 2), yy + rnd.randint(3, 12)), fill=rnd.choice(((112, 112, 114, 255), (226, 228, 233, 255), (120, 104, 84, 255))))
     img.save(path)
+
+def tex_crutch_branch(path):
+    img = noise_img((64, 128), (104, 80, 56), 12, 21).convert("RGBA"); d = ImageDraw.Draw(img); rnd = random.Random(7)
+    for _ in range(70):                                                                  # corteza: vetas verticales y nudos
+        x, y, h = rnd.randrange(64), rnd.randrange(80), rnd.randrange(6, 26); c = rnd.choice(((74, 55, 38, 255), (128, 102, 74, 255), (86, 66, 46, 255))); d.line((x, y, x + rnd.choice((-1, 0, 1)), min(80, y + h)), fill=c)
+    for _ in range(4):
+        x, y = rnd.randrange(4, 60), rnd.randrange(8, 72); d.ellipse((x - 3, y - 4, x + 3, y + 4), fill=(66, 48, 33, 255), outline=(126, 98, 70, 255))
+    rag = noise_img((64, 48), (176, 164, 142), 7, 22).convert("RGBA"); r = ImageDraw.Draw(rag)
+    for y in range(-32, 48, 9): r.line((0, y + 16, 64, y), fill=(140, 128, 106, 255), width=1); r.line((0, y + 18, 64, y + 2), fill=(196, 185, 163, 255), width=1)
+    img.paste(rag, (0, 82)); img.save(path)
 
 def tex_bonesaw(path):
     img = noise_img((128, 128), (196, 198, 204), 6, 5); d = ImageDraw.Draw(img)
@@ -1026,9 +1092,30 @@ def ic_bonesaw(d, img):
 def ic_kit(d, img):
     d.rounded_rectangle((3, 8, 29, 27), 3, fill=(220, 220, 225, 255), outline=(120, 120, 125, 255))
     d.rectangle((12, 4, 20, 9), fill=(120, 120, 125, 255)); d.rectangle((14, 13, 18, 23), fill=(200, 30, 30, 255)); d.rectangle((11, 16, 21, 20), fill=(200, 30, 30, 255))
+def ic_big(img, paint):
+    """dibuja a 8x, inclinado como los iconos de armas del juego, y reduce"""
+    b = Image.new("RGBA", (256, 256), (0, 0, 0, 0)); paint(ImageDraw.Draw(b)); b = b.rotate(-32, Image.BICUBIC, center=(128, 128)); img.paste(b.resize((32, 32), Image.LANCZOS), (0, 0))
 def ic_crutch(d, img):
-    d.rectangle((12, 2, 20, 6), fill=(60, 60, 60, 255)); d.rectangle((13, 6, 15, 29), fill=(190, 190, 195, 255)); d.rectangle((17, 6, 19, 29), fill=(190, 190, 195, 255))
-    d.rectangle((11, 14, 21, 17), fill=(60, 60, 60, 255)); d.rectangle((14, 27, 18, 31), fill=(40, 40, 40, 255))
+    def paint(g):
+        O, A, H = (52, 54, 58, 255), (176, 179, 186, 255), (222, 225, 231, 255)
+        for w, c, o in ((17, O, 0), (10, A, 0), (3, H, -2)):
+            for s in (-1, 1): g.line([(128 + s * 27 + o, 22), (128 + s * 27 + o, 118), (128 + s * 11 + o, 160), (128 + s * 9 + o, 178)], fill=c, width=w, joint="curve")
+            g.line((128 + o, 160, 128 + o, 236), fill=c, width=w + 2)
+        for y in range(186, 226, 12): g.ellipse((125, y, 131, y + 6), fill=O)
+        g.rounded_rectangle((84, 6, 172, 32), 12, fill=(28, 28, 31, 255)); g.rounded_rectangle((90, 9, 166, 19), 5, fill=(86, 86, 92, 255))
+        g.rounded_rectangle((92, 78, 164, 100), 9, fill=(28, 28, 31, 255)); g.rounded_rectangle((97, 81, 159, 89), 4, fill=(82, 82, 88, 255))
+        g.polygon(((116, 226), (140, 226), (147, 250), (109, 250)), fill=(26, 26, 28, 255))
+    ic_big(img, paint)
+def ic_crutchbranch(d, img):
+    def paint(g):
+        O, A, H, R, r = (52, 37, 25, 255), (122, 92, 62, 255), (158, 124, 88, 255), (190, 178, 154, 255), (112, 101, 82, 255)
+        for w, c, o in ((22, O, 0), (14, A, 0), (4, H, -3)):
+            for s in (-1, 1): g.line([(128 + s * 32 + o, 20), (128 + s * 20 + o, 66), (128 + o, 112)], fill=c, width=w - 3, joint="curve")
+            g.line([(128 + o, 104), (122 + o, 160), (132 + o, 204), (127 + o, 248)], fill=c, width=w, joint="curve")
+        for x0, y0, x1, y1 in ((78, 6, 178, 34), (94, 96, 162, 118), (108, 146, 142, 162)):
+            g.rounded_rectangle((x0, y0, x1, y1), 9, fill=r); g.rounded_rectangle((x0 + 4, y0 + 3, x1 - 4, y1 - 7), 6, fill=R)
+            for x in range(x0 + 14, x1 - 8, 18): g.line((x, y0 + 4, x - 7, y1 - 4), fill=r, width=3)
+    ic_big(img, paint)
 def ic_guide(d, img):
     d.rectangle((5, 3, 27, 29), fill=(235, 235, 230, 255), outline=(90, 90, 90, 255)); d.rectangle((5, 3, 27, 10), fill=(160, 30, 30, 255))
     d.line((9, 14, 23, 14), fill=(60, 60, 60, 255)); d.line((9, 18, 23, 18), fill=(60, 60, 60, 255)); d.line((9, 22, 19, 22), fill=(60, 60, 60, 255))
@@ -1052,7 +1139,7 @@ def ic_tourniquet_leg(d, img):
 def build_icons():
     icon("SeveredHand", ic_hand); icon("SeveredForeArm", ic_forearm); icon("SeveredUpperArm", ic_upperarm)
     icon("SeveredFoot", ic_foot); icon("SeveredLowerLeg", ic_lowerleg); icon("SeveredUpperLeg", ic_upperleg)
-    icon("BoneSaw", ic_bonesaw); icon("SurgicalKit", ic_kit); icon("Crutch", ic_crutch); icon("FieldSurgeryGuide", ic_guide)
+    icon("BoneSaw", ic_bonesaw); icon("SurgicalKit", ic_kit); icon("Crutch", ic_crutch); icon("CrutchBranch", ic_crutchbranch); icon("FieldSurgeryGuide", ic_guide)
     icon("PegArm", ic_pegarm); icon("MedicalArm", ic_medicalarm); icon("PegLeg", ic_pegleg); icon("MechLeg", ic_mechleg); icon("MedicalLeg", ic_medicalleg)
     icon("LegTourniquet", ic_tourniquet_leg)
     # rasgos: lado derecho = espejo de los de TOC; piernas: dibujo simple
@@ -1100,6 +1187,18 @@ def build_overlays():
 PROST_LEG_BUILDERS = {"pegLeg": lambda b, sd, lv: peg_leg(b, sd, lv), "mechLeg": lambda b, sd, lv: mech_leg(b, sd, False, lv), "medicalLeg": lambda b, sd, lv: mech_leg(b, sd, True, lv)}
 PROST_ARM_BUILDERS = {"pegArm": lambda b, sd, lv: peg_arm(b, sd, lv), "hookArm": lambda b, sd, lv: hook_arm(b, sd, lv), "normalArm": lambda b, sd, lv: mech_arm(b, sd, False, lv), "medicalArm": lambda b, sd, lv: mech_arm(b, sd, True, lv)}
 
+def lay(mesh):
+    """tumbado en el suelo (también en build_models)"""
+    c = np.mean(mesh.v, axis=0); R = np.array([[0, 1, 0], [-1, 0, 0], [0, 0, 1]], float); m2 = mesh.transformed(lambda p: (p - c) @ R.T)
+    mn = np.min(m2.v, axis=0); m2 = m2.transformed(lambda p: p - np.array([0, mn[1] - 0.002, 0])); m2.n = [n @ R.T for n in mesh.n]; return m2
+
+def build_crutch_branch():
+    """sólo las dos muletas, sin regenerar el resto"""
+    tex_crutch(out("textures", "Weapons", "crutch.png")); icon("Crutch", ic_crutch)
+    write_static(out("models_X", "Weapons", "Crutch.X"), "Crutch", "Weapons/crutch", crutch()); write_static(out("models_X", "Weapons", "Crutch_Ground.X"), "Crutch_Ground", "Weapons/crutch", lay(crutch()))
+    tex_crutch_branch(out("textures", "Weapons", "crutchbranch.png")); icon("CrutchBranch", ic_crutchbranch)
+    write_static(out("models_X", "Weapons", "CrutchBranch.X"), "CrutchBranch", "Weapons/crutchbranch", crutch_branch()); write_static(out("models_X", "Weapons", "CrutchBranch_Ground.X"), "CrutchBranch_Ground", "Weapons/crutchbranch", lay(crutch_branch()))
+
 def build_models():
     report = {}
     report["stumps"] = build_leg_stumps()
@@ -1132,8 +1231,9 @@ def build_models():
         report[nm] = write_static(out("models_X", folder, nm + ".X"), nm, tex, lay(mesh))
     # armas / herramientas
     report["Crutch"] = write_static(out("models_X", "Weapons", "Crutch.X"), "Crutch", "Weapons/crutch", crutch())
+    report["CrutchBranch"] = write_static(out("models_X", "Weapons", "CrutchBranch.X"), "CrutchBranch", "Weapons/crutchbranch", crutch_branch())
     report["BoneSaw"] = write_static(out("models_X", "Weapons", "BoneSaw.X"), "BoneSaw", "Weapons/bonesaw", bone_saw())
-    for nm, mesh, tex in (("Crutch_Ground", crutch(), "Weapons/crutch"), ("BoneSaw_Ground", bone_saw(), "Weapons/bonesaw")):
+    for nm, mesh, tex in (("Crutch_Ground", crutch(), "Weapons/crutch"), ("CrutchBranch_Ground", crutch_branch(), "Weapons/crutchbranch"), ("BoneSaw_Ground", bone_saw(), "Weapons/bonesaw")):
         report[nm] = write_static(out("models_X", "Weapons", nm + ".X"), nm, tex, lay(mesh))
     # miembros cercenados (suelo)
     for part in ("Hand", "ForeArm", "UpperArm", "Foot", "LowerLeg", "UpperLeg"):
@@ -1152,12 +1252,14 @@ def build_textures():
     tex_metal(out("textures", "Prosthesis", "medicalArm.png"), 5, True, foot=(196, 190, 180, 255))
     tex_tourniquet_leg(out("textures", "Surgery", "tourniquetLeg.png"))
     tex_crutch(out("textures", "Weapons", "crutch.png"))
+    tex_crutch_branch(out("textures", "Weapons", "crutchbranch.png"))
     tex_bonesaw(out("textures", "Weapons", "bonesaw.png"))
 
 if __name__ == "__main__":
     what = sys.argv[2] if len(sys.argv) > 2 else "all"
     if what in ("all", "textures"): build_textures(); print("textures ok")
     if what in ("all", "icons"): build_icons(); build_overlays(); print("icons+overlays ok")
+    if what == "crutches": build_crutch_branch(); print("muletas ok")
     if what in ("all", "models"):
         rep = build_models()
         for k, v in rep.items(): print(k, v)

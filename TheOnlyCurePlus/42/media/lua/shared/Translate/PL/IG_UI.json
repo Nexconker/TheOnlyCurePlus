@@ -75,6 +75,7 @@
     "IGUI_TOC_Sepsis_Dying": "Sepsa mnie zabija.",
     "IGUI_TOC_PhantomPain": "Boli kończyna, której już nie ma.",
     "IGUI_TOC_Convalescent": "Organizm wciąż jest osłabiony po operacji.",
+    "IGUI_TOC_CrutchWouldHelp": "Noga jest w złym stanie. Kula by pomogła.",
     "IGUI_TOC_NeedCrutch": "Nie mogę tak chodzić. Potrzebuję kuli albo protezy.",
     "IGUI_TOC_Crawling": "Bez nóg. Mogę się tylko czołgać.",
     "IGUI_TOC_NeedBothHands": "Do tego potrzeba dwóch rąk.",
@@ -141,5 +142,13 @@
     "IGUI_TOC_WB_ArmLeft": "Lewa ręka",
     "IGUI_TOC_WB_Legs": "Nogi",
     "IGUI_TOC_NoHeadCantHold": "Brakuje mi czegoś, czym mógłbym to trzymać.",
-    "IGUI_TOC_BenchNoRoom": "Nie ma tu miejsca na stół."
+    "IGUI_TOC_BenchNoRoom": "Nie ma tu miejsca na stół.",
+    "IGUI_TOC_CrutchBroke": "Kula się złamała!",
+    "IGUI_TOC_CrutchCreaks": "Ta kula zaraz nie wytrzyma.",
+    "IGUI_TOC_HP_Rehab": "Rehabilitacja:",
+    "IGUI_TOC_Rehab_Start": "Ta proteza jest nieporęczna. Potrzebuję czasu i ćwiczeń, żeby się przyzwyczaić.",
+    "IGUI_TOC_Rehab_LegRun": "Mogę już biegać na tej nodze.",
+    "IGUI_TOC_Rehab_LegSprint": "Znów mogę biec sprintem.",
+    "IGUI_TOC_Rehab_ArmHalf": "Zaczynam opanowywać tę rękę.",
+    "IGUI_TOC_Rehab_Done": "Proteza jest już częścią mnie."
 }

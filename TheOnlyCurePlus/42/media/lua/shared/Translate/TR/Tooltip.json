@@ -8,5 +8,12 @@
     "Tooltip_TOC_CantSelfHigh": "Kendinde bu kadar yukarıdan kesemezsin. Bunu başka biri yapmalı.",
     "Tooltip_TOC_NeedDoctor": "İlk Yardım seviyesi %1 ya da Saha Amputasyon Rehberi gerekir",
     "Tooltip_TOC_NeedBrush": "Fırça gerekir.",
-    "Tooltip_TOC_NeedBench": "Bir protez tezgâhının yanında dur (marangozluk tarifi)."
+    "Tooltip_TOC_NeedBench": "Bir protez tezgâhının yanında dur (marangozluk tarifi).",
+    "Tooltip_TOC_Rehab": "Proteze daha çabuk alışmanı sağlar. Yorar ve biraz acıtır.",
+    "Tooltip_TOC_Rehab_Done": "Rehabilitasyon zaten tamamlandı",
+    "Tooltip_TOC_Rehab_Shock": "Şoktayken yapılamaz",
+    "Tooltip_TOC_Rehab_NeedProst": "Güdük hazır: devam etmek için protez gerekli",
+    "Tooltip_TOC_Rehab_Wait": "Uzvun dinlenmesi gerekiyor: %1 saat kaldı",
+    "Tooltip_TOC_Rehab_Tired": "Egzersiz için çok yorgunsun",
+    "Tooltip_TOC_Rehab_Vehicle": "Araç içinde yapılamaz"
 }

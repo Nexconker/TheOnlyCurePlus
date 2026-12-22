@@ -22,7 +22,7 @@ local StaticData = {}
 ---Mod name, used to setup Global Mod Data and various stuff. Kept as "TOC" so that
 ---saves made with the original mod keep working after switching to TOC+.
 StaticData.MOD_NAME = "TOC"
-StaticData.PLUS_VERSION = "3.3.11"
+StaticData.PLUS_VERSION = "3.4.0"
 
 StaticData.COMPAT_42 = luautils.stringStarts(getGameVersion(), "42")
 
@@ -268,7 +268,12 @@ StaticData.DISINFECTANT_TYPES = {
 }
 
 StaticData.SURGERY_RECIPE = "TOC.FieldSurgery"      -- recipe name used as "knowledge" flag
-StaticData.CRUTCH_TAG = "toc:crutch"
+-- 3.4.0: everything that works as a crutch. speed / drain: multipliers over the normal one;
+-- secondsPerPoint: walking on it wears it out (seconds of walking per condition point; nil = only by hitting)
+StaticData.CRUTCHES = {
+    ["TOC.Crutch"]       = { speed = 1.00, drain = 1.0 },
+    ["TOC.CrutchBranch"] = { speed = 0.85, drain = 1.5, secondsPerPoint = 120 },
+}
 
 ------------------
 --* Prostheses (TOC+ tiers)

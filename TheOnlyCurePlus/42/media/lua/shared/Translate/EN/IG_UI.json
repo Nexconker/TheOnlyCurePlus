@@ -75,6 +75,7 @@
     "IGUI_TOC_Sepsis_Dying": "The sepsis is killing me.",
     "IGUI_TOC_PhantomPain": "The limb that is not there hurts.",
     "IGUI_TOC_Convalescent": "Still weak from the surgery.",
+    "IGUI_TOC_CrutchWouldHelp": "My leg is bad. Leaning on a crutch would help.",
     "IGUI_TOC_NeedCrutch": "I cannot walk like this. I need a crutch or a prosthesis.",
     "IGUI_TOC_Crawling": "No legs. All I can do is crawl.",
     "IGUI_TOC_NeedBothHands": "That needs two hands.",
@@ -141,5 +142,13 @@
     "IGUI_TOC_WB_ArmLeft": "Left arm",
     "IGUI_TOC_WB_Legs": "Legs",
     "IGUI_TOC_NoHeadCantHold": "I need something to hold it with.",
-    "IGUI_TOC_BenchNoRoom": "No room here for the workbench."
+    "IGUI_TOC_BenchNoRoom": "No room here for the workbench.",
+    "IGUI_TOC_CrutchBroke": "The crutch broke!",
+    "IGUI_TOC_CrutchCreaks": "This crutch is about to give way.",
+    "IGUI_TOC_HP_Rehab": "Rehabilitation:",
+    "IGUI_TOC_Rehab_Start": "This prosthesis feels clumsy. I need time and exercise to get used to it.",
+    "IGUI_TOC_Rehab_LegRun": "I can run with this leg now.",
+    "IGUI_TOC_Rehab_LegSprint": "I can sprint again.",
+    "IGUI_TOC_Rehab_ArmHalf": "I am getting the hang of this arm.",
+    "IGUI_TOC_Rehab_Done": "The prosthesis feels like part of me."
 }

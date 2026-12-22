@@ -80,7 +80,7 @@ def p_cover(c, y):
     c.setFillColor(BONE); c.setFont("Title", 42); c.drawString(M + 48, PH - 180, "FIELD SURGERY")
     c.setFillColor(RED); c.rect(M, PH - 196, 360, 4, fill=1, stroke=0)
     c.setFillColor(GOLD); c.setFont("Title", 30); c.drawString(M, PH - 236, "PLAYER GUIDE")
-    c.setFillColor(GREY); c.setFont("Body", 12); c.drawString(M, PH - 256, "Version 3.3.11  ·  Project Zomboid Build 42  ·  Singleplayer and multiplayer")
+    c.setFillColor(GREY); c.setFont("Body", 12); c.drawString(M, PH - 256, "Version 3.4.0  ·  Project Zomboid Build 42  ·  Singleplayer and multiplayer")
     flow(c, [P("Everything you need to survive a bite, cut the limb off properly, heal, and get back on your feet "
                "(or onto a mechanical one). Every box, tab and line marked like " + link("this", "contents") +
                " is clickable. Use the bookmarks panel of your PDF reader to jump around.", "body")], M - 8, PH - 350, 340, 90)
@@ -404,6 +404,7 @@ R_LEGS = [
     ("MechLeg", "Mechanical Leg", "Welding 4", "3 metal pipes, 1 sheet metal, 4 screws, 1 leather strips, blowtorch, 4 rods", ""),
     ("CyberLeg", "Cybernetic Leg", "Welding 7, Electrical 6, Mechanics 6", "3 sheet metal, 2 aluminium, car battery charger, motion sensor, 8 electronics scrap, 5 wire, 14 screws, blowtorch, 5 rods", "welding mask, screwdriver, wrench"),
     ("Crutch", "Crutch", "Carpentry 1", "2 planks, 4 nails, 2 ripped sheets", "hammer"),
+    ("CrutchBranch", "Improvised Crutch", "None", "2 branches, long sticks or saplings, 2 ripped sheets", ""),
     ("ProsthesisWorkbench", "Prosthesis Workbench", "Carpentry 3", "8 planks, 20 nails, 1 sheet metal, 8 screws", "hammer, saw, screwdriver"),
 ]
 def recipe_table(rows, w):
@@ -426,7 +427,7 @@ def p_recipes2(c, y):
     col(c, [P("LEGS, CRUTCH & WORKBENCH", "h2"), recipe_table(R_LEGS, X1 - X0)], X0, y, X1 - X0, ybot=y - 206)
     w = (X1 - X0 - 24) / 3; yt = y - 214
     panel(c, X0, YB, X1 - X0, 112, stroke=EDGE)
-    gallery(c, [("crutch", "Crutch", "legs"), ("legs_peg", "Peg leg", "legs"), ("legs_mech", "Mechanical leg", "legs"),
+    gallery(c, [("crutch", "Crutch", "legs"), ("crutchbranch", "Improvised", "legs"), ("legs_peg", "Peg leg", "legs"), ("legs_mech", "Mechanical leg", "legs"),
                 ("legs_medical", "Medical leg (loot)", "legs"), ("legs_cyber", "Cybernetic leg", "legs"), ("prop_bench", "Workbench", "workbench")],
             X0 + 4, YB + 2, X1 - X0 - 8, 108)
     col(c, [P("SURGERY ITEMS", "h3"),
@@ -449,13 +450,17 @@ def p_legs(c, y):
     w1 = 470
     rows = [["How you move", "When", "What you can do"],
             ["<b>CRAWL</b>", "Both legs missing, or one missing and no crutch", "Crawl on the ground. No running. Stamina drains. You can still fight from the ground."],
-            ["<b>CRUTCH</b>", "One leg missing, crutch in a hand", "Walk only, no running. Stamina drains."],
+            ["<b>CRUTCH</b>", "One leg missing, crutch in a hand", "Walk only, no running, at a bit over half your normal pace. Stamina drains slowly."],
+            ["<b>HURT LEG</b>", "Broken or badly hurt leg, crutch in a hand", "You limp lightly instead of heavily: about twice as fast, no stamina cost. No running on a bad break."],
             ["<b>PEG</b>", "Peg leg worn", "Run, but never sprint."],
-            ["<b>FULL</b>", "Mechanical, medical or cyber leg (or no leg amputated)", "Normal. The cyber leg runs 10% faster than a healthy leg."]]
-    col(c, [P("FOUR WAYS TO MOVE", "h2"), table(rows, [62, 150, None]), Spacer(1, 6)] + bullets([
+            ["<b>FULL</b>", "Mechanical, medical or cyber leg (or no leg amputated)", "Normal, once you are used to it. The cyber leg runs 10% faster than a healthy leg."]]
+    col(c, [P("FIVE WAYS TO MOVE", "h2"), table(rows, [62, 150, None]), Spacer(1, 6)] + bullets([
         "A leg counts as missing from any leg amputation (foot, lower leg or thigh) without a prosthesis on that side.",
+        "<b>Rehabilitation</b>: a new prosthetic leg limps and cannot run (under 25%), then runs without sprinting (under 60%). "
+        "New arms are slower to act and hit. Wear it (about a week) and use <b>Rehabilitation exercises</b> in the health panel, every 6 hours.",
+        "<b>Improvised crutch</b> (branches and rags): 15% slower, more tiring, and it breaks after about 20 minutes of walking.",
         "One prosthetic leg and one missing leg: you still need a crutch.",
-        "Crutch: about 1 minute of walking to get tired; crawling: about 40 seconds (sandbox <i>CrutchStaminaDrain</i>, "
+        "Crutch: about 2 minutes of walking to get tired; crawling: about 40 seconds (sandbox <i>CrutchStaminaDrain</i>, "
         "<i>CrawlStaminaDrain</i>). Characters who start as amputees tire half as fast.",
         "Leg amputee traits give you a crutch at the start. Recipe: " + link("Crutch", "recipes2") + "."], "small"),
         X0, y, w1, ybot=YB + 178)
@@ -555,7 +560,9 @@ def p_options(c, y):
             ["Cicatrization speed", "1", "Higher heals faster"],
             ["Phantom pain / Carry penalty", "on / on", ""],
             ["Prostheses wear out / wear speed", "on / 1.0", "0.1 = ten times slower"],
+            ["Crutch helps an injured leg / crutch speed", "on / 100%", "Speed from 50% to 150%"],
             ["Crutch / crawl stamina drain", "100% / 100%", "Experienced amputees pay 50%"],
+            ["Rehabilitation (days)", "7", "Until a new prosthesis stops being clumsy. 0 = off"],
             ["Sleeping pills as anaesthesia", "30", ""],
             ["Reveal the outcome after surgery", "off", "Tells you at once if it worked"],
             ["Enable zombie amputations", "<b>off</b>", "Zombies lose the limb you hit hard"],

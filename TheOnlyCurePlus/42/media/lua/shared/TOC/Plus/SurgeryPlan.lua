@@ -16,35 +16,48 @@ local function Usable(item)
     return not (okc and isEmpty)                                                                          -- whisky vacío
 end
 
----3.3.5: también dentro de bolsas (FindAndReturn no busca en ellas; QueueSurgery ya pasa los objetos al inventario)
-local function FirstUsable(inv, fullType, exclude)
-    local ok, list = pcall(function() return inv:getAllTypeRecurse(fullType) end)
-    if ok and list then
-        for i = 0, list:size() - 1 do
+---Dónde se busca el material, por orden: el inventario (con sus bolsas) y, en el cliente, lo que haya al alcance en el
+---panel de botín: suelo, muebles, maletero (3.3.12, GitHub #1 de hwikuro). QueueSurgery trae al inventario lo que falte
+---antes de empezar, así que el servidor sólo tiene que mirar el inventario.
+---@param player IsoPlayer
+---@return ItemContainer[]
+local function Containers(player)
+    local inv = player:getInventory()
+    local out = { inv }
+    if isServer() or not player:isLocalPlayer() then return out end
+    pcall(function()
+        local list = ISInventoryPaneContextMenu.getContainers(player)
+        for i = 0, (list and list:size() or 0) - 1 do
+            local c = list:get(i)
+            if c and c ~= inv then out[#out + 1] = c end
+        end
+    end)
+    return out
+end
+
+---3.3.5: también dentro de bolsas (FindAndReturn no busca en ellas)
+---@param conts ItemContainer[]
+local function FirstUsable(conts, fullType, exclude)
+    for _, inv in ipairs(conts) do
+        local ok, list = pcall(function() return inv:getAllTypeRecurse(fullType) end)
+        for i = 0, (ok and list and list:size() or 0) - 1 do
             local it = list:get(i)
             if it ~= exclude and Usable(it) then return it end
         end
-        return nil
     end
-    local it = inv:FindAndReturn(fullType)
-    if it and it ~= exclude and Usable(it) then return it end
     return nil
 end
 
-local function FindAny(inv, fullType)
-    return inv:FindAndReturn(fullType) or inv:getFirstTypeRecurse(fullType)
-end
-
----@param inv ItemContainer
+---@param conts ItemContainer[]
 ---@param types table<string, number>
 ---@param highest boolean? true: gana el valor más alto (potencia del desinfectante); si no, el tier más bajo (sierras, hojas)
 ---@param exclude InventoryItem? objeto que no se puede usar (la venda que se va a poner)
 ---@return InventoryItem?, number?
-local function FindBestOfTypes(inv, types, highest, exclude)
+local function FindBestOfTypes(conts, types, highest, exclude)
     local best, bestTier = nil, highest and -1 or 99
     for fullType, tier in pairs(types) do
         if (highest and tier > bestTier) or (not highest and tier < bestTier) then
-            local item = FirstUsable(inv, fullType, exclude)
+            local item = FirstUsable(conts, fullType, exclude)
             if item then best, bestTier = item, tier end
         end
     end
@@ -54,20 +67,21 @@ end
 ---@param player IsoPlayer
 ---@return InventoryItem?
 function SurgeryPlan.GetBandageItem(player)
-    local inv = player:getInventory()
-    return FindAny(inv, "Base.AlcoholBandage") or FindAny(inv, "Base.Bandage") or FindAny(inv, "Base.AlcoholRippedSheets") or FindAny(inv, "Base.RippedSheets")
+    local conts = Containers(player)
+    return FirstUsable(conts, "Base.AlcoholBandage") or FirstUsable(conts, "Base.Bandage")
+        or FirstUsable(conts, "Base.AlcoholRippedSheets") or FirstUsable(conts, "Base.RippedSheets")
 end
 
 ---Suture needle, or thread (only if there is a needle too)
 ---@param player IsoPlayer
 ---@return InventoryItem?
 function SurgeryPlan.GetStitchesItem(player)
-    local inv = player:getInventory()
-    local sutureNeedle = FindAny(inv, "Base.SutureNeedle")
+    local conts = Containers(player)
+    local sutureNeedle = FirstUsable(conts, "Base.SutureNeedle")
     if sutureNeedle then return sutureNeedle end
-    local needle = FindAny(inv, "Base.Needle")
+    local needle = FirstUsable(conts, "Base.Needle")
     if not needle then return nil end
-    local thread = FindAny(inv, "Base.Thread")
+    local thread = FirstUsable(conts, "Base.Thread")
     if thread and thread:getUseDelta() > 0 then return thread end
     return nil
 end
@@ -106,24 +120,24 @@ end
 ---@param toolItem InventoryItem?
 ---@return table plan
 function SurgeryPlan.Gather(surgeon, patient, limbName, toolItem)
-    local inv = surgeon:getInventory()
+    local conts = Containers(surgeon)
     local plan = {}
     plan.limbName = limbName
     plan.isLeg = StaticData.IsLegLimb(limbName)
     plan.selfOp = (surgeon == patient)
     -- above the elbow / knee on yourself: only with the sandbox option SelfAmputationHigh, and much riskier
     plan.selfHigh = plan.selfOp and StaticData.NO_SELF_SURGERY_PARTS_IND_STR[string.match(limbName, "^(%a+)_") or ""] == true
-    plan.toolItem = toolItem or FindBestOfTypes(inv, StaticData.SAWS_TYPES)
+    plan.toolItem = toolItem or FindBestOfTypes(conts, StaticData.SAWS_TYPES)
     plan.toolType = plan.toolItem and plan.toolItem:getFullType() or nil
     plan.toolTier = plan.toolType and StaticData.SAWS_TYPES[plan.toolType] or nil
-    plan.bladeItem, plan.bladeTier = FindBestOfTypes(inv, StaticData.BLADE_TYPES)
+    plan.bladeItem, plan.bladeTier = FindBestOfTypes(conts, StaticData.BLADE_TYPES)
     plan.bladeType = plan.bladeItem and plan.bladeItem:getFullType() or nil
     -- 3.3.5 (revisión): la venda primero, y el desinfectante nunca es esa misma venda (con una sola venda con alcohol se
     -- gastaba al desinfectar y luego no había con qué vendar). Y gana el de MÁS potencia: antes ganaba el de menos
     -- (whisky o trapos con alcohol por delante del desinfectante).
     plan.stitchesItem = SurgeryPlan.GetStitchesItem(surgeon)
     plan.bandageItem = SurgeryPlan.GetBandageItem(surgeon)
-    plan.disinfectItem = FindBestOfTypes(inv, StaticData.DISINFECTANT_TYPES, true, plan.bandageItem)
+    plan.disinfectItem = FindBestOfTypes(conts, StaticData.DISINFECTANT_TYPES, true, plan.bandageItem)
     plan.disinfectType = plan.disinfectItem and plan.disinfectItem:getFullType() or nil
     plan.hasTourniquet = TourniquetController.CheckTourniquetOnLimb(patient, limbName)
     plan.anesthesia = SurgeryPlan.GetAnesthesia(patient)

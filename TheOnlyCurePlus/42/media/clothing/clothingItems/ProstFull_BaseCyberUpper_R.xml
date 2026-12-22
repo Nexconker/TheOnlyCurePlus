@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>Prosthesis\baseCyberUpper_R_M</m_MaleModel>
+    <m_FemaleModel>Prosthesis\baseCyberUpper_R_F</m_FemaleModel>
+    <m_GUID>9ec8ae8c-1cba-53d3-8c65-dfd70f1b3300</m_GUID>
+    <m_Static>false</m_Static>
+    <m_AllowRandomHue>false</m_AllowRandomHue>
+    <m_AllowRandomTint>false</m_AllowRandomTint>
+    <m_MasksFolder>none</m_MasksFolder>
+    <textureChoices>Prosthesis\cyberArm</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberArm_black</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberArm_white</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberArm_grey</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberArm_red</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberArm_orange</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberArm_yellow</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberArm_green</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberArm_blue</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberArm_purple</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberArm_pink</textureChoices>
+</clothingItem>

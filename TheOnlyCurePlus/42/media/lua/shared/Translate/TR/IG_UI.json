@@ -75,6 +75,7 @@
     "IGUI_TOC_Sepsis_Dying": "Sepsis beni öldürüyor.",
     "IGUI_TOC_PhantomPain": "Artık olmayan uzvum ağrıyor.",
     "IGUI_TOC_Convalescent": "Ameliyattan sonra hâlâ halsizim.",
+    "IGUI_TOC_CrutchWouldHelp": "Bacağım kötü durumda. Koltuk değneğine yaslanmak işe yarardı.",
     "IGUI_TOC_NeedCrutch": "Böyle yürüyemem. Koltuk değneği ya da protez lazım.",
     "IGUI_TOC_Crawling": "Bacaklarım yok. Tek yapabildiğim sürünmek.",
     "IGUI_TOC_NeedBothHands": "Bunun için iki el lazım.",
@@ -141,5 +142,13 @@
     "IGUI_TOC_WB_ArmLeft": "Sol kol",
     "IGUI_TOC_WB_Legs": "Bacaklar",
     "IGUI_TOC_NoHeadCantHold": "Bunu tutacak bir şeyim yok.",
-    "IGUI_TOC_BenchNoRoom": "Burada tezgah için yer yok."
+    "IGUI_TOC_BenchNoRoom": "Burada tezgah için yer yok.",
+    "IGUI_TOC_CrutchBroke": "Koltuk değneği kırıldı!",
+    "IGUI_TOC_CrutchCreaks": "Bu koltuk değneği kırılmak üzere.",
+    "IGUI_TOC_HP_Rehab": "Rehabilitasyon:",
+    "IGUI_TOC_Rehab_Start": "Bu protez beni sakarlaştırıyor. Alışmak için zamana ve egzersize ihtiyacım var.",
+    "IGUI_TOC_Rehab_LegRun": "Artık bu bacakla koşabiliyorum.",
+    "IGUI_TOC_Rehab_LegSprint": "Yeniden depar atabiliyorum.",
+    "IGUI_TOC_Rehab_ArmHalf": "Bu kola alışmaya başladım.",
+    "IGUI_TOC_Rehab_Done": "Protez artık bir parçam gibi."
 }

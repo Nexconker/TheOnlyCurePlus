@@ -75,6 +75,7 @@
     "IGUI_TOC_Sepsis_Dying": "Die Sepsis bringt mich um.",
     "IGUI_TOC_PhantomPain": "Das Glied, das nicht mehr da ist, tut weh.",
     "IGUI_TOC_Convalescent": "Noch geschwächt von der Operation.",
+    "IGUI_TOC_CrutchWouldHelp": "Mein Bein ist übel zugerichtet. Eine Krücke würde helfen.",
     "IGUI_TOC_NeedCrutch": "So kann ich nicht gehen. Ich brauche eine Krücke oder eine Prothese.",
     "IGUI_TOC_Crawling": "Keine Beine. Ich kann nur noch kriechen.",
     "IGUI_TOC_NeedBothHands": "Dafür brauche ich zwei Hände.",
@@ -141,5 +142,13 @@
     "IGUI_TOC_WB_ArmLeft": "Linker Arm",
     "IGUI_TOC_WB_Legs": "Beine",
     "IGUI_TOC_NoHeadCantHold": "Mir fehlt etwas, womit ich es halten kann.",
-    "IGUI_TOC_BenchNoRoom": "Hier ist kein Platz für die Werkbank."
+    "IGUI_TOC_BenchNoRoom": "Hier ist kein Platz für die Werkbank.",
+    "IGUI_TOC_CrutchBroke": "Die Krücke ist zerbrochen!",
+    "IGUI_TOC_CrutchCreaks": "Diese Krücke gibt gleich nach.",
+    "IGUI_TOC_HP_Rehab": "Rehabilitation:",
+    "IGUI_TOC_Rehab_Start": "Diese Prothese fühlt sich unbeholfen an. Ich brauche Zeit und Übung, um mich daran zu gewöhnen.",
+    "IGUI_TOC_Rehab_LegRun": "Mit diesem Bein kann ich jetzt laufen.",
+    "IGUI_TOC_Rehab_LegSprint": "Ich kann wieder sprinten.",
+    "IGUI_TOC_Rehab_ArmHalf": "Langsam habe ich den Dreh mit diesem Arm raus.",
+    "IGUI_TOC_Rehab_Done": "Die Prothese fühlt sich an wie ein Teil von mir."
 }

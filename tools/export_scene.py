@@ -61,7 +61,7 @@ for name, meshes in scenes.items():
     json.dump(meshes, open(os.path.join(OUT, name + ".json"), "w"))
     print("scene", name, len(meshes), "mallas")
 # herramientas sueltas
-for nm, rel, tex in (("bonesaw", "Weapons/BoneSaw.X", "Weapons/bonesaw.png"), ("crutch", "Weapons/Crutch.X", "Weapons/crutch.png"),
+for nm, rel, tex in (("bonesaw", "Weapons/BoneSaw.X", "Weapons/bonesaw.png"), ("crutch", "Weapons/Crutch.X", "Weapons/crutch.png"), ("crutchbranch", "Weapons/CrutchBranch.X", "Weapons/crutchbranch.png"),
                      ("severed_leg", "Severed/SeveredLowerLeg.X", "Amputations/Human/LowerLeg/skin01_b.png"),
                      ("hook_ground", "Prosthesis/hookArm_Ground.X", "Prosthesis/hookArm.png"), ("mechleg_ground", "Prosthesis/mechLeg_Ground.X", "Prosthesis/mechLeg.png")):
     v, f, uv = load_x(os.path.join(MX, rel))

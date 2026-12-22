@@ -262,6 +262,7 @@ function ServerRelayCommands.RelayApplyTraitAmputation(playerObj, args)
     AmputationHandler:new(playerObj, playerObj, args.limbName):execute(false)
     dcInst:setCicatrizationTime(args.limbName, 0)
     dcInst:setIsCicatrized(args.limbName, true)
+    dcInst:setRehab(StaticData.LIMBS_TO_AMP_GROUPS_MATCH_IND_STR[args.limbName], 100)       -- 3.4.0: lost it long ago
     dcInst:plus().shockUntil = 0
     dcInst:plus().convalescenceUntil = 0
     dcInst:apply(playerObj)
@@ -270,7 +271,7 @@ function ServerRelayCommands.RelayApplyTraitAmputation(playerObj, args)
     -- a character who starts without a leg starts with a crutch (without one they can only crawl)
     if string.find(args.limbName, "Leg_", 1, true) or string.find(args.limbName, "Foot_", 1, true) then
         local inv = playerObj:getInventory()
-        if not inv:containsTypeRecurse("TOC.Crutch") then
+        if not inv:containsTypeRecurse("TOC.Crutch") and not inv:containsTypeRecurse("TOC.CrutchBranch") then
             local crutch = inv:AddItem("TOC.Crutch")
             if crutch and isServer() and sendAddItemToContainer then sendAddItemToContainer(inv, crutch) end
         end
@@ -325,6 +326,18 @@ function ServerRelayCommands.RelayProsthesisWear(playerObj, args)
     local dcInst = DataController.GetReady(playerObj:getUsername())
     if not dcInst or not StaticData.AMP_GROUPS_IND_STR[args.group] then return end
     dcInst:setProstWear(args.group, args.wear)
+end
+
+---3.4.0: rehabilitation of the sender's own limb
+---@param args relayRehabParams
+function ServerRelayCommands.RelayRehab(playerObj, args)
+    if type(args) ~= "table" or type(args.group) ~= "string" or type(args.rehab) ~= "number" then return end
+    if args.rehab ~= args.rehab then return end          -- NaN
+    local DataController = require("TOC/Controllers/DataController")
+    local dcInst = DataController.GetReady(playerObj:getUsername())
+    if not dcInst or not StaticData.AMP_GROUPS_IND_STR[args.group] then return end
+    dcInst:setRehab(args.group, args.rehab)
+    if type(args.nextSession) == "number" then dcInst:prost(args.group).rehabNext = args.nextSession end
 end
 
 --* ZOMBIES *--

@@ -8,5 +8,12 @@
     "Tooltip_TOC_CantSelfHigh": "So weit oben kannst du nicht an dir selbst schneiden. Jemand anderes muss es tun.",
     "Tooltip_TOC_NeedDoctor": "Benötigt Humanmedizin Stufe %1 oder den Leitfaden zur Feldamputation",
     "Tooltip_TOC_NeedBrush": "Benötigt einen Pinsel.",
-    "Tooltip_TOC_NeedBench": "Stell dich neben eine Prothesenwerkbank (Rezept: Schreinerei)."
+    "Tooltip_TOC_NeedBench": "Stell dich neben eine Prothesenwerkbank (Rezept: Schreinerei).",
+    "Tooltip_TOC_Rehab": "Schneller an die Prothese gewöhnen. Kostet Ausdauer und tut etwas weh.",
+    "Tooltip_TOC_Rehab_Done": "Bereits vollständig rehabilitiert",
+    "Tooltip_TOC_Rehab_Shock": "Nicht im Schockzustand",
+    "Tooltip_TOC_Rehab_NeedProst": "Der Stumpf ist bereit: Zum Weitermachen wird eine Prothese benötigt",
+    "Tooltip_TOC_Rehab_Wait": "Die Gliedmaße muss ruhen: noch %1 Std.",
+    "Tooltip_TOC_Rehab_Tired": "Zu erschöpft zum Üben",
+    "Tooltip_TOC_Rehab_Vehicle": "Nicht in einem Fahrzeug"
 }

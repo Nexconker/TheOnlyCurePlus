@@ -9,13 +9,13 @@ module Base
        resuelve ahí (con module TOC intentaba cargar "Crutch" como malla y fallaba). */
     model prostheticArm
 	{
-		mesh = Prosthesis/normalArm_Ground,
+		mesh = Prosthesis/baseMech_Ground,
 		texture = Prosthesis/normalArm,
 	}
     model prostheticArmHook
 	{
-		mesh = Prosthesis/hookArm_Ground,
-		texture = Prosthesis/hookArm,
+		mesh = Prosthesis/baseScrap_Ground,
+		texture = Prosthesis/knifeArm,
 	}
 	model tourniquet
 	{
@@ -26,12 +26,12 @@ module Base
     /* TOC+ ground models (same mesh scale as the clothing: no scale needed) */
     model prostheticArmPeg
 	{
-		mesh = Prosthesis/pegArm_Ground,
+		mesh = Prosthesis/baseWood_Ground,
 		texture = Prosthesis/pegArm,
 	}
     model prostheticArmMedical
 	{
-		mesh = Prosthesis/medicalArm_Ground,
+		mesh = Prosthesis/baseMed_Ground,
 		texture = Prosthesis/medicalArm,
 	}
     model prostheticLegPeg
@@ -91,17 +91,42 @@ module Base
 		mesh = Weapons/Crutch_Ground,
 		texture = Weapons/crutch,
 	}
+    model CrutchBranch
+	{
+		mesh = Weapons/CrutchBranch,
+		texture = Weapons/crutchbranch,
+		attachment world
+		{
+			offset = 0.0 0.1 0.0,
+			rotate = 0.0 -90.0 0.0,
+		}
+		attachment Bip01_Prop1
+		{
+			offset = 0.0 0.0 0.0,
+			rotate = 180.0 0.0 0.0,
+		}
+		attachment Bip01_Prop2
+		{
+			offset = 0.0 0.0 0.0,
+			rotate = 180.0 0.0 0.0,
+		}
+	}
+    model CrutchBranch_Ground
+	{
+		mesh = Weapons/CrutchBranch_Ground,
+		texture = Weapons/crutchbranch,
+	}
 
     /* chainsaw arm (Ash style): the visible saw is part of the worn prosthesis, rigid on the forearm with the bar
        in line with it. TOC.MountedChainsaw, the weapon held while it is worn, is drawn with an invisible model. */
     model prostheticArmChainsaw
 	{
-		mesh = Prosthesis/chainsawArm_Ground,
-		texture = Prosthesis/chainsawArm,
+		mesh = Prosthesis/baseScrap_Ground,
+		texture = Prosthesis/knifeArm,
 	}
     model prostheticArmKnife
 	{
-		mesh = Prosthesis/knifeArm_Ground,
+		mesh = Prosthesis/baseScrap_Ground,
 		texture = Prosthesis/knifeArm,
 	}
     /* 3.3 modular: piezas en el suelo */

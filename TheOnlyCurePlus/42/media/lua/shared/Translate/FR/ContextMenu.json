@@ -38,5 +38,6 @@
     "ContextMenu_TOC_Paint": "Peindre",
     "ContextMenu_TOC_StripPaint": "Gratter la peinture",
     "ContextMenu_TOC_NoPaint": "Pas de peinture",
-    "ContextMenu_TOC_PlaceBench": "Installer l'établi ici"
+    "ContextMenu_TOC_PlaceBench": "Installer l'établi ici",
+    "ContextMenu_TOC_Rehab": "Exercices de rééducation"
 }

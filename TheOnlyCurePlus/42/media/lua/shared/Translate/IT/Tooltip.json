@@ -8,5 +8,12 @@
     "Tooltip_TOC_CantSelfHigh": "Non puoi tagliare così in alto su te stesso. Deve farlo qualcun altro.",
     "Tooltip_TOC_NeedDoctor": "Richiede Pronto Soccorso livello %1 o la Guida all'amputazione da campo",
     "Tooltip_TOC_NeedBrush": "Serve un pennello.",
-    "Tooltip_TOC_NeedBench": "Mettiti accanto a un banco per protesi (ricetta di Falegnameria)."
+    "Tooltip_TOC_NeedBench": "Mettiti accanto a un banco per protesi (ricetta di Falegnameria).",
+    "Tooltip_TOC_Rehab": "Per abituarsi prima alla protesi. Stanca e fa un po' male.",
+    "Tooltip_TOC_Rehab_Done": "Riabilitazione già completa",
+    "Tooltip_TOC_Rehab_Shock": "Non durante lo shock",
+    "Tooltip_TOC_Rehab_NeedProst": "Il moncone è pronto: serve una protesi per continuare",
+    "Tooltip_TOC_Rehab_Wait": "L'arto deve riposare: ancora %1 h",
+    "Tooltip_TOC_Rehab_Tired": "Troppa stanchezza per fare esercizio",
+    "Tooltip_TOC_Rehab_Vehicle": "Non dentro un veicolo"
 }

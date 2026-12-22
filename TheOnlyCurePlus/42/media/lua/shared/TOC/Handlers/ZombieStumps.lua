@@ -24,6 +24,7 @@ function ZombieStumps.Spawn(zombie, amputationFullType)
         itemVisual:setItemType(amputationFullType)
         itemVisual:setTextureChoice(texId)
         if zombieVisuals then zombieVisuals:add(itemVisual) end
+        if not isServer() then pcall(function() require("TOC/Plus/StumpLook").UpdateZombie(zombie) end) end     -- 3.3.12
         zombie:resetModelNextFrame()
         zombie:getInventory():AddItem(amputationFullType)
     end)

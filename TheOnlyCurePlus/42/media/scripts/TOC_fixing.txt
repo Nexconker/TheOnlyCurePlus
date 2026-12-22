@@ -600,6 +600,13 @@ module TOC
 		Fixer = Base.Woodglue=2; Woodwork=1,
 		Fixer = Base.DuctTape=2,
 	}
+	fixing Fix TOC CrutchBranch
+	{
+		Require = TOC.CrutchBranch,
+		Fixer = Base.RippedSheets=2,
+		Fixer = Base.DuctTape=1,
+		Fixer = Base.Woodglue=1,
+	}
 	fixing Fix TOC BoneSaw
 	{
 		Require = TOC.BoneSaw,

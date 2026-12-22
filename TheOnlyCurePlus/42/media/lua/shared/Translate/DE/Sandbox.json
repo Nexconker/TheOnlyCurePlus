@@ -42,12 +42,18 @@
     "Sandbox_TOC_SleepingPillAnesthesia_tooltip": "Wie stark Schlaftabletten bei einer Operation als Betäubung zählen, in Prozent (0 = gar nicht). Schmerzmittel zählen bis 60, Alkohol bis 50.",
     "Sandbox_TOC_SelfAmputationHigh": "Selbstamputation oberhalb von Ellbogen und Knie",
     "Sandbox_TOC_SelfAmputationHigh_tooltip": "Erlaubt es, sich selbst den Oberarm oder Oberschenkel abzutrennen. Deutlich höheres Risiko zu scheitern oder mittendrin ohnmächtig zu werden.",
+    "Sandbox_TOC_CrutchHelpsInjuredLeg": "Krücke hilft bei verletztem Bein",
+    "Sandbox_TOC_CrutchHelpsInjuredLeg_tooltip": "Mit einer Krücke in der Hand wird aus dem starken Hinken bei einem gebrochenen oder schwer verletzten Bein ein leichtes: etwa doppelt so schnell.",
+    "Sandbox_TOC_CrutchSpeed": "Gehgeschwindigkeit mit Krücke (%%)",
+    "Sandbox_TOC_CrutchSpeed_tooltip": "Gehgeschwindigkeit mit Krücke in Prozent des Standardwerts (100 = etwas mehr als halbes normales Gehtempo, wenn ein Bein fehlt, und fast normales Tempo mit verletztem Bein).",
     "Sandbox_TOC_CrutchStaminaDrain": "Ausdauerverbrauch mit Krücke (%%)",
-    "Sandbox_TOC_CrutchStaminaDrain_tooltip": "Zusätzlicher Ausdauerverbrauch beim Gehen mit Krücke, in Prozent des Standardwerts (100 = nach etwa einer Minute Gehen ohne Pause erschöpft, 0 = kein Zusatzverbrauch).",
+    "Sandbox_TOC_CrutchStaminaDrain_tooltip": "Zusätzlicher Ausdauerverbrauch beim Gehen mit Krücke, in Prozent des Standardwerts (100 = nach etwa zwei Minuten Gehen ohne Pause erschöpft, 0 = kein Zusatzverbrauch).",
     "Sandbox_TOC_CrawlStaminaDrain": "Ausdauerverbrauch beim Kriechen (%%)",
     "Sandbox_TOC_CrawlStaminaDrain_tooltip": "Zusätzlicher Ausdauerverbrauch beim Kriechen, in Prozent des Standardwerts (100 = nach etwa 40 Sekunden erschöpft, 0 = kein Zusatzverbrauch).",
     "Sandbox_TOC_AmputeeTraitStaminaDrain": "Erfahrene Amputierte (%%)",
     "Sandbox_TOC_AmputeeTraitStaminaDrain_tooltip": "Charaktere, die mit einem Beinamputations-Merkmal beginnen, können bereits mit Krücken umgehen: ihr Verbrauch mit Krücke und beim Kriechen beträgt diesen Prozentsatz der obigen Werte (50 = die Hälfte).",
     "Sandbox_TOC_HideAmputeeTraits": "Amputations-Merkmale ausblenden",
-    "Sandbox_TOC_HideAmputeeTraits_tooltip": "Amputations-Merkmale erscheinen nicht bei der Charaktererstellung. Charaktere, die sie bereits haben, behalten sie."
+    "Sandbox_TOC_HideAmputeeTraits_tooltip": "Amputations-Merkmale erscheinen nicht bei der Charaktererstellung. Charaktere, die sie bereits haben, behalten sie.",
+    "Sandbox_TOC_RehabDays": "Rehabilitation (Tage)",
+    "Sandbox_TOC_RehabDays_tooltip": "Tage, die eine neue Prothese getragen werden muss, bis sie nicht mehr unbeholfen ist. Übungen im Gesundheitsfenster verkürzen die Zeit. 0 = aus, Prothesen funktionieren von Anfang an voll."
 }
