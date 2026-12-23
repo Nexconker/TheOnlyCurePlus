@@ -65,7 +65,7 @@ An arm prosthesis is now two pieces: a [b]base[/b] on the stump and an [b]attach
 
 [h2]✚ Legs, crutches and crawling[/h2]
 [list]
-[*]One leg missing: without a [b]crutch[/b] (craftable) or a prosthesis you can only crawl. On a crutch you limp and cannot run. With a [b]broken leg[/b], it makes you twice as fast. Or tie one from branches.
+[*]One leg missing: without a [b]crutch[/b] (craftable) or a prosthesis you can only crawl. On a crutch you limp and cannot run. With a [b]broken leg[/b], it makes you twice as fast. You can tie one from branches.
 [*]Both legs missing with no prosthesis: you [b]crawl[/b], slowly, and you can still fight from the ground. Zombies still find you.
 [*][b]Crawler zombies[/b]: hit a zombie's leg hard enough and it drops and crawls after you (sandbox option).
 [/list]
