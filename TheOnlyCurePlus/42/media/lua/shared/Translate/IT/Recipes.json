@@ -25,5 +25,8 @@
     "Craft_Prosthetic_HeadCyberHand": "Costruisci attacco mano cibernetica",
     "Craft_Prosthetic_CyberLeg": "Costruisci gamba cibernetica",
     "Build_TOC_ProsthesisWorkbench": "Costruisci banco per protesi",
-    "Craft_CrutchBranch": "Fabbrica stampella improvvisata"
+    "Craft_CrutchBranch": "Fabbrica stampella improvvisata",
+    "Make_StickerSheet": "Crea foglio di adesivi",
+    "Butcher_SeveredLimb": "Macella arto amputato",
+    "TOC_ProsthesisWorkbench_Build": "Banco per protesi"
 }

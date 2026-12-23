@@ -39,5 +39,21 @@
     "ContextMenu_TOC_StripPaint": "Rascar la pintura",
     "ContextMenu_TOC_NoPaint": "Sin pintura",
     "ContextMenu_TOC_PlaceBench": "Montar el banco aquí",
-    "ContextMenu_TOC_Rehab": "Ejercicios de rehabilitación"
+    "ContextMenu_TOC_Rehab": "Ejercicios de rehabilitación",
+    "ContextMenu_TOC_Decor": "Decorar",
+    "ContextMenu_TOC_Sign": "Firmar",
+    "ContextMenu_TOC_Sticker": "Poner un sticker",
+    "ContextMenu_TOC_Sticker_Smiley": "Carita feliz",
+    "ContextMenu_TOC_Sticker_Skull": "Calavera",
+    "ContextMenu_TOC_Sticker_Heart": "Corazón",
+    "ContextMenu_TOC_Sticker_Star": "Estrella",
+    "ContextMenu_TOC_Sticker_Lightning": "Rayo",
+    "ContextMenu_TOC_Sticker_Paw": "Huella",
+    "ContextMenu_TOC_Sticker_Flower": "Flor",
+    "ContextMenu_TOC_Sticker_Biohazard": "Riesgo biológico",
+    "ContextMenu_TOC_Sticker_Bandage": "Curita",
+    "ContextMenu_TOC_Sticker_EightBall": "Bola ocho",
+    "ContextMenu_TOC_PeelSticker": "Quitar el sticker",
+    "ContextMenu_TOC_WipeSigns": "Borrar las firmas",
+    "ContextMenu_TOC_SignOther": "Firmar %1 de %2"
 }

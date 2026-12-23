@@ -20,7 +20,7 @@ An arm prosthesis is now two pieces: a [b]base[/b] on the stump and an [b]attach
 [*][b]5 bases[/b]: wooden, scrap, mechanical frame, medical and [b]cybernetic[/b]. Each one is modelled for a missing hand, forearm or whole arm.
 [*][b]7 attachments[/b]: wooden knob, hook, mechanical hand, medical hand, cybernetic hand, chainsaw and bayonet.
 [*]Some pairs do not fit: the chainsaw needs a metal base, mechanical and medical hands do not go on wood, the cybernetic hand needs a tier 3 base or better.
-[*]Your old arms convert automatically into the matching base and attachment, keeping their condition.
+[*]Your old arms convert automatically.
 [/list]
 
 [h2]✚ Cybernetic tier[/h2]
@@ -32,9 +32,9 @@ An arm prosthesis is now two pieces: a [b]base[/b] on the stump and an [b]attach
 
 [h2]✚ Prosthesis workbench and paint[/h2]
 [list]
-[*]Build the [b]prosthesis workbench[/b] (Carpentry 3) and place it like any furniture. It has a real 3D model, also for 3D/first-person camera mods such as Viewpoint.
+[*]Build the [b]prosthesis workbench[/b] (Carpentry 3) and place it like any furniture. It has a 3D model, also for Viewpoint.
 [*]Next to it, open the workbench window: fit bases, mount attachments, see your character in 3D and compare stats with icons and bars.
-[*][b]Paint your prostheses[/b] there with any vanilla paint can and a paintbrush: 10 colours for bases, attachments and legs. Scrape the paint off to get the original finish back.
+[*][b]Paint your prostheses[/b] there with any vanilla paint can and a paintbrush: 10 colours for bases, attachments and legs. Then [b]sign them or add stickers[/b].
 [/list]
 
 [h2]✚ Field surgery, step by step[/h2]
@@ -43,6 +43,7 @@ An arm prosthesis is now two pieces: a [b]base[/b] on the stump and an [b]attach
 [*][b]Cure window[/b]: amputate in time and the infection is gone. Wait too long and it becomes a gamble.
 [*][b]Staged procedure[/b]: disinfect, cut, saw, stitch, bandage. Each step has its tools, its time and its risk. The checklist tells you the odds before you start.
 [*][b]Post-op[/b]: shock, convalescence, phantom pain and [b]sepsis[/b] if the stump is left dirty. Keep it bandaged and clean, or lose more.
+[*]Hungry? Cook the limb, if you can live with it.
 [*]Medical professions know how; everyone else reads the [b]Field Surgery Guide[/b].
 [/list]
 
@@ -64,7 +65,7 @@ An arm prosthesis is now two pieces: a [b]base[/b] on the stump and an [b]attach
 
 [h2]✚ Legs, crutches and crawling[/h2]
 [list]
-[*]One leg missing: without a [b]crutch[/b] (craftable) or a prosthesis you can only crawl. On a crutch you limp and cannot run. With a [b]broken leg[/b], it makes you twice as fast. Far from home? Tie one from branches and rags.
+[*]One leg missing: without a [b]crutch[/b] (craftable) or a prosthesis you can only crawl. On a crutch you limp and cannot run. With a [b]broken leg[/b], it makes you twice as fast. Or tie one from branches.
 [*]Both legs missing with no prosthesis: you [b]crawl[/b], slowly, and you can still fight from the ground. Zombies still find you.
 [*][b]Crawler zombies[/b]: hit a zombie's leg hard enough and it drops and crawls after you (sandbox option).
 [/list]
@@ -83,14 +84,15 @@ English, Español, Deutsch, Français, Italiano, Polski, Русский, Укр�
 Using Tomb's Player Body? Enable the included optional mod [b]The Only Cure+ - TombBody fit[/b] and load it after both. Stumps and every prosthesis are refitted to Tomb's body, with your own Tomb texture.
 
 [h2]Changelog[/h2]
-[b]3.4.0[/b]: [b]rehabilitation[/b]; [b]improvised crutch[/b]; new crutch model, planted when aiming, turning and fighting.
-[b]3.3.12-3.3.13[/b]: [b]stumps no longer break clothes[/b], also modded; [b]download 4 times smaller[/b]; useful crutch.
+[b]3.5.0[/b]: [b]stickers and signatures[/b]; [b]severed limbs can be cooked and eaten[/b]; better thigh sockets; workbench in the Build menu; crutch no longer held like a club.
+[b]3.4.0[/b]: rehabilitation; improvised crutch.
+[b]3.3.12-3.3.13[/b]: [b]stumps no longer break clothes[/b]; smaller download.
 [b]3.3.1-3.3.11[/b]: fixed for 42.23; many MP fixes.
 [b]3.3.0[/b]: modular prostheses, cybernetic tier, workbench and paint.
 Full history: [url=https://github.com/Nexconker/TheOnlyCurePlus/blob/main/CHANGELOG.md]CHANGELOG on GitHub[/url].
 
 [h2]Compatibility[/h2]
-Enable [b]only one[/b] of The Only Cure or The Only Cure+: they share items and save data. Not compatible with BB First Aid Overhaul. Fancy Handwork and Brutal Handwork have no Build 42 version.
+Enable [b]only one[/b] of The Only Cure or The Only Cure+: they share items and save data. Not compatible with BB First Aid Overhaul or Casualties Undead. Fancy Handwork and Brutal Handwork have no Build 42 version.
 [list]
 [*]Safe to add to an existing save, also in multiplayer (restart the server). Back up your save before updating from 3.2: worn arms are converted on first load.
 [/list]

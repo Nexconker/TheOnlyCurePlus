@@ -39,5 +39,21 @@
     "ContextMenu_TOC_StripPaint": "Lack abkratzen",
     "ContextMenu_TOC_NoPaint": "Keine Farbe",
     "ContextMenu_TOC_PlaceBench": "Werkbank hier aufstellen",
-    "ContextMenu_TOC_Rehab": "Rehabilitationsübungen"
+    "ContextMenu_TOC_Rehab": "Rehabilitationsübungen",
+    "ContextMenu_TOC_Decor": "Verzieren",
+    "ContextMenu_TOC_Sign": "Unterschreiben",
+    "ContextMenu_TOC_Sticker": "Sticker aufkleben",
+    "ContextMenu_TOC_Sticker_Smiley": "Smiley",
+    "ContextMenu_TOC_Sticker_Skull": "Totenkopf",
+    "ContextMenu_TOC_Sticker_Heart": "Herz",
+    "ContextMenu_TOC_Sticker_Star": "Stern",
+    "ContextMenu_TOC_Sticker_Lightning": "Blitz",
+    "ContextMenu_TOC_Sticker_Paw": "Pfote",
+    "ContextMenu_TOC_Sticker_Flower": "Blume",
+    "ContextMenu_TOC_Sticker_Biohazard": "Biogefahr",
+    "ContextMenu_TOC_Sticker_Bandage": "Pflaster",
+    "ContextMenu_TOC_Sticker_EightBall": "Billardkugel 8",
+    "ContextMenu_TOC_PeelSticker": "Sticker abziehen",
+    "ContextMenu_TOC_WipeSigns": "Unterschriften abwischen",
+    "ContextMenu_TOC_SignOther": "%1 von %2 unterschreiben"
 }

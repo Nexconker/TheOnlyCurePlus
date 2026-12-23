@@ -39,5 +39,21 @@
     "ContextMenu_TOC_StripPaint": "Raspar a tinta",
     "ContextMenu_TOC_NoPaint": "Sem tinta",
     "ContextMenu_TOC_PlaceBench": "Montar a bancada aqui",
-    "ContextMenu_TOC_Rehab": "Exercícios de reabilitação"
+    "ContextMenu_TOC_Rehab": "Exercícios de reabilitação",
+    "ContextMenu_TOC_Decor": "Decorar",
+    "ContextMenu_TOC_Sign": "Assinar",
+    "ContextMenu_TOC_Sticker": "Colar um adesivo",
+    "ContextMenu_TOC_Sticker_Smiley": "Carinha feliz",
+    "ContextMenu_TOC_Sticker_Skull": "Caveira",
+    "ContextMenu_TOC_Sticker_Heart": "Coração",
+    "ContextMenu_TOC_Sticker_Star": "Estrela",
+    "ContextMenu_TOC_Sticker_Lightning": "Raio",
+    "ContextMenu_TOC_Sticker_Paw": "Pata",
+    "ContextMenu_TOC_Sticker_Flower": "Flor",
+    "ContextMenu_TOC_Sticker_Biohazard": "Risco biológico",
+    "ContextMenu_TOC_Sticker_Bandage": "Curativo",
+    "ContextMenu_TOC_Sticker_EightBall": "Bola oito",
+    "ContextMenu_TOC_PeelSticker": "Tirar o adesivo",
+    "ContextMenu_TOC_WipeSigns": "Apagar as assinaturas",
+    "ContextMenu_TOC_SignOther": "Assinar %1 de %2"
 }

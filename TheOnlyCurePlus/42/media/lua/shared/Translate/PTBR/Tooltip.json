@@ -15,5 +15,11 @@
     "Tooltip_TOC_Rehab_NeedProst": "O coto está pronto: é preciso uma prótese para continuar",
     "Tooltip_TOC_Rehab_Wait": "O membro precisa descansar: faltam %1 h",
     "Tooltip_TOC_Rehab_Tired": "Cansaço demais para se exercitar",
-    "Tooltip_TOC_Rehab_Vehicle": "Não dentro de um veículo"
+    "Tooltip_TOC_Rehab_Vehicle": "Não dentro de um veículo",
+    "Tooltip_TOC_Signed": "Assinaturas:",
+    "Tooltip_TOC_SignFull": "Não há espaço para mais assinaturas",
+    "Tooltip_TOC_NeedPen": "Precisa de caneta, lápis, marcador ou giz de cera",
+    "Tooltip_TOC_NeedStickers": "Precisa de uma cartela de adesivos",
+    "Tooltip_TOC_StickerSheet": "Clique com o botão direito em uma prótese para colar um.",
+    "Tooltip_TOC_BuildWorkbench": "Uma bancada para montar, desmontar e pintar próteses."
 }

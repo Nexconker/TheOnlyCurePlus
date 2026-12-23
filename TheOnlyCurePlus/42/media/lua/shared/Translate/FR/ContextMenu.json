@@ -39,5 +39,21 @@
     "ContextMenu_TOC_StripPaint": "Gratter la peinture",
     "ContextMenu_TOC_NoPaint": "Pas de peinture",
     "ContextMenu_TOC_PlaceBench": "Installer l'établi ici",
-    "ContextMenu_TOC_Rehab": "Exercices de rééducation"
+    "ContextMenu_TOC_Rehab": "Exercices de rééducation",
+    "ContextMenu_TOC_Decor": "Décorer",
+    "ContextMenu_TOC_Sign": "Signer",
+    "ContextMenu_TOC_Sticker": "Coller un autocollant",
+    "ContextMenu_TOC_Sticker_Smiley": "Smiley",
+    "ContextMenu_TOC_Sticker_Skull": "Crâne",
+    "ContextMenu_TOC_Sticker_Heart": "Cœur",
+    "ContextMenu_TOC_Sticker_Star": "Étoile",
+    "ContextMenu_TOC_Sticker_Lightning": "Éclair",
+    "ContextMenu_TOC_Sticker_Paw": "Patte",
+    "ContextMenu_TOC_Sticker_Flower": "Fleur",
+    "ContextMenu_TOC_Sticker_Biohazard": "Risque biologique",
+    "ContextMenu_TOC_Sticker_Bandage": "Pansement",
+    "ContextMenu_TOC_Sticker_EightBall": "Boule numéro 8",
+    "ContextMenu_TOC_PeelSticker": "Décoller l'autocollant",
+    "ContextMenu_TOC_WipeSigns": "Effacer les signatures",
+    "ContextMenu_TOC_SignOther": "Signer %1 de %2"
 }

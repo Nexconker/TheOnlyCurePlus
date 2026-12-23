@@ -15,5 +15,11 @@
     "Tooltip_TOC_Rehab_NeedProst": "Kikut jest gotowy: do dalszych ćwiczeń potrzebna jest proteza",
     "Tooltip_TOC_Rehab_Wait": "Kończyna musi odpocząć: jeszcze %1 godz.",
     "Tooltip_TOC_Rehab_Tired": "Zbyt duże zmęczenie na ćwiczenia",
-    "Tooltip_TOC_Rehab_Vehicle": "Nie w pojeździe"
+    "Tooltip_TOC_Rehab_Vehicle": "Nie w pojeździe",
+    "Tooltip_TOC_Signed": "Podpisy:",
+    "Tooltip_TOC_SignFull": "Nie ma miejsca na więcej podpisów",
+    "Tooltip_TOC_NeedPen": "Potrzebny długopis, ołówek, marker lub kredka",
+    "Tooltip_TOC_NeedStickers": "Potrzebny arkusz naklejek",
+    "Tooltip_TOC_StickerSheet": "Kliknij protezę prawym przyciskiem, aby ją okleić.",
+    "Tooltip_TOC_BuildWorkbench": "Warsztat do składania, rozbierania i malowania protez."
 }

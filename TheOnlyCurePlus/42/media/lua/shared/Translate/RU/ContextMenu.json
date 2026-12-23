@@ -39,5 +39,21 @@
     "ContextMenu_TOC_StripPaint": "Соскоблить краску",
     "ContextMenu_TOC_NoPaint": "Нет краски",
     "ContextMenu_TOC_PlaceBench": "Поставить верстак здесь",
-    "ContextMenu_TOC_Rehab": "Реабилитационные упражнения"
+    "ContextMenu_TOC_Rehab": "Реабилитационные упражнения",
+    "ContextMenu_TOC_Decor": "Украсить",
+    "ContextMenu_TOC_Sign": "Подписать",
+    "ContextMenu_TOC_Sticker": "Наклеить наклейку",
+    "ContextMenu_TOC_Sticker_Smiley": "Смайлик",
+    "ContextMenu_TOC_Sticker_Skull": "Череп",
+    "ContextMenu_TOC_Sticker_Heart": "Сердце",
+    "ContextMenu_TOC_Sticker_Star": "Звезда",
+    "ContextMenu_TOC_Sticker_Lightning": "Молния",
+    "ContextMenu_TOC_Sticker_Paw": "Лапа",
+    "ContextMenu_TOC_Sticker_Flower": "Цветок",
+    "ContextMenu_TOC_Sticker_Biohazard": "Биологическая опасность",
+    "ContextMenu_TOC_Sticker_Bandage": "Пластырь",
+    "ContextMenu_TOC_Sticker_EightBall": "Шар-восьмёрка",
+    "ContextMenu_TOC_PeelSticker": "Снять наклейку",
+    "ContextMenu_TOC_WipeSigns": "Стереть подписи",
+    "ContextMenu_TOC_SignOther": "Подписать: %1 (%2)"
 }

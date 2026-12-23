@@ -80,7 +80,7 @@ def p_cover(c, y):
     c.setFillColor(BONE); c.setFont("Title", 42); c.drawString(M + 48, PH - 180, "FIELD SURGERY")
     c.setFillColor(RED); c.rect(M, PH - 196, 360, 4, fill=1, stroke=0)
     c.setFillColor(GOLD); c.setFont("Title", 30); c.drawString(M, PH - 236, "PLAYER GUIDE")
-    c.setFillColor(GREY); c.setFont("Body", 12); c.drawString(M, PH - 256, "Version 3.4.0  ·  Project Zomboid Build 42  ·  Singleplayer and multiplayer")
+    c.setFillColor(GREY); c.setFont("Body", 12); c.drawString(M, PH - 256, "Version 3.5.0  ·  Project Zomboid Build 42  ·  Singleplayer and multiplayer")
     flow(c, [P("Everything you need to survive a bite, cut the limb off properly, heal, and get back on your feet "
                "(or onto a mechanical one). Every box, tab and line marked like " + link("this", "contents") +
                " is clickable. Use the bookmarks panel of your PDF reader to jump around.", "body")], M - 8, PH - 350, 340, 90)
@@ -195,7 +195,7 @@ def p_surgery1(c, y):
         bullets(["Arms: <b>hand, forearm, upper arm</b>. Legs: <b>foot, lower leg, thigh</b>. Cutting higher also removes everything below.",
                  "You cannot cut your own upper arm or thigh: someone else must do it (sandbox <i>SelfAmputationHigh</i> allows it).",
                  "Rings, gloves and watches on the lost part drop; the item in that hand is unequipped.",
-                 "The severed limb drops on the floor (it rots like food)."], "small") +
+                 "The severed limb drops on the floor (it rots like food, and it can be cooked)."], "small") +
         [Spacer(1, 4), P("THE SURGERY WINDOW", "h3"),
          P("Nothing happens until you confirm. The window lists each step as <b>[+]</b> ready, <b>[~]</b> partial or <b>[-]</b> "
            "missing, with what is missing, warnings (tired, shaking hands, drunk, one hand, fainting) and, if your First Aid is 3+ "
@@ -300,7 +300,8 @@ def p_postop(c, y):
     panel(c, X0, YB, w, 112, stroke=EDGE)
     img_fit(c, render_path("props", maxw=360), X0 + 6, YB + 6, 170, 100)
     flow(c, [P("THE SEVERED LIMB", "h3"), P("Drops on the floor after the surgery (sandbox <i>DropSeveredLimbs</i>). It is "
-             "an item: carry it, bury it, or do not ask. It rots in a few days and makes you unhappy to look at.", "small")],
+             "an item that rots in a few days. Desperate? Cook it, eat it or butcher it into <b>human meat</b>. It is hard on the mind, less so "
+             "with habit. If it was cut off infected, raw it will very likely infect you and cooked it still can (sandbox <i>Cannibalism</i>).", "small")],
          X0 + 176, YB, w - 176, 112, pad=8)
     c.bookmarkHorizontal("healing", 0, y)
     col(c, [P("SEPSIS", "h2"), P("While the stump is open, dirt builds up every hour (blood and grime on that part make it "
@@ -406,6 +407,7 @@ R_LEGS = [
     ("Crutch", "Crutch", "Carpentry 1", "2 planks, 4 nails, 2 ripped sheets", "hammer"),
     ("CrutchBranch", "Improvised Crutch", "None", "2 branches, long sticks or saplings, 2 ripped sheets", ""),
     ("ProsthesisWorkbench", "Prosthesis Workbench", "Carpentry 3", "8 planks, 20 nails, 1 sheet metal, 8 screws", "hammer, saw, screwdriver"),
+    ("StickerSheet", "Sticker Sheet", "None", "2 sheets of paper, 1 tape or glue", "scissors, pen or crayon"),
 ]
 def recipe_table(rows, w):
     data = [["Item", "Skill", "Ingredients", "Tools (kept)"]]
@@ -451,7 +453,7 @@ def p_legs(c, y):
     rows = [["How you move", "When", "What you can do"],
             ["<b>CRAWL</b>", "Both legs missing, or one missing and no crutch", "Crawl on the ground. No running. Stamina drains. You can still fight from the ground."],
             ["<b>CRUTCH</b>", "One leg missing, crutch in a hand", "Walk only, no running, at a bit over half your normal pace. Stamina drains slowly."],
-            ["<b>HURT LEG</b>", "Broken or badly hurt leg, crutch in a hand", "You limp lightly instead of heavily: about twice as fast, no stamina cost. No running on a bad break."],
+            ["<b>HURT LEG</b>", "Broken or badly hurt leg, crutch in a hand", "You limp lightly instead of heavily: about twice as fast, no stamina cost. No running on a bad break. Healthy legs: you just lean on it, no penalty."],
             ["<b>PEG</b>", "Peg leg worn", "Run, but never sprint."],
             ["<b>FULL</b>", "Mechanical, medical or cyber leg (or no leg amputated)", "Normal, once you are used to it. The cyber leg runs 10% faster than a healthy leg."]]
     col(c, [P("FIVE WAYS TO MOVE", "h2"), table(rows, [62, 150, None]), Spacer(1, 6)] + bullets([
@@ -478,9 +480,9 @@ def p_legs(c, y):
 # ======================================================================================== banco y pintura
 def p_workbench(c, y):
     w1 = 380
-    col(c, [P("BUILD IT", "h2"), icon_cell("ProsthesisWorkbench", "<b>Prosthesis Workbench</b>: crafting menu > Carpentry. "
-            "Carpentry 3, 8 planks, 20 nails, 1 sheet metal, 8 screws; hammer, saw and screwdriver. It is furniture: "
-            "place it from your inventory like any other (it is not in the build menu). If the placing cursor does not work, right-click it > <b>Set up the workbench here</b>.", 30),
+    col(c, [P("BUILD IT", "h2"), icon_cell("ProsthesisWorkbench", "<b>Prosthesis Workbench</b>: <b>build menu > Furniture</b>, or crafting menu > Carpentry. "
+            "Carpentry 3, 8 planks, 20 nails, 1 sheet metal, 8 screws; hammer, saw and screwdriver. The crafted one goes to "
+            "your inventory: place it like any furniture. If the placing cursor does not work, right-click it > <b>Set up the workbench here</b>.", 30),
             Spacer(1, 4), callout("info", "It has a real 3D model, also in 3D / first-person camera mods such as Viewpoint."),
             Spacer(1, 6), P("USE IT", "h2")] + bullets([
                 "Right-click the bench > <b>Prosthesis workbench</b> (you walk to it), or right-click a prosthesis in your "
@@ -503,7 +505,8 @@ def p_workbench(c, y):
         c.setFillColor(HexColor(hx)); c.roundRect(x2 + 10 + i * sw, y - 268, sw - 4, 22, 3, fill=1, stroke=0)
         c.setFillColor(GREY); c.setFont("Body", 6.8); c.drawCentredString(x2 + 10 + i * sw + (sw - 4) / 2, y - 278, n)
     flow(c, bullets(["Only at the bench: <b>Paint</b> button. Needs a vanilla paint can of that colour (one use) and a <b>paintbrush</b>.",
-                     "Bases, attachments (not the chainsaw) and every leg. <b>Scrape off the paint</b> to get the original finish back (no items needed)."], "small"),
+                     "Bases, attachments (not the chainsaw) and every leg. <b>Scrape off the paint</b> to get the original finish back (no items needed).",
+                     "Anywhere: right-click a base or a leg > <b>Decorate</b> to <b>sign</b> it or put on one of 10 <b>stickers</b>. In multiplayer, right-click a player to sign theirs."], "small"),
          x2, YB + 92, w2, y - 284 - YB - 92, pad=8)
     icon_strip(c, ["v:Paint_Black", "v:Paint_Grey", "v:Paint_Orange", "v:Paint_Yellow", "v:Paint_Pink", "v:Paintbrush"], x2 + 14, YB + 14, size=40, gap=14)
     c.setFillColor(GREY); c.setFont("Body", 8.4); c.drawString(x2 + 14, YB + 62, "Vanilla paint cans and a paintbrush: that is all you need.")
@@ -567,6 +570,7 @@ def p_options(c, y):
             ["Reveal the outcome after surgery", "off", "Tells you at once if it worked"],
             ["Enable zombie amputations", "<b>off</b>", "Zombies lose the limb you hit hard"],
             ["Zombies that lose a leg crawl", "on", ""],
+            ["Eat severed limbs", "on", "Cook, eat and butcher them. Infected meat can infect"],
             ["Hide amputee traits", "off", ""]]
     x2 = X0 + w1 + 12
     col(c, [P("SANDBOX OPTIONS (page \"The Only Cure+\")", "h3"), table(rows, [170, 60, None])], x2, y, X1 - x2)
@@ -575,7 +579,7 @@ def p_options(c, y):
 FAQ = [
     ("Do I need the original The Only Cure?", "No. The Only Cure+ is the whole mod. Do <b>not</b> enable both: they share items and save data. \"Field Surgery\" is part of the name, not another mod."),
     ("Where do I find prostheses?", "Most are crafted: see " + link("Recipes", "recipes") + ". Medical ones only spawn in hospitals and clinics. Some scrap and mechanical parts also spawn in clinics."),
-    ("How do I build the prosthesis workbench?", "Crafting menu > Carpentry, needs <b>Carpentry 3</b>. It is not in the build menu. Then place it from your inventory, or right-click it > <b>Set up the workbench here</b>. See " + link("Workbench", "workbench") + "."),
+    ("How do I build the prosthesis workbench?", "Build menu > Furniture, needs <b>Carpentry 3</b>. You can also craft it (crafting menu > Carpentry) and place it from your inventory, or right-click it > <b>Set up the workbench here</b>. See " + link("Workbench", "workbench") + "."),
     ("Why can't I hold two-handed weapons?", "You need a <b>hand attachment</b> (mechanical, medical or cybernetic) mounted on a base. A base alone, a wooden knob, a hook, the chainsaw or the bayonet cannot hold them."),
     ("Does amputating ask before cutting?", "Yes. The surgery window shows the checklist and the risk; nothing happens until you press <b>Operate</b>."),
     ("Can I amputate a friend? Can a friend amputate me?", "Yes, from the health panel of the other player, within 3 tiles. Only someone else can cut your upper arm or thigh (unless the sandbox allows it)."),
@@ -607,7 +611,7 @@ def p_support(c, y):
     w = (X1 - X0 - 24) / 3
     col(c, [P("OTHER MODS", "h2")] + bullets([
         "Enable <b>only one</b> of The Only Cure / The Only Cure+.",
-        "Not compatible with BB First Aid Overhaul.",
+        "Not compatible with BB First Aid Overhaul or Casualties Undead (it has its own amputation system).",
         "Fancy Handwork and Brutal Handwork have no Build 42 version (their hooks stay and do nothing).",
         "Reported working: Wounds Overhaul, AHS, Viewpoint, Bandits, large modpacks.",
         "Modders can add their own bases and attachments (API_MODULAR.md on GitHub)."], "small") +

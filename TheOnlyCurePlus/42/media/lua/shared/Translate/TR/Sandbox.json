@@ -55,5 +55,7 @@
     "Sandbox_TOC_HideAmputeeTraits": "Ampütasyon özelliklerini gizle",
     "Sandbox_TOC_HideAmputeeTraits_tooltip": "Ampütasyon özellikleri karakter oluşturmada görünmez. Bunlara zaten sahip olan karakterler onları korur.",
     "Sandbox_TOC_RehabDays": "Rehabilitasyon (gün)",
-    "Sandbox_TOC_RehabDays_tooltip": "Yeni bir protezin sakarlığı geçene kadar takılması gereken gün sayısı. Sağlık panelindeki egzersizler süreyi kısaltır. 0 = kapalı, protezler baştan itibaren tam çalışır."
+    "Sandbox_TOC_RehabDays_tooltip": "Yeni bir protezin sakarlığı geçene kadar takılması gereken gün sayısı. Sağlık panelindeki egzersizler süreyi kısaltır. 0 = kapalı, protezler baştan itibaren tam çalışır.",
+    "Sandbox_TOC_Cannibalism": "Kesilmiş uzuvları yeme",
+    "Sandbox_TOC_Cannibalism_tooltip": "Kesilmiş uzuvlar pişirilebilir, yenebilir veya insan etine parçalanabilir. Başta akıl sağlığını zorlar ve enfekte bir uzvun eti, özellikle çiğse, yiyen kişiyi enfekte edebilir."
 }

@@ -15,5 +15,11 @@
     "Tooltip_TOC_Rehab_NeedProst": "Güdük hazır: devam etmek için protez gerekli",
     "Tooltip_TOC_Rehab_Wait": "Uzvun dinlenmesi gerekiyor: %1 saat kaldı",
     "Tooltip_TOC_Rehab_Tired": "Egzersiz için çok yorgunsun",
-    "Tooltip_TOC_Rehab_Vehicle": "Araç içinde yapılamaz"
+    "Tooltip_TOC_Rehab_Vehicle": "Araç içinde yapılamaz",
+    "Tooltip_TOC_Signed": "İmzalar:",
+    "Tooltip_TOC_SignFull": "Daha fazla imza için yer yok",
+    "Tooltip_TOC_NeedPen": "Tükenmez kalem, kurşun kalem, keçeli kalem veya mum boya gerekli",
+    "Tooltip_TOC_NeedStickers": "Çıkartma sayfası gerekli",
+    "Tooltip_TOC_StickerSheet": "Yapıştırmak için proteze sağ tıkla.",
+    "Tooltip_TOC_BuildWorkbench": "Protez montajı, sökümü ve boyaması için bir tezgah."
 }

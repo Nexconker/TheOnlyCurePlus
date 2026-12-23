@@ -8,6 +8,7 @@
     <m_Static>false</m_Static>
     <m_AllowRandomHue>false</m_AllowRandomHue>
     <m_AllowRandomTint>false</m_AllowRandomTint>
+    <m_DecalGroup>TOCProsthesis</m_DecalGroup>
     <m_MasksFolder>none</m_MasksFolder>
     <textureChoices>Prosthesis\pegArm</textureChoices>
     <textureChoices>Prosthesis\Paint\pegArm_black</textureChoices>

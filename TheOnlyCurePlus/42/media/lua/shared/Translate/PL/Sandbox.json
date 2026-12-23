@@ -55,5 +55,7 @@
     "Sandbox_TOC_HideAmputeeTraits": "Ukryj cechy amputacji",
     "Sandbox_TOC_HideAmputeeTraits_tooltip": "Cechy amputacji nie pojawiają się przy tworzeniu postaci. Postacie, które już je mają, zachowują je.",
     "Sandbox_TOC_RehabDays": "Rehabilitacja (dni)",
-    "Sandbox_TOC_RehabDays_tooltip": "Liczba dni noszenia nowej protezy, zanim przestanie być nieporęczna. Ćwiczenia z panelu zdrowia skracają ten czas. 0 = wyłączone, protezy od razu działają w pełni."
+    "Sandbox_TOC_RehabDays_tooltip": "Liczba dni noszenia nowej protezy, zanim przestanie być nieporęczna. Ćwiczenia z panelu zdrowia skracają ten czas. 0 = wyłączone, protezy od razu działają w pełni.",
+    "Sandbox_TOC_Cannibalism": "Jedzenie odciętych kończyn",
+    "Sandbox_TOC_Cannibalism_tooltip": "Odcięte kończyny można gotować, jeść lub rozbierać na ludzkie mięso. Na początku mocno obciąża to psychikę, a mięso z zakażonej kończyny może zakazić jedzącego, zwłaszcza surowe."
 }

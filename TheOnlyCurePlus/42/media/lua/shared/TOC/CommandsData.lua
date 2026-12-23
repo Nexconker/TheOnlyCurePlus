@@ -24,6 +24,7 @@ CommandsData.client = {
         --* TOC+ *--
         ReceiveSurgeryResult = "ReceiveSurgeryResult",          ---@alias receiveSurgeryResultParams {limbName : string, severity : number, died : boolean?}
         ReceivePlusMessage = "ReceivePlusMessage",              ---@alias receivePlusMessageParams {text : string, bad : boolean?}
+        ReceiveSignature = "ReceiveSignature",                  ---@alias receiveSignatureParams {itemId : number, name : string, signs : table} (3.5.0)
         ReceiveZombieCrawler = "ReceiveZombieCrawler",          ---@alias receiveZombieCrawlerParams {zombieID : number}
 
         --* ADMIN ONLY --*

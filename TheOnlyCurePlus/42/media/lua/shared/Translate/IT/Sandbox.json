@@ -55,5 +55,7 @@
     "Sandbox_TOC_HideAmputeeTraits": "Nascondi i tratti da amputato",
     "Sandbox_TOC_HideAmputeeTraits_tooltip": "I tratti da amputato non compaiono nella creazione del personaggio. I personaggi che li hanno già li mantengono.",
     "Sandbox_TOC_RehabDays": "Riabilitazione (giorni)",
-    "Sandbox_TOC_RehabDays_tooltip": "Giorni con una nuova protesi prima che smetta di essere goffa. Gli esercizi dal pannello della salute accorciano i tempi. 0 = disattivato, le protesi funzionano appieno da subito."
+    "Sandbox_TOC_RehabDays_tooltip": "Giorni con una nuova protesi prima che smetta di essere goffa. Gli esercizi dal pannello della salute accorciano i tempi. 0 = disattivato, le protesi funzionano appieno da subito.",
+    "Sandbox_TOC_Cannibalism": "Mangiare arti amputati",
+    "Sandbox_TOC_Cannibalism_tooltip": "Gli arti amputati si possono cucinare, mangiare o macellare in carne umana. All'inizio pesa molto sulla mente, e la carne di un arto infetto può infettare chi la mangia, soprattutto se cruda."
 }

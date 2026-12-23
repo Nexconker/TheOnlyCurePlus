@@ -25,5 +25,8 @@
     "Craft_Prosthetic_HeadCyberHand": "Aufsatz kybernetische Hand bauen",
     "Craft_Prosthetic_CyberLeg": "Kybernetisches Bein bauen",
     "Build_TOC_ProsthesisWorkbench": "Prothesenwerkbank bauen",
-    "Craft_CrutchBranch": "Baue Behelfskrücke"
+    "Craft_CrutchBranch": "Baue Behelfskrücke",
+    "Make_StickerSheet": "Stickerbogen basteln",
+    "Butcher_SeveredLimb": "Abgetrennte Gliedmaße zerlegen",
+    "TOC_ProsthesisWorkbench_Build": "Prothesen-Werkbank"
 }

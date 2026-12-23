@@ -1,5 +1,26 @@
 # Changelog
 
+## 3.5.0
+
+- Stickers and signatures. Right click a base or a prosthetic leg > Decorate.
+  - 10 stickers, one at a time. Sticker sheets (10 uses) are found in schools, children's rooms and toy shops, or made from
+    2 sheets of paper, tape or glue, scissors and something to write with.
+  - Up to 8 signatures with a short text, read in the tooltip of the piece. Needs a pen, pencil, marker or crayon.
+  - Multiplayer: right click another player to sign the prosthesis they wear. The server checks distance, pen and text.
+- Severed limbs can be cooked and eaten, or butchered with a sharp knife or a cleaver into human meat (1 to 7 pieces), which
+  works in stews and other dishes. They have cooked, burnt and rotten looks.
+  - Unhappiness and stress, less each time until you get used to it.
+  - A limb cut off with the infection in it stays infected, and so do its meat and any dish made with it. A whole raw portion
+    infects with an 80 % chance, cooked 5 %. That infection is not cured by amputating.
+  - Sandbox: `Cannibalism` (on).
+- Prosthetic legs for a thigh stump: the top was reshaped from the real mesh of the body, standing, walking and running. It
+  follows the hip with a tilted brim and a padded liner, no longer sticks out on the inner side and never crosses to the
+  other leg. Same for the Tomb's Player Body add-on.
+- Crutch: with healthy legs, or a leg prosthesis you are used to, the character leans on it instead of carrying it like a
+  weapon. No change in speed, stamina, wear, running or sprinting.
+- The prosthesis workbench is also in the Build menu (Furniture). The crafting recipe stays.
+- Tools: `measure_thigh.py`, `check_thigh_fit.py`, `make_decor_decals.py`, `make_350_assets.py`, `test_350.py`.
+
 ## 3.4.0
 
 - Rehabilitation. A new prosthesis is clumsy at first and gets better with use. Each limb has its own percentage, shown in

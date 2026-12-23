@@ -142,6 +142,7 @@ function AmputationHandler:healInfection(isPartInfected)
     local bd = self.patientPl:getBodyDamage()
     if isPartInfected then return "doomed" end
     if not bd:isInfected() then return "none" end
+    if require("TOC/Plus/Cannibalism").InfectedByEating(self.patientPl) then return "doomed" end       -- 3.5.0
     -- 3.3.5 (revisión): con un mordisco en otro miembro que sigue en su sitio (mordido en las dos manos, cortada una) la
     -- infección no se va. Los datos ya marcan como cortados este miembro y los que dependen de él.
     local DataController = require("TOC/Controllers/DataController")
@@ -216,14 +217,16 @@ function AmputationHandler:damageAfterAmputation(surgeonFactor, outcome)
 end
 
 ---Drop the severed limb on the floor next to the patient (authoritative side)
-function AmputationHandler:dropSeveredLimb()
+---@param infected boolean? it was cut off with the zombie infection in it (3.5.0)
+function AmputationHandler:dropSeveredLimb(infected)
     if not sv("DropSeveredLimbs", true) then return end
     local itemType = StaticData.LIMBS_SEVERED_ITEM_IND_STR[self.limbName]
     if not itemType then return end
     local sq = self.patientPl:getSquare()
     if not sq then return end
     pcall(function()
-        sq:AddWorldInventoryItem(itemType, ZombRandFloat(0.2, 0.8), ZombRandFloat(0.2, 0.8), 0)
+        local item = sq:AddWorldInventoryItem(itemType, ZombRandFloat(0.2, 0.8), ZombRandFloat(0.2, 0.8), 0)
+        if item then require("TOC/Plus/Cannibalism").TagLimb(item, infected == true, self.patientPl:getUsername()) end
         addBloodSplat(sq, 6)
     end)
 end
@@ -270,7 +273,7 @@ function AmputationHandler:execute(damagePlayer, outcome)
 
     if damagePlayer then
         self:damageAfterAmputation(surgeonFactor, outcome)
-        self:dropSeveredLimb()
+        self:dropSeveredLimb(cureOutcome ~= "none")
     end
 
     if isServer() then

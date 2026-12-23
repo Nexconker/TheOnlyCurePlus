@@ -25,5 +25,8 @@
     "Craft_Prosthetic_HeadCyberHand": "Build Cybernetic Hand Attachment",
     "Craft_Prosthetic_CyberLeg": "Build Cybernetic Leg",
     "Build_TOC_ProsthesisWorkbench": "Build Prosthesis Workbench",
-    "Craft_CrutchBranch": "Make Improvised Crutch"
+    "Craft_CrutchBranch": "Make Improvised Crutch",
+    "Make_StickerSheet": "Make Sticker Sheet",
+    "Butcher_SeveredLimb": "Butcher Severed Limb",
+    "TOC_ProsthesisWorkbench_Build": "Prosthesis Workbench"
 }

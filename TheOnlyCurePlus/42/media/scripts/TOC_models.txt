@@ -234,4 +234,96 @@ module Base
 		mesh = Severed/SeveredUpperLeg,
 		texture = Amputations/Human/UpperLeg/skin01_b,
 	}
+    /* 3.5.0: cooked, burnt and rotten limbs (tools/make_350_assets.py) */
+    model SeveredHandCooked
+	{
+		mesh = Severed/SeveredHand,
+		texture = Severed/SeveredHandCooked,
+	}
+    model SeveredHandBurnt
+	{
+		mesh = Severed/SeveredHand,
+		texture = Severed/SeveredHandBurnt,
+	}
+    model SeveredHandRotten
+	{
+		mesh = Severed/SeveredHand,
+		texture = Severed/SeveredHandRotten,
+	}
+    model SeveredForeArmCooked
+	{
+		mesh = Severed/SeveredForeArm,
+		texture = Severed/SeveredForeArmCooked,
+	}
+    model SeveredForeArmBurnt
+	{
+		mesh = Severed/SeveredForeArm,
+		texture = Severed/SeveredForeArmBurnt,
+	}
+    model SeveredForeArmRotten
+	{
+		mesh = Severed/SeveredForeArm,
+		texture = Severed/SeveredForeArmRotten,
+	}
+    model SeveredUpperArmCooked
+	{
+		mesh = Severed/SeveredUpperArm,
+		texture = Severed/SeveredUpperArmCooked,
+	}
+    model SeveredUpperArmBurnt
+	{
+		mesh = Severed/SeveredUpperArm,
+		texture = Severed/SeveredUpperArmBurnt,
+	}
+    model SeveredUpperArmRotten
+	{
+		mesh = Severed/SeveredUpperArm,
+		texture = Severed/SeveredUpperArmRotten,
+	}
+    model SeveredFootCooked
+	{
+		mesh = Severed/SeveredFoot,
+		texture = Severed/SeveredFootCooked,
+	}
+    model SeveredFootBurnt
+	{
+		mesh = Severed/SeveredFoot,
+		texture = Severed/SeveredFootBurnt,
+	}
+    model SeveredFootRotten
+	{
+		mesh = Severed/SeveredFoot,
+		texture = Severed/SeveredFootRotten,
+	}
+    model SeveredLowerLegCooked
+	{
+		mesh = Severed/SeveredLowerLeg,
+		texture = Severed/SeveredLowerLegCooked,
+	}
+    model SeveredLowerLegBurnt
+	{
+		mesh = Severed/SeveredLowerLeg,
+		texture = Severed/SeveredLowerLegBurnt,
+	}
+    model SeveredLowerLegRotten
+	{
+		mesh = Severed/SeveredLowerLeg,
+		texture = Severed/SeveredLowerLegRotten,
+	}
+    model SeveredUpperLegCooked
+	{
+		mesh = Severed/SeveredUpperLeg,
+		texture = Severed/SeveredUpperLegCooked,
+	}
+    model SeveredUpperLegBurnt
+	{
+		mesh = Severed/SeveredUpperLeg,
+		texture = Severed/SeveredUpperLegBurnt,
+	}
+    model SeveredUpperLegRotten
+	{
+		mesh = Severed/SeveredUpperLeg,
+		texture = Severed/SeveredUpperLegRotten,
+	}
+    /* end 3.5.0 limbs */
 }

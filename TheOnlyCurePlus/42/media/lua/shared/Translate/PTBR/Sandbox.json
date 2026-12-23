@@ -55,5 +55,7 @@
     "Sandbox_TOC_HideAmputeeTraits": "Ocultar características de amputado",
     "Sandbox_TOC_HideAmputeeTraits_tooltip": "As características de amputado não aparecem na criação de personagem. Personagens que já as têm continuam com elas.",
     "Sandbox_TOC_RehabDays": "Reabilitação (dias)",
-    "Sandbox_TOC_RehabDays_tooltip": "Dias usando uma prótese nova até ela deixar de ser desajeitada. Os exercícios do painel de saúde encurtam esse tempo. 0 = desativado, as próteses funcionam plenamente desde o início."
+    "Sandbox_TOC_RehabDays_tooltip": "Dias usando uma prótese nova até ela deixar de ser desajeitada. Os exercícios do painel de saúde encurtam esse tempo. 0 = desativado, as próteses funcionam plenamente desde o início.",
+    "Sandbox_TOC_Cannibalism": "Comer membros amputados",
+    "Sandbox_TOC_Cannibalism_tooltip": "Membros amputados podem ser cozidos, comidos ou desossados em carne humana. No começo pesa muito na mente, e a carne de um membro infectado pode infectar quem a comer, principalmente crua."
 }

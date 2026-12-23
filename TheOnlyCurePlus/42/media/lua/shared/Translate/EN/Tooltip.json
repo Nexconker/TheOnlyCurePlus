@@ -15,5 +15,11 @@
     "Tooltip_TOC_Rehab_NeedProst": "The stump is ready: it needs a prosthesis to go on",
     "Tooltip_TOC_Rehab_Wait": "The limb has to rest: %1 h left",
     "Tooltip_TOC_Rehab_Tired": "Too tired to exercise",
-    "Tooltip_TOC_Rehab_Vehicle": "Not inside a vehicle"
+    "Tooltip_TOC_Rehab_Vehicle": "Not inside a vehicle",
+    "Tooltip_TOC_Signed": "Signatures:",
+    "Tooltip_TOC_SignFull": "There is no room for more signatures",
+    "Tooltip_TOC_NeedPen": "Needs a pen, pencil, marker or crayon",
+    "Tooltip_TOC_NeedStickers": "Needs a sticker sheet",
+    "Tooltip_TOC_StickerSheet": "Right click a prosthesis to put one on it.",
+    "Tooltip_TOC_BuildWorkbench": "A bench to assemble, take apart and paint prostheses."
 }

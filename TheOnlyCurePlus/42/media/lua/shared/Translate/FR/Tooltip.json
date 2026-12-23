@@ -15,5 +15,11 @@
     "Tooltip_TOC_Rehab_NeedProst": "Le moignon est prêt : il faut une prothèse pour continuer",
     "Tooltip_TOC_Rehab_Wait": "Le membre doit se reposer : encore %1 h",
     "Tooltip_TOC_Rehab_Tired": "Trop de fatigue pour faire de l'exercice",
-    "Tooltip_TOC_Rehab_Vehicle": "Pas dans un véhicule"
+    "Tooltip_TOC_Rehab_Vehicle": "Pas dans un véhicule",
+    "Tooltip_TOC_Signed": "Signatures :",
+    "Tooltip_TOC_SignFull": "Il n'y a plus de place pour signer",
+    "Tooltip_TOC_NeedPen": "Il faut un stylo, un crayon, un marqueur ou un crayon de cire",
+    "Tooltip_TOC_NeedStickers": "Il faut une planche d'autocollants",
+    "Tooltip_TOC_StickerSheet": "Clic droit sur une prothèse pour en coller un.",
+    "Tooltip_TOC_BuildWorkbench": "Un établi pour assembler, démonter et peindre des prothèses."
 }

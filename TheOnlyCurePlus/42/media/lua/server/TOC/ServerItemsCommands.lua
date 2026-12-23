@@ -194,6 +194,42 @@ function ServerItemsCommands.SetPaint(playerObj, args)
     syncItemModData(playerObj, item)
 end
 
+---3.5.0: stickers and signatures on one's own prosthesis (the client has already spent the sticker)
+function ServerItemsCommands.Decorate(playerObj, args)
+    if not playerObj or type(args) ~= "table" or type(args.itemId) ~= "number" then return end
+    local Decor = require("TOC/Plus/ProsthesisDecor")
+    local item = playerObj:getInventory():getItemWithIDRecursiv(args.itemId)
+    if not item then return end
+    if args.kind == "sign" and not Decor.HasPen(playerObj) then return end
+    if Decor.Do(playerObj, item, args.kind, args.value, Decor.SignerName(playerObj)) then syncItemModData(playerObj, item) end
+end
+
+---3.5.0: sign the prosthesis another player wears. They have to be next to each other, and the signer needs a pen
+local lastSign = {}
+function ServerItemsCommands.SignOther(playerObj, args)
+    if not playerObj or playerObj:isDead() or type(args) ~= "table" or type(args.patientNum) ~= "number" or type(args.itemType) ~= "string" then return end
+    local patient = CommonMethods.GetPatientForServer(args.patientNum)
+    if not patient or patient == playerObj or patient:isDead() then return end
+    local ok, dist = pcall(function() return IsoUtils.DistanceTo(playerObj:getX(), playerObj:getY(), patient:getX(), patient:getY()) end)
+    if not ok or dist > 3 then return end
+    local Decor = require("TOC/Plus/ProsthesisDecor")
+    if not Decor.HasPen(playerObj) then return end
+    local now, who = getTimestampMs(), playerObj:getUsername()
+    if lastSign[who] and now - lastSign[who] < 1500 then return end
+    lastSign[who] = now
+    for _, item in ipairs(Decor.Worn(patient)) do
+        if item:getFullType() == args.itemType then
+            local name = Decor.SignerName(playerObj)
+            if not Decor.Do(patient, item, "sign", args.text, name) then return end
+            syncItemModData(patient, item)
+            sendServerCommand(patient, CommandsData.modules.TOC_RELAY, CommandsData.client.Relay.ReceiveSignature,
+                { itemId = item:getID(), name = name, signs = Decor.GetSigns(item) })
+            sendServerCommand(playerObj, CommandsData.modules.TOC_RELAY, CommandsData.client.Relay.ReceivePlusMessage, { key = "IGUI_TOC_SignedOther" })
+            return
+        end
+    end
+end
+
 ---3.3.6: convertir las prótesis de brazo de la 3.2 en el servidor. Antes lo hacía el cliente en multijugador: las piezas
 ---nuevas no existían en el servidor (desaparecían al reconectar, volvían las antiguas y se convertía otra vez en cada
 ---carga). Sólo el propio jugador, vivo, y como mucho cada 10 s; ConvertOld no toca nada si no hay piezas antiguas.

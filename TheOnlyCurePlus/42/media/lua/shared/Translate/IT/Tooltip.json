@@ -15,5 +15,11 @@
     "Tooltip_TOC_Rehab_NeedProst": "Il moncone è pronto: serve una protesi per continuare",
     "Tooltip_TOC_Rehab_Wait": "L'arto deve riposare: ancora %1 h",
     "Tooltip_TOC_Rehab_Tired": "Troppa stanchezza per fare esercizio",
-    "Tooltip_TOC_Rehab_Vehicle": "Non dentro un veicolo"
+    "Tooltip_TOC_Rehab_Vehicle": "Non dentro un veicolo",
+    "Tooltip_TOC_Signed": "Firme:",
+    "Tooltip_TOC_SignFull": "Non c'è più spazio per altre firme",
+    "Tooltip_TOC_NeedPen": "Serve una penna, una matita, un pennarello o un pastello",
+    "Tooltip_TOC_NeedStickers": "Serve un foglio di adesivi",
+    "Tooltip_TOC_StickerSheet": "Clic destro su una protesi per attaccarne uno.",
+    "Tooltip_TOC_BuildWorkbench": "Un banco per montare, smontare e verniciare protesi."
 }

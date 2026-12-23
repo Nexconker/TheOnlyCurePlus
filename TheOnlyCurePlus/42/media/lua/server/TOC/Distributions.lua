@@ -32,3 +32,8 @@ add("BookstoreMedical", { "TOC.FieldSurgeryGuide", 4 })
 add("LibraryMedical", { "TOC.FieldSurgeryGuide", 4 })
 add("UniversityLibraryMedical", { "TOC.FieldSurgeryGuide", 4 })
 add("SafehouseMedical", { "TOC.Surg_Arm_Tourniquet_L", 6, "TOC.Crutch", 2 })
+-- 3.5.0: stickers
+for _, l in ipairs({ "ClassroomDesk", "ClassroomMisc", "ClassroomShelves", "SchoolLockers", "BedroomDresserChild", "BedroomSidetableChild", "DaycareShelves", "BookstoreStationery" }) do
+    add(l, { "TOC.StickerSheet", 3 })
+end
+for _, l in ipairs({ "CrateToys", "GigamartToys", "GiftStoreToys" }) do add(l, { "TOC.StickerSheet", 6 }) end

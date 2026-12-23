@@ -41,7 +41,10 @@ local DRAIN_PER_SECOND = { crutch = 0.002, crawl = 0.006 }
 -- Los clips TOC_Crutch_* (tools/make_crutch_anims.py) son la cojera leve con la muleta apoyada de verdad en el suelo.
 --   amputado con muleta: x 0.70 = 0.83 (antes cojera fuerte x 0.80 = 0.47, más lento que una pierna rota sin nada)
 --   pierna herida con muleta: x 1.04 = 1.23 (sin muleta, con una fractura grave, 0.61)
-local CRUTCH_SPEED = { cut = 0.70, hurt = 1.04 }
+--   3.5.0, "carry": both legs fine (or a prosthesis already mastered) and the crutch in a hand: it used to be held like a
+--   club (Workshop: "the character just holds it like a weapon"). Same walk at x 1.24 = 1.46, as fast as walking without it;
+--   running, sprinting, stamina and wear are not touched
+local CRUTCH_SPEED = { cut = 0.70, hurt = 1.04, carry = 1.24 }
 -- |WalkInjury| del juego: 0.5 = cojera leve, 1 = fuerte. Por debajo de 0.5 la muleta no aportaría nada.
 local HURT_ON, HURT_OFF, HURT_NO_RUN = 0.55, 0.45, 0.80
 LegMobility.assist = false
@@ -248,12 +251,22 @@ local function crutchSpeed(player, kind)
     pcall(function() ws = tonumber(player:getVariableFloat("WalkSpeed", 0.8)) or 0.8 end)
     local cond = math.max(0.67, math.min(1.05, 0.67 + 0.41 * ws))
     local def = LegMobility.GetCrutch(player)
-    cond = cond * (def and def.speed or 1)
+    if kind ~= "carry" then cond = cond * (def and def.speed or 1)
+    else cond = cond * (1 - 0.33 * math.min(0.55, (LegMobility.GetLimp(player)))) end      -- a light limp still slows down
     local speed = CRUTCH_SPEED[kind] * sv("CrutchSpeed", 100) / 100 * cond
     return string.format("%.2f", math.floor(speed * 20 + 0.5) / 20)      -- de 0.05 en 0.05: en multijugador cada cambio es un paquete
 end
 
----@param kind string? "cut" (falta una pierna) / "hurt" (pierna herida); nil = sin muleta
+---3.5.0: side to lean on when nothing forces one: the prosthetic leg, or the leg opposite to the hand with the crutch
+local function carrySide(player, dc)
+    for _, s in ipairs(StaticData.SIDES_STR) do if dc and dc:getIsCut("Foot_" .. s) then return s end end
+    local limp, side = LegMobility.GetLimp(player)
+    if limp > 0.1 then return side end
+    local _, _, hand = LegMobility.GetCrutch(player)
+    return hand == "R" and "L" or "R"
+end
+
+---@param kind string? "cut" (falta una pierna) / "hurt" (pierna herida) / "carry" (piernas sanas); nil = sin muleta
 ---@param side string? lado malo
 local function setCrutchAnim(player, kind, side)
     local a = LegMobility.applied
@@ -328,6 +341,7 @@ function LegMobility.Apply(player)
     LegMobility.assist = assist
     if m == StaticData.MOBILITY.CRUTCH and not inVehicle then setCrutchAnim(player, "cut", LegMobility.missingSide)
     elseif assist and not inVehicle then setCrutchAnim(player, "hurt", hurtSide)
+    elseif walks and not inVehicle and LegMobility.HasCrutch(player) and (LegMobility.GetLimp(player)) < HURT_ON then setCrutchAnim(player, "carry", carrySide(player, dc))
     else setCrutchAnim(player, nil) end
     -- con la pierna así "correr" es cojear más despacio que con la muleta: no se deja
     local noRun = (assist and limp >= HURT_NO_RUN or LegMobility.noRun) and not inVehicle

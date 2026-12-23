@@ -25,5 +25,8 @@
     "Craft_Prosthetic_HeadCyberHand": "Montar cabezal de mano cibernética",
     "Craft_Prosthetic_CyberLeg": "Montar pierna cibernética",
     "Build_TOC_ProsthesisWorkbench": "Construir banco de prótesis",
-    "Craft_CrutchBranch": "Hacer muleta improvisada"
+    "Craft_CrutchBranch": "Hacer muleta improvisada",
+    "Make_StickerSheet": "Hacer plancha de stickers",
+    "Butcher_SeveredLimb": "Despiezar extremidad amputada",
+    "TOC_ProsthesisWorkbench_Build": "Banco de prótesis"
 }

@@ -150,5 +150,12 @@
     "IGUI_TOC_Rehab_LegRun": "이제 이 다리로 달릴 수 있다.",
     "IGUI_TOC_Rehab_LegSprint": "다시 전력 질주할 수 있다.",
     "IGUI_TOC_Rehab_ArmHalf": "이 팔에 점점 익숙해지고 있다.",
-    "IGUI_TOC_Rehab_Done": "의수족이 이제 내 몸 같다."
+    "IGUI_TOC_Rehab_Done": "의수족이 이제 내 몸 같다.",
+    "IGUI_TOC_SignedOwn": "서명했다!",
+    "IGUI_TOC_SignText": "무엇을 쓸까요?",
+    "IGUI_TOC_SignedOther": "자, 서명했다.",
+    "IGUI_TOC_SignedYou": "%1 님이 당신의 의수족에 서명했습니다!",
+    "IGUI_TOC_AteSelf": "방금 내 몸의 일부를 먹었다...",
+    "IGUI_TOC_AteFirst": "내가 이걸 먹고 있다니...",
+    "IGUI_TOC_AteHabit": "그냥 고기일 뿐이다. 이제 아무렇지도 않다."
 }

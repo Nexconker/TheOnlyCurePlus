@@ -55,5 +55,7 @@
     "Sandbox_TOC_HideAmputeeTraits": "Amputations-Merkmale ausblenden",
     "Sandbox_TOC_HideAmputeeTraits_tooltip": "Amputations-Merkmale erscheinen nicht bei der Charaktererstellung. Charaktere, die sie bereits haben, behalten sie.",
     "Sandbox_TOC_RehabDays": "Rehabilitation (Tage)",
-    "Sandbox_TOC_RehabDays_tooltip": "Tage, die eine neue Prothese getragen werden muss, bis sie nicht mehr unbeholfen ist. Übungen im Gesundheitsfenster verkürzen die Zeit. 0 = aus, Prothesen funktionieren von Anfang an voll."
+    "Sandbox_TOC_RehabDays_tooltip": "Tage, die eine neue Prothese getragen werden muss, bis sie nicht mehr unbeholfen ist. Übungen im Gesundheitsfenster verkürzen die Zeit. 0 = aus, Prothesen funktionieren von Anfang an voll.",
+    "Sandbox_TOC_Cannibalism": "Abgetrennte Gliedmaßen essen",
+    "Sandbox_TOC_Cannibalism_tooltip": "Abgetrennte Gliedmaßen können gekocht, gegessen oder zu Menschenfleisch zerlegt werden. Anfangs belastet das die Psyche stark, und Fleisch einer infizierten Gliedmaße kann den Esser infizieren, vor allem roh."
 }

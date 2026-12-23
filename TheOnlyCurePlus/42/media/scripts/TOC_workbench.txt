@@ -51,3 +51,79 @@ module TOC
 		}
 	}
 }
+
+/* 3.5.0 (Workshop: "the prosthesis workbench is not in the build menu"): the same bench in the Build menu, placed directly on the
+   ground. Same materials as the recipe above, which stays. Entities live in module Base like the ones of the game. */
+module Base
+{
+	entity TOC_ProsthesisWorkbench_Build
+	{
+		component UiConfig
+		{
+			xuiSkin = default,
+			entityStyle = ES_TOC_ProsthesisWorkbench_Build,
+			uiEnabled = false,
+		}
+		component SpriteConfig
+		{
+			face S
+			{
+				layer
+				{
+					row = TOCPlus_bench_0,
+				}
+			}
+			face E
+			{
+				layer
+				{
+					row = TOCPlus_bench_1,
+				}
+			}
+			face N
+			{
+				layer
+				{
+					row = TOCPlus_bench_2,
+				}
+			}
+			face W
+			{
+				layer
+				{
+					row = TOCPlus_bench_3,
+				}
+			}
+		}
+		component CraftRecipe
+		{
+			timedAction = BuildWoodenStructureMedium,
+			time = 400,
+			SkillRequired = Woodwork:3,
+			xpAward = Woodwork:30,
+			category = Furniture,
+			Tags = Carpentry;Furniture,
+			Tooltip = Tooltip_TOC_BuildWorkbench,
+			inputs
+			{
+				item 1 tags[base:hammer] mode:keep flags[Prop1;MayDegradeVeryLight],
+				item 1 tags[base:saw] mode:keep flags[MayDegradeLight],
+				item 1 tags[base:screwdriver] mode:keep flags[MayDegradeVeryLight],
+				item 8 [Base.Plank],
+				item 20 [Base.Nails],
+				item 1 [Base.SmallSheetMetal;Base.SheetMetal],
+				item 8 [Base.Screws],
+			}
+		}
+	}
+
+	xuiSkin default
+	{
+		entity ES_TOC_ProsthesisWorkbench_Build
+		{
+			LuaWindowClass = ISEntityWindow,
+			DisplayName = Prosthesis Workbench,
+			Icon = Item_ProsthesisWorkbench,
+		}
+	}
+}

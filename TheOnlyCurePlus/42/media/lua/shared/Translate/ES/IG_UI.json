@@ -150,5 +150,12 @@
     "IGUI_TOC_Rehab_LegRun": "Ya puedo correr con esta pierna.",
     "IGUI_TOC_Rehab_LegSprint": "Ya puedo esprintar otra vez.",
     "IGUI_TOC_Rehab_ArmHalf": "Ya le voy cogiendo el truco a este brazo.",
-    "IGUI_TOC_Rehab_Done": "La prótesis ya es parte de mí."
+    "IGUI_TOC_Rehab_Done": "La prótesis ya es parte de mí.",
+    "IGUI_TOC_SignedOwn": "¡Firmada!",
+    "IGUI_TOC_SignText": "¿Qué quieres escribir?",
+    "IGUI_TOC_SignedOther": "Listo, firmada.",
+    "IGUI_TOC_SignedYou": "¡%1 firmó tu prótesis!",
+    "IGUI_TOC_AteSelf": "Me acabo de comer una parte de mí...",
+    "IGUI_TOC_AteFirst": "No puedo creer que esté comiendo esto...",
+    "IGUI_TOC_AteHabit": "Es solo carne. Ya no me afecta."
 }

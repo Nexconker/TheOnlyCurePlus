@@ -15,5 +15,11 @@
     "Tooltip_TOC_Rehab_NeedProst": "Der Stumpf ist bereit: Zum Weitermachen wird eine Prothese benötigt",
     "Tooltip_TOC_Rehab_Wait": "Die Gliedmaße muss ruhen: noch %1 Std.",
     "Tooltip_TOC_Rehab_Tired": "Zu erschöpft zum Üben",
-    "Tooltip_TOC_Rehab_Vehicle": "Nicht in einem Fahrzeug"
+    "Tooltip_TOC_Rehab_Vehicle": "Nicht in einem Fahrzeug",
+    "Tooltip_TOC_Signed": "Unterschriften:",
+    "Tooltip_TOC_SignFull": "Kein Platz für weitere Unterschriften",
+    "Tooltip_TOC_NeedPen": "Benötigt Kugelschreiber, Bleistift, Filzstift oder Wachsmalstift",
+    "Tooltip_TOC_NeedStickers": "Benötigt einen Stickerbogen",
+    "Tooltip_TOC_StickerSheet": "Rechtsklick auf eine Prothese, um einen Sticker aufzukleben.",
+    "Tooltip_TOC_BuildWorkbench": "Eine Werkbank zum Zusammenbauen, Zerlegen und Bemalen von Prothesen."
 }

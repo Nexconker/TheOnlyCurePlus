@@ -25,5 +25,8 @@
     "Craft_Prosthetic_HeadCyberHand": "사이버네틱 손 부착물 제작",
     "Craft_Prosthetic_CyberLeg": "사이버네틱 의족 제작",
     "Build_TOC_ProsthesisWorkbench": "의수족 작업대 제작",
-    "Craft_CrutchBranch": "임시 목발 만들기"
+    "Craft_CrutchBranch": "임시 목발 만들기",
+    "Make_StickerSheet": "스티커 시트 만들기",
+    "Butcher_SeveredLimb": "절단된 신체 손질하기",
+    "TOC_ProsthesisWorkbench_Build": "의수족 작업대"
 }

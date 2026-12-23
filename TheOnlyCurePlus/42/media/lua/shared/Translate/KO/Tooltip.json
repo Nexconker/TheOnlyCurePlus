@@ -15,5 +15,11 @@
     "Tooltip_TOC_Rehab_NeedProst": "절단부는 준비됐습니다. 계속하려면 의수족이 필요합니다",
     "Tooltip_TOC_Rehab_Wait": "팔다리를 쉬게 해야 합니다: %1시간 남음",
     "Tooltip_TOC_Rehab_Tired": "너무 지쳐서 운동할 수 없습니다",
-    "Tooltip_TOC_Rehab_Vehicle": "차량 안에서는 할 수 없습니다"
+    "Tooltip_TOC_Rehab_Vehicle": "차량 안에서는 할 수 없습니다",
+    "Tooltip_TOC_Signed": "서명:",
+    "Tooltip_TOC_SignFull": "더 서명할 자리가 없다",
+    "Tooltip_TOC_NeedPen": "펜, 연필, 마커 또는 크레용이 필요하다",
+    "Tooltip_TOC_NeedStickers": "스티커 시트가 필요하다",
+    "Tooltip_TOC_StickerSheet": "의수족을 우클릭하면 붙일 수 있다.",
+    "Tooltip_TOC_BuildWorkbench": "의수족을 조립, 분해하고 칠하는 작업대."
 }

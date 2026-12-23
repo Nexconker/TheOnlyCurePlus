@@ -39,5 +39,21 @@
     "ContextMenu_TOC_StripPaint": "Зішкребти фарбу",
     "ContextMenu_TOC_NoPaint": "Немає фарби",
     "ContextMenu_TOC_PlaceBench": "Поставити верстат тут",
-    "ContextMenu_TOC_Rehab": "Реабілітаційні вправи"
+    "ContextMenu_TOC_Rehab": "Реабілітаційні вправи",
+    "ContextMenu_TOC_Decor": "Прикрасити",
+    "ContextMenu_TOC_Sign": "Підписати",
+    "ContextMenu_TOC_Sticker": "Наклеїти наліпку",
+    "ContextMenu_TOC_Sticker_Smiley": "Смайлик",
+    "ContextMenu_TOC_Sticker_Skull": "Череп",
+    "ContextMenu_TOC_Sticker_Heart": "Серце",
+    "ContextMenu_TOC_Sticker_Star": "Зірка",
+    "ContextMenu_TOC_Sticker_Lightning": "Блискавка",
+    "ContextMenu_TOC_Sticker_Paw": "Лапа",
+    "ContextMenu_TOC_Sticker_Flower": "Квітка",
+    "ContextMenu_TOC_Sticker_Biohazard": "Біологічна небезпека",
+    "ContextMenu_TOC_Sticker_Bandage": "Пластир",
+    "ContextMenu_TOC_Sticker_EightBall": "Куля-вісімка",
+    "ContextMenu_TOC_PeelSticker": "Зняти наліпку",
+    "ContextMenu_TOC_WipeSigns": "Стерти підписи",
+    "ContextMenu_TOC_SignOther": "Підписати: %1 (%2)"
 }

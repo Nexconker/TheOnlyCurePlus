@@ -150,5 +150,12 @@
     "IGUI_TOC_Rehab_LegRun": "Artık bu bacakla koşabiliyorum.",
     "IGUI_TOC_Rehab_LegSprint": "Yeniden depar atabiliyorum.",
     "IGUI_TOC_Rehab_ArmHalf": "Bu kola alışmaya başladım.",
-    "IGUI_TOC_Rehab_Done": "Protez artık bir parçam gibi."
+    "IGUI_TOC_Rehab_Done": "Protez artık bir parçam gibi.",
+    "IGUI_TOC_SignedOwn": "İmzalandı!",
+    "IGUI_TOC_SignText": "Ne yazmak istiyorsun?",
+    "IGUI_TOC_SignedOther": "Tamam, imzalandı.",
+    "IGUI_TOC_SignedYou": "%1 protezini imzaladı!",
+    "IGUI_TOC_AteSelf": "Az önce kendimden bir parça yedim...",
+    "IGUI_TOC_AteFirst": "Bunu yediğime inanamıyorum...",
+    "IGUI_TOC_AteHabit": "Sadece et. Artık beni rahatsız etmiyor."
 }

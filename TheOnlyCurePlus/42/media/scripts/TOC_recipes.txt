@@ -388,6 +388,46 @@ module TOC
 		}
 	}
 
+	/************* 3.5.0 *******************/
+	craftRecipe Butcher_SeveredLimb
+	{
+		timedAction = SliceMeat_Surface,
+		time = 120,
+		OnTest = TOC_Cannibalism.OnTest,
+		OnCreate = TOC_Cannibalism.OnButcher,
+		Tags = AnySurfaceCraft;Cooking,
+		category = Cooking,
+		xpAward = Butchering:10,
+		inputs
+		{
+			item 1 tags[base:sharpknife;base:meatcleaver] mode:keep flags[IsNotDull;SharpnessCheck],
+			item 1 [TOC.SeveredHand;TOC.SeveredForeArm;TOC.SeveredUpperArm;TOC.SeveredFoot;TOC.SeveredLowerLeg;TOC.SeveredUpperLeg] flags[InheritFoodAge;ItemCount;InheritCooked],
+		}
+		outputs
+		{
+			item 1 TOC.HumanMeat,
+		}
+	}
+	craftRecipe Make_StickerSheet
+	{
+		timedAction = Making,
+		Time = 200,
+		Tags = InHandCraft,
+		category = Miscellaneous,
+		NeedToBeLearn = false,
+		inputs
+		{
+			item 2 [Base.SheetPaper2;Base.GraphPaper],
+			item 1 [Base.Scotchtape;Base.Glue],
+			item 1 tags[base:write] mode:keep,
+			item 1 tags[base:scissors] mode:keep flags[SharpnessCheck;IsNotDull],
+		}
+		outputs
+		{
+			item 1 TOC.StickerSheet,
+		}
+	}
+
 	/************* 3.1.2: torniquete improvisado (antes sólo salía como botín: "no me deja poner el torniquete")
 	   tiras de tela o un cinturón + algo con lo que retorcerlo (rama, palo, lápiz, cuchara) *******************/
 	craftRecipe Craft_Tourniquet_Arm

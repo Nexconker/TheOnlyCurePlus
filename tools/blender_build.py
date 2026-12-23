@@ -27,6 +27,10 @@ for i, a in enumerate(argv[2:]):
     elif not a.startswith("--") and (i == 0 or argv[2:][i - 1] != "--blend"): FILTER = a
 os.makedirs(OUTDIR, exist_ok=True)
 fit = json.load(open(FIT, encoding="utf-8"))
+# contorno real del muslo, en reposo y caminando (measure_thigh.py)
+_ft = json.load(open(os.path.join(os.path.dirname(os.path.abspath(FIT)), "fit_thigh.json"), encoding="utf-8"))["tomb" if "tomb" in os.path.basename(FIT) else "van"]
+for _sx, _b in fit["bodies"].items():
+    for _sd, _l in _b["legs"].items(): _l["thigh_fit"] = _ft[_sx][_sd]
 
 def bl(p): return (p[0] * S, -p[2] * S, p[1] * S)
 def pz(p): return (p[0] / S, p[2] / S, -p[1] / S)
@@ -252,6 +256,10 @@ def smooth_rings(rings, passes=1):
     return [[tuple(p) for p in r] for r in R]
 
 # ------------------------------------------------------------------ piezas de pierna
+def rim_band(B):
+    """El ribete usa el final de la franja del encaje, donde no cae la calcomanía (3.5.0: el sticker se repetía en el borde)."""
+    return (0.127, 0.139) if B.tex == "cyber" else (0.165, 0.197)
+
 def leg_socket(B, legs, ys, clearance, bone, band, rim=True, subsurf=1, thigh=None):
     """thigh: el encaje sube por encima de la rodilla (nivel pantorrilla); esa parte sigue al muslo (knee_blend)."""
     rings = smooth_rings([leg_ring(legs, y, clearance) for y in ys])
@@ -263,7 +271,7 @@ def leg_socket(B, legs, ys, clearance, bone, band, rim=True, subsurf=1, thigh=No
         # ribete enrollado en el borde superior
         y0 = ys[0]
         rim = smooth_rings([leg_ring(legs, y0 + 0.004, clearance + 0.004), leg_ring(legs, y0, clearance + 0.006), leg_ring(legs, y0 - 0.012, clearance + 0.005), leg_ring(legs, y0 - 0.016, clearance + 0.001)])
-        B.loft("rim", rim, thigh or bone, band, subsurf=1)
+        B.loft("rim", rim, thigh or bone, rim_band(B), subsurf=1)
     return ob
 
 def leg_straps(B, legs, ys, clearance, bone):
@@ -323,7 +331,46 @@ def knee_blend(ob, cx, cz, thigh, calf, y_knee=0.256, above=0.03, below=0.015):
     parece algo anormal": el cubo entero en la pantorrilla sacaba el borde por detrás del muslo al doblar la rodilla)."""
     ob["pz_blend"] = [cx, y_knee, cz, 0.0, -1.0, 0.0, -above, below]; ob["pz_blend_b0"] = thigh; ob["pz_blend_b1"] = calf
 
-def peg_bucket(B, legs, y_top, y_follow, y_bot, r_bot, cl, bone, outward, thigh=None):
+# ---- 3.5.0 encaje de muslo ("siempre he sentido que la forma de la pierna está extraña en la parte de arriba"): copiaba el corte
+# HORIZONTAL de la pierna hasta y = 0.47, y por encima de la ingle (y ~ 0.43) ese corte se ensancha hacia dentro hasta cruzar el
+# plano medio del cuerpo: una esquina hacia la entrepierna y un aro plano como una tapa. Ahora el borde es inclinado, como el de
+# un encaje real: alto por fuera, bajo por la ingle, y nunca pasa del plano medio.
+TH_LAT, TH_MED, TH_BACK, TH_WALK = 0.474, 0.424, 0.004, 0.014      # altura del borde por fuera / por la ingle / cuánto baja además por detrás
+
+def thigh_ring(legs, f, y_bot, clearance, dy=0.0, n=28, rest=False):
+    """f = 0 en el borde inclinado, 1 abajo (y_bot, horizontal). dy desplaza en altura (ribete)."""
+    T = legs["thigh_fit"]; cx, cz = T["c"]; ys = T["ys"]; N = len(T["rest"][0]); out = 1 if cx > 0 else -1; R = []; Y = []
+    for s in range(n):
+        th = 2 * math.pi * s / n; w = (math.cos(th) * out + 1) / 2; w = w * w * (3 - 2 * w)
+        yt = TH_MED + (TH_LAT - TH_MED) * w - TH_BACK * max(0.0, math.sin(th)) ** 2
+        y = yt + (y_bot - yt) * f + dy; Y.append(y); j = round(s * N / n); k = min(len(ys) - 1, max(0, round((y - ys[0]) / 0.005))); r = 0.0
+        for kk in (k - 1, k, k + 1):
+            kk = min(len(ys) - 1, max(0, kk))
+            if rest: r = max(r, T["rest"][kk][j]); continue
+            for d in (-3, -2, -1, 0, 1, 2, 3):
+                a, b = T["rest"][kk][(j + d) % N], T["walk"][kk][(j + d) % N]
+                r = max(r, a + min(TH_WALK, b - a) * min(1.0, max(0.0, math.sin(th) * 2 + 0.6)))     # lo que la nalga se mueve al andar, con tope
+        R.append(r)
+    for _ in range(0 if rest else 3): R = [max(R[s], (R[s - 1] + R[s] * 2 + R[(s + 1) % n]) / 4) for s in range(n)]
+    lim = max(0.0, abs(cx) - 0.0035); pts = []
+    for s in range(n):
+        th = 2 * math.pi * s / n; dx, dz = math.cos(th), math.sin(th); r = R[s] + clearance
+        if dx * out < -1e-6: r = min(r, lim / (-dx * out))           # no pasa del plano medio
+        pts.append((cx + dx * r, Y[s], cz + dz * r))
+    return pts
+
+def thigh_socket(B, legs, y_bot, clearance, bone, band, rim_band):
+    ob = B.loft("socket", smooth_rings([thigh_ring(legs, f, y_bot, clearance) for f in (0.0, 0.2, 0.45, 0.72, 1.0)]), bone, band, subsurf=1)
+    thigh_rim(B, legs, y_bot, clearance, bone, rim_band)
+    return ob
+
+def thigh_rim(B, legs, y_bot, clearance, bone, band):
+    # el forro baja del ribete hasta la piel (acaba dentro de ella): sin él se veía el hueco que hace falta para andar
+    lip = thigh_ring(legs, 0.0, y_bot, clearance + 0.0008, 0.003)
+    skin_ = [thigh_ring(legs, 0.0, y_bot, -0.0055, dy, rest=True) for dy in (-0.010, -0.004)]
+    B.loft("rim", skin_ + [lip] + [thigh_ring(legs, 0.0, y_bot, clearance + c, dy) for dy, c in ((0.004, 0.0022), (0.001, 0.0038), (-0.006, 0.0036), (-0.010, 0.0005))], bone, band, subsurf=1)
+
+def peg_bucket(B, legs, y_top, y_follow, y_bot, r_bot, cl, bone, outward, thigh=None, tilted=False):
     """Cubo de madera tallado (2026-10-17, referencia: pata de palo de museo): sigue la pierna arriba y se estrecha en
     cono hasta una boca redonda abajo, con borde de cuero, una ventana lateral y un anillo torneado en la boca."""
     top = [Vector(p) for p in leg_ring(legs, y_follow, cl)]
@@ -331,8 +378,10 @@ def peg_bucket(B, legs, y_top, y_follow, y_bot, r_bot, cl, bone, outward, thigh=
     rb = leg_ring(legs, y_bot + 0.02, 0.0); cb = sum((Vector(p) for p in rb), Vector()) / len(rb)
     n = len(top); rings = []
     ys = [y_top + (y_follow - y_top) * k / 3 for k in range(3)]
-    for y in ys:
-        rings.append(leg_ring(legs, y, cl))
+    if tilted:
+        top = [Vector(p) for p in thigh_ring(legs, 1.0, y_follow, cl)]; ct = sum(top, Vector()) / len(top)
+    for k, y in enumerate(ys):
+        rings.append(thigh_ring(legs, k / 3, y_follow, cl) if tilted else leg_ring(legs, y, cl))
     for k in range(1, 7):
         f = k / 6; y = y_follow + (y_bot - y_follow) * f; e = f * f * (3 - 2 * f)
         c = ct * (1 - e) + Vector((cb.x, 0, cb.z)) * e; c.y = y
@@ -347,7 +396,8 @@ def peg_bucket(B, legs, y_top, y_follow, y_bot, r_bot, cl, bone, outward, thigh=
     ob = B.loft("bucket", smooth_rings(rings), bone, B.band("wood"), subsurf=1)
     if thigh: knee_blend(ob, ct.x, ct.z, thigh, bone)
     # borde de cuero enrollado arriba
-    rim = B.loft("rim", smooth_rings([leg_ring(legs, y_top + 0.004, cl + 0.003), leg_ring(legs, y_top, cl + 0.005),
+    if tilted: thigh_rim(B, legs, y_follow, cl, bone, B.band("socket"))
+    else: B.loft("rim", smooth_rings([leg_ring(legs, y_top + 0.004, cl + 0.003), leg_ring(legs, y_top, cl + 0.005),
                                 leg_ring(legs, y_top - 0.010, cl + 0.004), leg_ring(legs, y_top - 0.014, cl + 0.0005)]), thigh or bone, B.band("socket"), subsurf=1)
     # ventana lateral (hueco oscuro con marco) hacia fuera, a media altura del cono
     if y_follow - y_bot > 0.05:
@@ -391,8 +441,7 @@ def build_peg_leg(B, legs, level):
         leg_straps(B, legs, (0.185,), 0.0042, calf)
         peg_pole(B, cb.x, cb.z, 0.047, calf)
     elif level == "Thigh":
-        cb = peg_bucket(B, legs, 0.47, 0.41, 0.30, 0.030, 0.0045, thigh, outward)
-        leg_straps(B, legs, (0.455,), 0.0045, thigh)
+        cb = peg_bucket(B, legs, 0.47, 0.395, 0.30, 0.030, 0.0028, thigh, outward, tilted=True)
         B.cyl("kneeknob", (cb.x, 0.292, cb.z), (cb.x, 0.236, cb.z), 0.030, 0.026, calf, B.band("wood"), segs=18, bevel=0.006)
         B.cyl("kneeband", (cb.x, 0.268, cb.z), (cb.x, 0.258, cb.z), 0.0312, 0.0312, calf, B.band("strap"), segs=18)
         peg_pole(B, cb.x, cb.z, 0.238, calf)
@@ -495,7 +544,7 @@ def build_mech_leg(B, legs, level, medical):
         B.loft("clamp", [ell_ring(*lell(legs, 0.079, 0.006), n=20), ell_ring(*lell(legs, 0.071, 0.005), n=20)], calf, B.band("dark"), subsurf=1)
         B.cyl("pylon", tuple(a), (a.x, ANKLE_Y + 0.004, a.z), 0.012, 0.012, calf, B.band("shell"), segs=14)
     elif level == "Thigh":
-        leg_socket(B, legs, [0.47, 0.45, 0.43, 0.41, 0.395], 0.0048, thigh, B.band("socket"))
+        thigh_socket(B, legs, 0.395, 0.0030, thigh, B.band("socket"), rim_band(B))
         k = lc(legs, KNEE_Y); c, ax_, az_ = lell(legs, 0.39, 0.0)
         B.loft("tclamp", [ell_ring(*lell(legs, 0.394, 0.005), n=20), ell_ring(*lell(legs, 0.386, 0.004), n=20)], thigh, B.band("dark"), subsurf=1)
         for sg in (-1, 1):
@@ -535,7 +584,7 @@ def build_med_leg(B, legs, level):
         a = lc(legs, 0.075)
         B.cyl("pylonbase", tuple(a), (a.x, 0.034, a.z), 0.02, 0.018, foot, B.band("dark"), segs=16, bevel=0.002)
     elif level == "Thigh":
-        leg_socket(B, legs, [0.47, 0.45, 0.43, 0.41, 0.395], 0.0045, thigh, B.band("socket"))
+        thigh_socket(B, legs, 0.395, 0.0028, thigh, B.band("socket"), rim_band(B))
         k = lc(legs, KNEE_Y); c = lc(legs, 0.39)
         B.cyl("tadapter", (c.x, 0.392, c.z), (c.x, 0.376, c.z), 0.024, 0.013, thigh, B.band("dark"), segs=16, bevel=0.0015)
         B.cyl("tpylon", (c.x, 0.378, c.z), (k.x, KNEE_Y + 0.03, k.z), 0.0125, 0.0125, thigh, B.band("shell"), segs=16)
@@ -630,7 +679,7 @@ def build_cyber_leg(B, legs, level):
         leg_socket(B, legs, [0.19, 0.17, 0.15, 0.13, 0.11, 0.09, 0.075], 0.0045, calf, B.band("socket"))
         cyber_leg_armor(B, legs, 0.165, 0.08, calf, 0.008, split=0.55)
     elif level == "Thigh":
-        leg_socket(B, legs, [0.47, 0.45, 0.43, 0.41, 0.395], 0.0045, thigh, B.band("socket"))
+        thigh_socket(B, legs, 0.395, 0.0028, thigh, B.band("socket"), rim_band(B))
         cyber_leg_armor(B, legs, 0.392, 0.29, thigh, 0.002)
         k = lc(legs, KNEE_Y)
         actuator(B, "knee", k, 0.034, 0.02, calf)

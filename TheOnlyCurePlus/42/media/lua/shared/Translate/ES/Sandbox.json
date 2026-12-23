@@ -55,5 +55,7 @@
     "Sandbox_TOC_HideAmputeeTraits": "Ocultar rasgos de amputado",
     "Sandbox_TOC_HideAmputeeTraits_tooltip": "Los rasgos de amputado no salen en la creación de personaje. Los personajes que ya los tienen los conservan.",
     "Sandbox_TOC_RehabDays": "Rehabilitación (días)",
-    "Sandbox_TOC_RehabDays_tooltip": "Días llevando una prótesis nueva hasta que deja de ser torpe. Los ejercicios del panel de salud lo acortan. 0 = desactivado, las prótesis funcionan del todo desde el principio."
+    "Sandbox_TOC_RehabDays_tooltip": "Días llevando una prótesis nueva hasta que deja de ser torpe. Los ejercicios del panel de salud lo acortan. 0 = desactivado, las prótesis funcionan del todo desde el principio.",
+    "Sandbox_TOC_Cannibalism": "Comer extremidades amputadas",
+    "Sandbox_TOC_Cannibalism_tooltip": "Las extremidades amputadas se pueden cocinar, comer o despiezar en carne humana. Al principio afecta mucho a la mente, y la carne de una extremidad infectada puede infectar a quien la coma, sobre todo cruda."
 }

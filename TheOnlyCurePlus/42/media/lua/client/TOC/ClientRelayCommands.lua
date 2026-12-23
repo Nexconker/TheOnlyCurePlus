@@ -60,8 +60,20 @@ end
 
 ---@param args receivePlusMessageParams
 function ClientRelayCommands.ReceivePlusMessage(args)
-    if not args or not args.text then return end
-    Messages.Say(getPlayer(), args.text, args.bad)
+    if not args or not (args.text or args.key) then return end
+    Messages.Say(getPlayer(), args.key and getText(args.key) or args.text, args.bad)       -- key: translated here (3.5.0)
+end
+
+---3.5.0: someone signed the prosthesis you wear
+---@param args receiveSignatureParams
+function ClientRelayCommands.ReceiveSignature(args)
+    if not args or not args.itemId or not getPlayer() then return end
+    local Decor = require("TOC/Plus/ProsthesisDecor")
+    local item = getPlayer():getInventory():getItemWithIDRecursiv(args.itemId)
+    if not item or not Decor.IsDecorable(item) or type(args.signs) ~= "table" then return end
+    item:getModData().TOCSigns = args.signs
+    if Decor.Refresh(item) then getPlayer():resetModelNextFrame() end
+    Messages.Say(getPlayer(), getText("IGUI_TOC_SignedYou", args.name or "?"), false)
 end
 
 ---@param args receiveZombieCrawlerParams

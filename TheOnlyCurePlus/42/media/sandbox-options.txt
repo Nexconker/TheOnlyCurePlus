@@ -178,6 +178,11 @@ option TOC.RehabDays
     type = integer, min = 0, max = 60, default = 7,
     page = TOC, translation = TOC_RehabDays,
 }
+option TOC.Cannibalism
+{
+    type = boolean, default = true,
+    page = TOC, translation = TOC_Cannibalism,
+}
 
 /* ---------- TOC+ : zombies ---------- */
 option TOC.ZombieCrawlerOnLegHit

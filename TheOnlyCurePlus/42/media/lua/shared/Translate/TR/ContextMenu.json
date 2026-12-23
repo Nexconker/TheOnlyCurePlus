@@ -39,5 +39,21 @@
     "ContextMenu_TOC_StripPaint": "Boyayı kazı",
     "ContextMenu_TOC_NoPaint": "Boya yok",
     "ContextMenu_TOC_PlaceBench": "Tezgahı buraya kur",
-    "ContextMenu_TOC_Rehab": "Rehabilitasyon egzersizleri"
+    "ContextMenu_TOC_Rehab": "Rehabilitasyon egzersizleri",
+    "ContextMenu_TOC_Decor": "Süsle",
+    "ContextMenu_TOC_Sign": "İmzala",
+    "ContextMenu_TOC_Sticker": "Çıkartma yapıştır",
+    "ContextMenu_TOC_Sticker_Smiley": "Gülen yüz",
+    "ContextMenu_TOC_Sticker_Skull": "Kuru kafa",
+    "ContextMenu_TOC_Sticker_Heart": "Kalp",
+    "ContextMenu_TOC_Sticker_Star": "Yıldız",
+    "ContextMenu_TOC_Sticker_Lightning": "Şimşek",
+    "ContextMenu_TOC_Sticker_Paw": "Pati",
+    "ContextMenu_TOC_Sticker_Flower": "Çiçek",
+    "ContextMenu_TOC_Sticker_Biohazard": "Biyolojik tehlike",
+    "ContextMenu_TOC_Sticker_Bandage": "Yara bandı",
+    "ContextMenu_TOC_Sticker_EightBall": "Sekiz numaralı top",
+    "ContextMenu_TOC_PeelSticker": "Çıkartmayı sök",
+    "ContextMenu_TOC_WipeSigns": "İmzaları sil",
+    "ContextMenu_TOC_SignOther": "İmzala: %1 (%2)"
 }

@@ -150,5 +150,12 @@
     "IGUI_TOC_Rehab_LegRun": "Тепер на цій нозі можна бігати.",
     "IGUI_TOC_Rehab_LegSprint": "Я знову можу бігти щодуху.",
     "IGUI_TOC_Rehab_ArmHalf": "Починаю звикати до цієї руки.",
-    "IGUI_TOC_Rehab_Done": "Протез тепер ніби частина мене."
+    "IGUI_TOC_Rehab_Done": "Протез тепер ніби частина мене.",
+    "IGUI_TOC_SignedOwn": "Підписано!",
+    "IGUI_TOC_SignText": "Що написати?",
+    "IGUI_TOC_SignedOther": "Готово, підписано.",
+    "IGUI_TOC_SignedYou": "%1: новий підпис на вашому протезі!",
+    "IGUI_TOC_AteSelf": "Це була частина мене...",
+    "IGUI_TOC_AteFirst": "Не можу повірити, що я це їм...",
+    "IGUI_TOC_AteHabit": "Це просто м'ясо. Мене це більше не чіпає."
 }

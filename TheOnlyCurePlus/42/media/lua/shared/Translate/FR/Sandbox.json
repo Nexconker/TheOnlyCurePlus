@@ -55,5 +55,7 @@
     "Sandbox_TOC_HideAmputeeTraits": "Masquer les traits d'amputé",
     "Sandbox_TOC_HideAmputeeTraits_tooltip": "Les traits d'amputé n'apparaissent pas lors de la création du personnage. Les personnages qui les ont déjà les conservent.",
     "Sandbox_TOC_RehabDays": "Rééducation (jours)",
-    "Sandbox_TOC_RehabDays_tooltip": "Jours à porter une nouvelle prothèse avant qu'elle ne soit plus maladroite. Les exercices du panneau de santé raccourcissent ce délai. 0 = désactivé, les prothèses fonctionnent pleinement dès le début."
+    "Sandbox_TOC_RehabDays_tooltip": "Jours à porter une nouvelle prothèse avant qu'elle ne soit plus maladroite. Les exercices du panneau de santé raccourcissent ce délai. 0 = désactivé, les prothèses fonctionnent pleinement dès le début.",
+    "Sandbox_TOC_Cannibalism": "Manger les membres amputés",
+    "Sandbox_TOC_Cannibalism_tooltip": "Les membres amputés peuvent être cuits, mangés ou découpés en viande humaine. C'est dur pour le moral au début, et la viande d'un membre infecté peut infecter celui qui la mange, surtout crue."
 }

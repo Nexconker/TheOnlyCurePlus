@@ -25,5 +25,8 @@
     "Craft_Prosthetic_HeadCyberHand": "Собрать насадку: кибернетическая кисть",
     "Craft_Prosthetic_CyberLeg": "Собрать кибернетическую ногу",
     "Build_TOC_ProsthesisWorkbench": "Собрать верстак для протезов",
-    "Craft_CrutchBranch": "Сделать самодельный костыль"
+    "Craft_CrutchBranch": "Сделать самодельный костыль",
+    "Make_StickerSheet": "Сделать лист наклеек",
+    "Butcher_SeveredLimb": "Разделать ампутированную конечность",
+    "TOC_ProsthesisWorkbench_Build": "Верстак для протезов"
 }

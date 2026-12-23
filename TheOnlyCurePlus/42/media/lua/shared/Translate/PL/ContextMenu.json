@@ -39,5 +39,21 @@
     "ContextMenu_TOC_StripPaint": "Zeskrob farbę",
     "ContextMenu_TOC_NoPaint": "Brak farby",
     "ContextMenu_TOC_PlaceBench": "Postaw tu stół warsztatowy",
-    "ContextMenu_TOC_Rehab": "Ćwiczenia rehabilitacyjne"
+    "ContextMenu_TOC_Rehab": "Ćwiczenia rehabilitacyjne",
+    "ContextMenu_TOC_Decor": "Ozdób",
+    "ContextMenu_TOC_Sign": "Podpisz",
+    "ContextMenu_TOC_Sticker": "Naklej naklejkę",
+    "ContextMenu_TOC_Sticker_Smiley": "Uśmiech",
+    "ContextMenu_TOC_Sticker_Skull": "Czaszka",
+    "ContextMenu_TOC_Sticker_Heart": "Serce",
+    "ContextMenu_TOC_Sticker_Star": "Gwiazda",
+    "ContextMenu_TOC_Sticker_Lightning": "Błyskawica",
+    "ContextMenu_TOC_Sticker_Paw": "Łapa",
+    "ContextMenu_TOC_Sticker_Flower": "Kwiat",
+    "ContextMenu_TOC_Sticker_Biohazard": "Zagrożenie biologiczne",
+    "ContextMenu_TOC_Sticker_Bandage": "Plaster",
+    "ContextMenu_TOC_Sticker_EightBall": "Bila z ósemką",
+    "ContextMenu_TOC_PeelSticker": "Odklej naklejkę",
+    "ContextMenu_TOC_WipeSigns": "Zmaż podpisy",
+    "ContextMenu_TOC_SignOther": "Podpisz: %1 (%2)"
 }

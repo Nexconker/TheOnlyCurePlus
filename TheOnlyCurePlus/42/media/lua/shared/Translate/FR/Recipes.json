@@ -25,5 +25,8 @@
     "Craft_Prosthetic_HeadCyberHand": "Monter un embout main cybernétique",
     "Craft_Prosthetic_CyberLeg": "Monter une jambe cybernétique",
     "Build_TOC_ProsthesisWorkbench": "Construire un établi à prothèses",
-    "Craft_CrutchBranch": "Fabriquer une béquille improvisée"
+    "Craft_CrutchBranch": "Fabriquer une béquille improvisée",
+    "Make_StickerSheet": "Fabriquer une planche d'autocollants",
+    "Butcher_SeveredLimb": "Découper un membre amputé",
+    "TOC_ProsthesisWorkbench_Build": "Établi de prothèses"
 }

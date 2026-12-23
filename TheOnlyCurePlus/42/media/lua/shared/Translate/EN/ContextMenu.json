@@ -39,5 +39,21 @@
     "ContextMenu_TOC_StripPaint": "Scrape off the paint",
     "ContextMenu_TOC_NoPaint": "No paint",
     "ContextMenu_TOC_PlaceBench": "Set up the workbench here",
-    "ContextMenu_TOC_Rehab": "Rehabilitation exercises"
+    "ContextMenu_TOC_Rehab": "Rehabilitation exercises",
+    "ContextMenu_TOC_Decor": "Decorate",
+    "ContextMenu_TOC_Sign": "Sign it",
+    "ContextMenu_TOC_Sticker": "Put on a sticker",
+    "ContextMenu_TOC_Sticker_Smiley": "Smiley",
+    "ContextMenu_TOC_Sticker_Skull": "Skull",
+    "ContextMenu_TOC_Sticker_Heart": "Heart",
+    "ContextMenu_TOC_Sticker_Star": "Star",
+    "ContextMenu_TOC_Sticker_Lightning": "Lightning bolt",
+    "ContextMenu_TOC_Sticker_Paw": "Paw",
+    "ContextMenu_TOC_Sticker_Flower": "Flower",
+    "ContextMenu_TOC_Sticker_Biohazard": "Biohazard",
+    "ContextMenu_TOC_Sticker_Bandage": "Band-aid",
+    "ContextMenu_TOC_Sticker_EightBall": "Eight ball",
+    "ContextMenu_TOC_PeelSticker": "Peel off the sticker",
+    "ContextMenu_TOC_WipeSigns": "Wipe off the signatures",
+    "ContextMenu_TOC_SignOther": "Sign %1 of %2"
 }

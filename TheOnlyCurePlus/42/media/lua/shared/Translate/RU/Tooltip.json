@@ -15,5 +15,11 @@
     "Tooltip_TOC_Rehab_NeedProst": "Культя готова: для продолжения нужен протез",
     "Tooltip_TOC_Rehab_Wait": "Конечности нужен отдых: ещё %1 ч",
     "Tooltip_TOC_Rehab_Tired": "Слишком сильная усталость для упражнений",
-    "Tooltip_TOC_Rehab_Vehicle": "Нельзя в транспорте"
+    "Tooltip_TOC_Rehab_Vehicle": "Нельзя в транспорте",
+    "Tooltip_TOC_Signed": "Подписи:",
+    "Tooltip_TOC_SignFull": "Для новых подписей нет места",
+    "Tooltip_TOC_NeedPen": "Нужна ручка, карандаш, маркер или мелок",
+    "Tooltip_TOC_NeedStickers": "Нужен лист наклеек",
+    "Tooltip_TOC_StickerSheet": "Щёлкните правой кнопкой по протезу, чтобы наклеить.",
+    "Tooltip_TOC_BuildWorkbench": "Верстак для сборки, разборки и покраски протезов."
 }

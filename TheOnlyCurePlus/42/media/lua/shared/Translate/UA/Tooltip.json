@@ -15,5 +15,11 @@
     "Tooltip_TOC_Rehab_NeedProst": "Кукса готова: щоб продовжити, потрібен протез",
     "Tooltip_TOC_Rehab_Wait": "Кінцівка має відпочити: ще %1 год",
     "Tooltip_TOC_Rehab_Tired": "Надто сильна втома для вправ",
-    "Tooltip_TOC_Rehab_Vehicle": "Не можна в транспорті"
+    "Tooltip_TOC_Rehab_Vehicle": "Не можна в транспорті",
+    "Tooltip_TOC_Signed": "Підписи:",
+    "Tooltip_TOC_SignFull": "Для нових підписів немає місця",
+    "Tooltip_TOC_NeedPen": "Потрібна ручка, олівець, маркер або крейда",
+    "Tooltip_TOC_NeedStickers": "Потрібен аркуш наліпок",
+    "Tooltip_TOC_StickerSheet": "Клацніть правою кнопкою по протезу, щоб наклеїти.",
+    "Tooltip_TOC_BuildWorkbench": "Верстак для складання, розбирання та фарбування протезів."
 }

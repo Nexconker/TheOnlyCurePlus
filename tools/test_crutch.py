@@ -68,10 +68,12 @@ def case(name, node, run, setup, sec=1):
     n, s = pick(); ok = n == node and bool(g.P.allowRun) == run and g.pcallErr is None; fail += not ok
     print("%s %-58s %-20s %.2f u/s  correr=%s  resistencia %.3f  %s" % ("OK " if ok else "MAL", name, n, s, bool(g.P.allowRun), g.P.E, list(g.said.values())), g.pcallErr or "")
     return s
-case("sano", "vanilla", True, ""); case("sano con muleta en la mano", "vanilla", True, "P.prim=CR")
+v0 = case("sano", "vanilla", True, "")
+for sd, nd in (("P.prim=CR", "A_TOC_CrutchWalkL_R"), ("P.sec=CR", "A_TOC_CrutchWalkR_L"), ("P.prim=CB", "A_TOC_CrutchWalkL_R")):      # 3.5.0: ya no la lleva como un arma
+    v1 = case("sano con la muleta en la mano, 125 s: " + sd, nd, True, sd, 125); ok = .95 < v1 / v0 < 1.05 and g.P.E == 1 and g.CB.c == 10 and bool(g.P.allowSprint); fail += not ok; print("OK " if ok else "MAL", "igual de rápido, sin gastar: x%.2f" % (v1 / v0))
 a = case("fractura grave izq. sin muleta (sale el consejo)", "vanilla", True, "P.v.WalkInjury=-1"); b = case("fractura grave izq. con muleta (mano izq.)", "A_TOC_CrutchWalkL_L", False, "P.v.WalkInjury=-1; P.sec=CR")
 print("      ganancia x%.2f" % (b / a))
-case("fractura media der. con muleta (0.7)", "A_TOC_CrutchWalkR_R", True, "P.v.WalkInjury=0.7; P.prim=CR"); case("cojera leve 0.4 con muleta: no aporta", "vanilla", True, "P.v.WalkInjury=0.4; P.prim=CR")
+case("fractura media der. con muleta (0.7)", "A_TOC_CrutchWalkR_R", True, "P.v.WalkInjury=0.7; P.prim=CR"); case("cojera leve 0.4 con muleta: apoyado", "A_TOC_CrutchWalkR_R", True, "P.v.WalkInjury=0.4; P.prim=CR")
 case("opción apagada", "vanilla", True, "P.v.WalkInjury=-1; P.prim=CR; SandboxVars.TOC.CrutchHelpsInjuredLeg=false")
 case("en coche", "vanilla", True, "P.v.WalkInjury=-1; P.prim=CR; P.veh={}")
 c = case("falta la pierna izq. con muleta, 10 s andando", "A_TOC_CrutchWalkL_R", False, 'P.prim=CR; dc.cut["Foot_L"]=true', 10); print("      antes 0.47 u/s -> x%.2f" % (c / .473))
@@ -94,10 +96,11 @@ case("0 % con el sistema apagado", "vanilla", True, PR + 'dc.rh["Bottom_L"]=0; S
 case("0 % con muleta: apoyado en ella", "A_TOC_CrutchWalkL_R", False, PR + 'dc.rh["Bottom_L"]=0; P.prim=CR')
 case("0 % y esa pierna rota: manda la cojera del juego", "vanilla", False, PR + 'dc.rh["Bottom_L"]=0; P.v.WalkInjury=-1')
 case("0 % en coche", "vanilla", True, PR + 'dc.rh["Bottom_L"]=0; P.veh={}')
+case("100 % con muleta: apoyado del lado de la prótesis", "A_TOC_CrutchWalkL_R", True, PR + 'dc.rh["Bottom_L"]=100; P.prim=CR')
 case("0 % con un arma a dos manos", "A_TOC_Limp2handed_L", False, PR + 'dc.rh["Bottom_L"]=0; P.v.Weapon="2handed"')
 # soltar la muleta, curarse, margen en el límite, paquetes en multijugador
 L.execute('P=setmetatable(newPlayer(),Pm); dc.cut={}; said={}; P.v.WalkInjury=-1; P.prim=CR'); step(); x1 = pick()[0]; L.execute("P.prim=nil"); step(); x2 = pick()[0], bool(g.P.allowRun); L.execute("P.prim=CR"); step(); L.execute("P.v.WalkInjury=-0.5"); step(); x3 = pick()[0]; L.execute("P.v.WalkInjury=-0.4"); step(); x4 = pick()[0], bool(g.P.allowRun), bool(g.P.allowSprint)
-ok = x1 == "A_TOC_CrutchWalkL_R" and x2 == ("vanilla", True) and x3 == "A_TOC_CrutchWalkL_R" and x4 == ("vanilla", True, True); fail += not ok; print("OK " if ok else "MAL", "soltar / volver a coger / curarse:", x1, x2, x3, x4)
+ok = x1 == "A_TOC_CrutchWalkL_R" and x2 == ("vanilla", True) and x3 == "A_TOC_CrutchWalkL_R" and x4 == ("A_TOC_CrutchWalkL_R", True, True); fail += not ok; print("OK " if ok else "MAL", "soltar / volver a coger / curarse:", x1, x2, x3, x4)
 L.execute('client=true; P=setmetatable(newPlayer(),Pm); P.v.WalkInjury=-1; P.prim=CR'); step(3600); n = g.P.sent; ok = n <= 40; fail += not ok; print("OK " if ok else "MAL", "variables enviadas en 1 min de multijugador:", n, "| compartidas:", len(list(g.synced)))
 L.execute('client=false; Reset=P'); LM.Reset(g.P); ok = pick()[0] == "vanilla" and bool(g.P.allowRun); fail += not ok; print("OK " if ok else "MAL", "Reset limpia todo")
 print("FALLOS:", fail); sys.exit(fail > 0)

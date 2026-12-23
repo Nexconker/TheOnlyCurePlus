@@ -55,5 +55,7 @@
     "Sandbox_TOC_HideAmputeeTraits": "Hide amputee traits",
     "Sandbox_TOC_HideAmputeeTraits_tooltip": "Amputee traits do not appear in character creation. Characters that already have them keep them.",
     "Sandbox_TOC_RehabDays": "Rehabilitation (days)",
-    "Sandbox_TOC_RehabDays_tooltip": "Days of wearing a new prosthesis until it stops being clumsy. Exercises from the health panel make it shorter. 0 = off, prostheses work fully from the start."
+    "Sandbox_TOC_RehabDays_tooltip": "Days of wearing a new prosthesis until it stops being clumsy. Exercises from the health panel make it shorter. 0 = off, prostheses work fully from the start.",
+    "Sandbox_TOC_Cannibalism": "Eat severed limbs",
+    "Sandbox_TOC_Cannibalism_tooltip": "Severed limbs can be cooked, eaten or butchered into human meat. It is hard on the mind at first, and meat from an infected limb can infect whoever eats it, above all if it is raw."
 }

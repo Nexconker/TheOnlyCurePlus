@@ -39,5 +39,21 @@
     "ContextMenu_TOC_StripPaint": "페인트 벗기기",
     "ContextMenu_TOC_NoPaint": "페인트 없음",
     "ContextMenu_TOC_PlaceBench": "여기에 작업대 설치",
-    "ContextMenu_TOC_Rehab": "재활 운동"
+    "ContextMenu_TOC_Rehab": "재활 운동",
+    "ContextMenu_TOC_Decor": "꾸미기",
+    "ContextMenu_TOC_Sign": "서명하기",
+    "ContextMenu_TOC_Sticker": "스티커 붙이기",
+    "ContextMenu_TOC_Sticker_Smiley": "스마일",
+    "ContextMenu_TOC_Sticker_Skull": "해골",
+    "ContextMenu_TOC_Sticker_Heart": "하트",
+    "ContextMenu_TOC_Sticker_Star": "별",
+    "ContextMenu_TOC_Sticker_Lightning": "번개",
+    "ContextMenu_TOC_Sticker_Paw": "발바닥",
+    "ContextMenu_TOC_Sticker_Flower": "꽃",
+    "ContextMenu_TOC_Sticker_Biohazard": "생물재해",
+    "ContextMenu_TOC_Sticker_Bandage": "반창고",
+    "ContextMenu_TOC_Sticker_EightBall": "8번 공",
+    "ContextMenu_TOC_PeelSticker": "스티커 떼기",
+    "ContextMenu_TOC_WipeSigns": "서명 지우기",
+    "ContextMenu_TOC_SignOther": "%2 님의 %1에 서명하기"
 }

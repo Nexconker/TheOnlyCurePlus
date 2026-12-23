@@ -39,5 +39,21 @@
     "ContextMenu_TOC_StripPaint": "Raschia la vernice",
     "ContextMenu_TOC_NoPaint": "Nessuna vernice",
     "ContextMenu_TOC_PlaceBench": "Monta il banco qui",
-    "ContextMenu_TOC_Rehab": "Esercizi di riabilitazione"
+    "ContextMenu_TOC_Rehab": "Esercizi di riabilitazione",
+    "ContextMenu_TOC_Decor": "Decora",
+    "ContextMenu_TOC_Sign": "Firma",
+    "ContextMenu_TOC_Sticker": "Metti un adesivo",
+    "ContextMenu_TOC_Sticker_Smiley": "Faccina",
+    "ContextMenu_TOC_Sticker_Skull": "Teschio",
+    "ContextMenu_TOC_Sticker_Heart": "Cuore",
+    "ContextMenu_TOC_Sticker_Star": "Stella",
+    "ContextMenu_TOC_Sticker_Lightning": "Fulmine",
+    "ContextMenu_TOC_Sticker_Paw": "Zampa",
+    "ContextMenu_TOC_Sticker_Flower": "Fiore",
+    "ContextMenu_TOC_Sticker_Biohazard": "Rischio biologico",
+    "ContextMenu_TOC_Sticker_Bandage": "Cerotto",
+    "ContextMenu_TOC_Sticker_EightBall": "Palla otto",
+    "ContextMenu_TOC_PeelSticker": "Stacca l'adesivo",
+    "ContextMenu_TOC_WipeSigns": "Cancella le firme",
+    "ContextMenu_TOC_SignOther": "Firma %1 di %2"
 }
