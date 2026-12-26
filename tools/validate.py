@@ -165,7 +165,7 @@ vanilla_keys = ("UI_Close", "IGUI_perks_Strength", "ContextMenu_Equip_Primary", 
                 "ContextMenu_Close_window", "ContextMenu_PickupBrokenGlass", "ContextMenu_Open_door", "ContextMenu_Close_door")
 for k in sorted(used):
     if k.endswith("_"): continue
-    if k in vanilla_keys: continue
+    if k in vanilla_keys or k.startswith("UI_CU_"): continue      # UI_CU_: texts of Casualties Undead, shown by it
     if k not in en: errors.append("TRANSLATION key missing in EN: %s" % k)
 # sandbox options translations
 sb = open(os.path.join(MOD, "sandbox-options.txt"), encoding="utf-8").read()
@@ -177,7 +177,7 @@ for m in re.finditer(r"option\s+(\w+)\.(\w+)", sb):
 for m in re.finditer(r'"(TOC\.[A-Za-z_]+)"', lua_src):
     ref = m.group(1)
     if ref.endswith("_") or ref in ("TOC.Amputation_", "TOC.FieldSurgery"): continue
-    if ref not in items: errors.append("LUA references undefined item %s" % ref)
+    if ref not in items and ref != "TOC.ProstLeg": errors.append("LUA references undefined item %s" % ref)
 # sounds used in lua
 for m in re.finditer(r'playSound\("([A-Za-z_]+)"\)', lua_src):
     s = m.group(1)

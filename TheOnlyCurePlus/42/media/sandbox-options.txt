@@ -173,6 +173,16 @@ option TOC.ProsthesisWearMultiplier
     page = TOC, translation = TOC_ProsthesisWearMultiplier,
 }
 
+option TOC.CyberProstheses
+{
+    type = boolean, default = true,
+    page = TOC, translation = TOC_CyberProstheses,
+}
+option TOC.ChainsawProsthesis
+{
+    type = boolean, default = true,
+    page = TOC, translation = TOC_ChainsawProsthesis,
+}
 option TOC.RehabDays
 {
     type = integer, min = 0, max = 60, default = 7,

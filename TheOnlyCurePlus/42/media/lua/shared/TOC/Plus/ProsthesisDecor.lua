@@ -20,7 +20,30 @@ Decor.MAX_NAME = 30
 
 -- prosthesis -> atlas its decals are measured for. Pieces of other mods (TOC_Modular) are not here: no decals for them
 local ATLAS = { Prost_BaseWood = "pegArm", Prost_BaseScrap = "knifeArm", Prost_BaseMech = "normalArm", Prost_BaseMed = "medicalArm",
-    Prost_BaseCyber = "cyberArm", Prost_PegLeg = "pegLeg", Prost_MechLeg = "mechLeg", Prost_MedicalLeg = "medicalLeg", Prost_CyberLeg = "cyberArm" }
+    Prost_BaseCyber = "cyberArm", Prost_PegLeg = "pegLeg", Prost_MechLeg = "mechLeg", Prost_MedicalLeg = "medicalLeg", Prost_CyberLeg = "cyberLeg" }
+
+-- where else a sticker can go, besides the socket (3.6.0). Only the shells with their own place in the texture: the steel
+-- skeleton has nowhere to stick it. Signatures always stay on the socket
+local SHELLS = { Prost_PegLeg = true, Prost_MedicalLeg = true, Prost_CyberLeg = true }
+local PLACES = { [""] = { "Shin" }, Ankle = {}, Thigh = { "Thigh", "Shin" } }
+
+---@param item InventoryItem?
+---@return table list of place names, without the socket
+function Decor.GetPlaces(item)
+    if not item or not item.getFullType then return {} end
+    local base = StaticData.GetProsthesisBase(item:getFullType())
+    if not base or not SHELLS[base] then return {} end
+    return PLACES[string.match(item:getFullType(), "Leg(%a+)_[LR]$") or ""] or {}
+end
+
+---Place of the sticker if this piece has it (nil = socket). A piece refitted to another stump may lose the place it had
+---@param item InventoryItem
+---@return string?
+function Decor.GetPlace(item)
+    local place = item:getModData().TOCStickerPlace
+    for _, p in ipairs(Decor.GetPlaces(item)) do if p == place then return p end end
+    return nil
+end
 
 ---@param item InventoryItem?
 ---@return string? atlas, string? side
@@ -28,7 +51,13 @@ local function atlasOf(item)
     if not item or not item.getFullType then return nil end
     local base, side = StaticData.GetProsthesisBase(item:getFullType())
     if not base then return nil end
-    return ATLAS[base], side
+    local atlas = ATLAS[base]
+    -- el encaje cambia de sitio y de tamaño con el nivel, así que cada uno tiene sus calcomanías (…LegAnkle, …Leg, …LegThigh; …ArmWrist, …Arm, …ArmUpper)
+    if atlas then
+        local ft = item:getFullType()
+        atlas = atlas .. (string.match(ft, "Leg(%a+)_[LR]$") or string.match(ft, "Wrist_[LR]$") and "Wrist" or string.match(ft, "Upper_[LR]$") and "Upper" or "")
+    end
+    return atlas, side
 end
 
 ---@param item InventoryItem?
@@ -72,7 +101,8 @@ function Decor.DecalName(item)
     if not atlas then return nil end
     local sticker, signed = Decor.GetSticker(item), #Decor.GetSigns(item) > 0
     if not sticker and not signed then return nil end
-    return "TOCD_" .. atlas .. "_" .. side .. "_" .. (sticker or "None") .. (signed and "_s" or "")
+    local place = sticker and Decor.GetPlace(item)
+    return "TOCD_" .. atlas .. "_" .. side .. "_" .. (sticker or "None") .. (signed and "_s" or "") .. (place and "_" .. place or "")
 end
 
 ---Who signed, for the tooltip of the item
@@ -110,13 +140,19 @@ function Decor.Show(character, item)
     if character and character:isEquippedClothing(item) then
         character:resetModelNextFrame()
         if isServer() or isClient() then sendClothing(character, item:getBodyLocation(), item) end
+        require("TOC/Plus/LookSync").Send(character, item)
     end
 end
 
 ---@param item InventoryItem
 ---@param sticker string? nil = none
-function Decor.SetSticker(item, sticker)
-    item:getModData().TOCSticker = Decor.INDEX[sticker or ""] and sticker or nil
+---@param place string? nil = socket
+function Decor.SetSticker(item, sticker, place)
+    local data = item:getModData()
+    data.TOCSticker = Decor.INDEX[sticker or ""] and sticker or nil
+    data.TOCStickerPlace = nil
+    if not data.TOCSticker then return end
+    for _, p in ipairs(Decor.GetPlaces(item)) do if p == place then data.TOCStickerPlace = p end end
 end
 
 ---@param item InventoryItem
@@ -138,7 +174,7 @@ function Decor.WipeSigns(item)
     item:getModData().TOCSigns = nil
 end
 
----One change to a piece: kind = "sticker" (value = name), "peel", "sign" (name, value = text), "wipe"
+---One change to a piece: kind = "sticker" (value = name or name:place), "peel", "sign" (name, value = text), "wipe"
 ---@param character IsoPlayer? who wears or carries it
 ---@param item InventoryItem
 ---@param kind string
@@ -148,8 +184,10 @@ end
 function Decor.Do(character, item, kind, value, name)
     if not Decor.IsDecorable(item) then return false end
     if kind == "sticker" then
-        if not Decor.INDEX[value or ""] then return false end
-        Decor.SetSticker(item, value)
+        if type(value) ~= "string" then return false end
+        local sticker, place = string.match(value, "^(%a+):?(%a*)$")
+        if not Decor.INDEX[sticker or ""] then return false end
+        Decor.SetSticker(item, sticker, place)
     elseif kind == "peel" then Decor.SetSticker(item, nil)
     elseif kind == "sign" then
         if not Decor.AddSign(item, name or "", value or "") then return false end

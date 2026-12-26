@@ -53,7 +53,12 @@
     "ContextMenu_TOC_Sticker_Biohazard": "Rischio biologico",
     "ContextMenu_TOC_Sticker_Bandage": "Cerotto",
     "ContextMenu_TOC_Sticker_EightBall": "Palla otto",
+    "ContextMenu_TOC_Place_Socket": "Sull'invaso",
+    "ContextMenu_TOC_Place_Thigh": "Sulla coscia",
+    "ContextMenu_TOC_Place_Shin": "Sullo stinco",
     "ContextMenu_TOC_PeelSticker": "Stacca l'adesivo",
     "ContextMenu_TOC_WipeSigns": "Cancella le firme",
-    "ContextMenu_TOC_SignOther": "Firma %1 di %2"
+    "ContextMenu_TOC_SignOther": "Firma %1 di %2",
+    "ContextMenu_TOC_ShowFoot": "Con le scarpe: mostra il piede della protesi",
+    "ContextMenu_TOC_ShowShoe": "Con le scarpe: mostra la scarpa"
 }

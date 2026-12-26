@@ -57,5 +57,9 @@
     "Sandbox_TOC_RehabDays": "Riabilitazione (giorni)",
     "Sandbox_TOC_RehabDays_tooltip": "Giorni con una nuova protesi prima che smetta di essere goffa. Gli esercizi dal pannello della salute accorciano i tempi. 0 = disattivato, le protesi funzionano appieno da subito.",
     "Sandbox_TOC_Cannibalism": "Mangiare arti amputati",
-    "Sandbox_TOC_Cannibalism_tooltip": "Gli arti amputati si possono cucinare, mangiare o macellare in carne umana. All'inizio pesa molto sulla mente, e la carne di un arto infetto può infettare chi la mangia, soprattutto se cruda."
+    "Sandbox_TOC_Cannibalism_tooltip": "Gli arti amputati si possono cucinare, mangiare o macellare in carne umana. All'inizio pesa molto sulla mente, e la carne di un arto infetto può infettare chi la mangia, soprattutto se cruda.",
+    "Sandbox_TOC_CyberProstheses": "Protesi cibernetiche",
+    "Sandbox_TOC_CyberProstheses_tooltip": "Si possono fabbricare braccia, mani e gambe cibernetiche. Disattivalo per un'ambientazione realistica del 1993. I pezzi già esistenti continuano a funzionare.",
+    "Sandbox_TOC_ChainsawProsthesis": "Protesi motosega",
+    "Sandbox_TOC_ChainsawProsthesis_tooltip": "Si può fabbricare la motosega da montare su un braccio protesico. Disattivalo per un'ambientazione realistica del 1993. I pezzi già esistenti continuano a funzionare."
 }

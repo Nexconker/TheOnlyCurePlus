@@ -1,0 +1,2 @@
+#!/bin/bash
+"/c/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b -P hero_art/render_game.py -- "$@" 2>&1 | grep -iE "error|line|LISTO|suelo|AgX" | grep -v HIP

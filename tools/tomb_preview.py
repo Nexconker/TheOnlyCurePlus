@@ -39,7 +39,7 @@ def tomb_body(sex, masks):
     vb = BA.load_body(sex)
     posed = P.skin(np.array(verts), wts, vb["offsets"], W)
     tex = masked_tex(Image.open(os.path.join(TT, ("MaleBody01" if sex == "Male" else "FemaleBody01") + ".png")), masks)
-    return {"v": posed, "f": np.array(faces), "uv": np.array(uvs), "tex": tex, "alpha": True}
+    return {"v": posed, "f": np.array(faces), "uv": np.array(uvs), "tex": tex, "alpha": True, "wts": wts}
 
 def inward(m, d=0.0005):
     v = np.asarray(m["v"], float); n = np.zeros_like(v)

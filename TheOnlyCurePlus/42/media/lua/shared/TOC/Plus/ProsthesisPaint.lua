@@ -6,6 +6,8 @@
 require "TimedActions/ISWearClothing"
 local Modular = require("TOC/Plus/ModularProsthesis")
 local StaticData = require("TOC/StaticData")
+local LegWear = require("TOC/Plus/LegWear")
+local LookSync = require("TOC/Plus/LookSync")
 ------------------
 
 local Paint = {}
@@ -45,7 +47,8 @@ end
 
 local function applyVisual(item, idx)
     local vis = item:getVisual()
-    if vis then vis:setTextureChoice(idx) end
+    -- 3.6.0: 11 más = el mismo color con el pie a la vista aunque lleve zapatos (TOC/Plus/LegWear.lua)
+    if vis then vis:setTextureChoice(idx + (item:getModData().TOCShowFoot and LegWear.FOOT_CHOICE or 0)) end
     item:synchWithVisual()
     item:getModData().TOCPaint = idx
 end
@@ -59,7 +62,20 @@ function Paint.Apply(character, item, idx)
     if character and character:isEquippedClothing(item) then
         character:resetModelNextFrame()
         if isServer() or isClient() then sendClothing(character, item:getBodyLocation(), item) end
+        LookSync.Send(character, item)
     end
+end
+
+---3.6.0: con zapatos puestos, ver el pie de la prótesis (true) o el zapato (false)
+---@param character IsoPlayer
+---@param item InventoryItem
+---@param show boolean
+---@return boolean done
+function Paint.SetShowFoot(character, item, show)
+    if not LegWear.HasFoot(item) then return false end
+    item:getModData().TOCShowFoot = show and true or nil
+    Paint.Apply(character, item, Paint.GetIndex(item))
+    return true
 end
 
 ---Primera vez que se ve la pieza: deshace el textureChoice al azar con el que la crea el juego

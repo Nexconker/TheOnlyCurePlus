@@ -53,7 +53,12 @@
     "ContextMenu_TOC_Sticker_Biohazard": "Biogefahr",
     "ContextMenu_TOC_Sticker_Bandage": "Pflaster",
     "ContextMenu_TOC_Sticker_EightBall": "Billardkugel 8",
+    "ContextMenu_TOC_Place_Socket": "Am Schaft",
+    "ContextMenu_TOC_Place_Thigh": "Am Oberschenkel",
+    "ContextMenu_TOC_Place_Shin": "Am Schienbein",
     "ContextMenu_TOC_PeelSticker": "Sticker abziehen",
     "ContextMenu_TOC_WipeSigns": "Unterschriften abwischen",
-    "ContextMenu_TOC_SignOther": "%1 von %2 unterschreiben"
+    "ContextMenu_TOC_SignOther": "%1 von %2 unterschreiben",
+    "ContextMenu_TOC_ShowFoot": "Mit Schuhen: Prothesenfuß zeigen",
+    "ContextMenu_TOC_ShowShoe": "Mit Schuhen: Schuh zeigen"
 }

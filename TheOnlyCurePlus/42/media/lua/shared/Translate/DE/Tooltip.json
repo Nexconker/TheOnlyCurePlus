@@ -21,5 +21,6 @@
     "Tooltip_TOC_NeedPen": "Benötigt Kugelschreiber, Bleistift, Filzstift oder Wachsmalstift",
     "Tooltip_TOC_NeedStickers": "Benötigt einen Stickerbogen",
     "Tooltip_TOC_StickerSheet": "Rechtsklick auf eine Prothese, um einen Sticker aufzukleben.",
-    "Tooltip_TOC_BuildWorkbench": "Eine Werkbank zum Zusammenbauen, Zerlegen und Bemalen von Prothesen."
+    "Tooltip_TOC_BuildWorkbench": "Eine Werkbank zum Zusammenbauen, Zerlegen und Bemalen von Prothesen.",
+    "Tooltip_TOC_ShoeLook": "Ändert nur das Aussehen. Sandalen, Hausschuhe und andere offene Schuhe lassen den Fuß immer sichtbar."
 }

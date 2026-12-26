@@ -1,0 +1,32 @@
+-- GENERADO por tools/make_leg_wear.py: no editar a mano.
+-- SHOES: textura del calzado que tapa el pie entero -> i = textureChoice en ShoeShell, tall = la caña cubre el brazalete de la prótesis de pie
+return {
+    SHOES = {
+        ["armyboots"] = { i = 0, tall = true },
+        ["armyboots_desert"] = { i = 1, tall = true },
+        ["bikerboots"] = { i = 2, tall = true },
+        ["blackshoes"] = { i = 3, tall = false },
+        ["brownshoes"] = { i = 4, tall = false },
+        ["boots_hide"] = { i = 5, tall = true },
+        ["cowboyboots_black"] = { i = 6, tall = true },
+        ["cowboyboots_brown"] = { i = 7, tall = true },
+        ["cowboyboots_fancy"] = { i = 8, tall = true },
+        ["cowboyboots_snakeskin"] = { i = 9, tall = true },
+        ["crudeleatherfootwear"] = { i = 10, tall = false },
+        ["ridingboots_black"] = { i = 11, tall = true },
+        ["ridingboots_brown"] = { i = 12, tall = true },
+        ["shoes_bowling"] = { i = 13, tall = false },
+        ["sneakers"] = { i = 14, tall = true },
+        ["trainers_black"] = { i = 15, tall = false },
+        ["trainers_blue"] = { i = 16, tall = false },
+        ["trainers_red"] = { i = 17, tall = false },
+        ["trainers_white"] = { i = 18, tall = false },
+        ["wellies"] = { i = 19, tall = true },
+        ["wellies_white"] = { i = 20, tall = true },
+        ["socks_ragberlap"] = { i = 21, tall = true },
+        ["socks_ragdenim"] = { i = 22, tall = true },
+        ["socks_ragleather"] = { i = 23, tall = true },
+        ["socks_ragsheet"] = { i = 24, tall = true },
+        ["socks_tarp"] = { i = 25, tall = true },
+    },
+}

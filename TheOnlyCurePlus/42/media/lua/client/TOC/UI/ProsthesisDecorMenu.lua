@@ -67,10 +67,22 @@ function DecorMenu.Fill(player, context, item)
     if sheet then
         local sub = ISContextMenu:getNew(menu)
         menu:addSubMenu(so, sub)
-        for _, name in ipairs(Decor.STICKERS) do
-            local o = sub:addOption(getText("ContextMenu_TOC_Sticker_" .. name), player, queue, item, "sticker", name, sheet)
-            o.iconTexture = getTexture("media/ui/TOC/Sticker_" .. name .. ".png")
-            if name == current then blocked(o) end
+        local places, at = Decor.GetPlaces(item), Decor.GetPlace(item)
+        local function fill(into, place)
+            for _, name in ipairs(Decor.STICKERS) do
+                local o = into:addOption(getText("ContextMenu_TOC_Sticker_" .. name), player, queue, item, "sticker", place and (name .. ":" .. place) or name, sheet)
+                o.iconTexture = getTexture("media/ui/TOC/Sticker_" .. name .. ".png")
+                if name == current and place == at then blocked(o) end
+            end
+        end
+        if #places == 0 then fill(sub, nil) else
+            local function placeMenu(key, place)
+                local inner = ISContextMenu:getNew(sub)
+                sub:addSubMenu(sub:addOption(getText("ContextMenu_TOC_Place_" .. key), nil, nil), inner)
+                fill(inner, place)
+            end
+            placeMenu("Socket", nil)
+            for _, p in ipairs(places) do placeMenu(p, p) end
         end
     else
         blocked(so, "Tooltip_TOC_NeedStickers")

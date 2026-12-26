@@ -27,7 +27,7 @@ mods={["TOC/Controllers/DataController"]={GetReady=function() return dc end},
 require=function(n) return mods[n] or error("sin "..n) end
 function newPlayer() return {v={WalkInjury=0,WalkSpeed=0.8},prim=nil,sec=nil,run=false,spr=false,allowRun=true,allowSprint=true,cs=false,E=1,moving=true,sent=0} end
 Pm={}; Pm.__index=Pm
-function Pm:getUsername() return "x" end; function Pm:isLocalPlayer() return true end
+function Pm:getUsername() return "x" end; function Pm:getPlayerNum() return 0 end; function Pm:isLocalPlayer() return true end
 function Pm:getPrimaryHandItem() return self.prim end; function Pm:getSecondaryHandItem() return self.sec end
 function Pm:getWornItems() return nil end; function Pm:getVehicle() return self.veh end; function Pm:hasTrait() return false end
 function Pm:getVariableFloat(k,d) local x=self.v[k]; if x==nil then return d end; return tonumber(x) end

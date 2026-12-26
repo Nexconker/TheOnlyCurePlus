@@ -53,7 +53,12 @@
     "ContextMenu_TOC_Sticker_Biohazard": "Risco biológico",
     "ContextMenu_TOC_Sticker_Bandage": "Curativo",
     "ContextMenu_TOC_Sticker_EightBall": "Bola oito",
+    "ContextMenu_TOC_Place_Socket": "No encaixe",
+    "ContextMenu_TOC_Place_Thigh": "Na coxa",
+    "ContextMenu_TOC_Place_Shin": "Na canela",
     "ContextMenu_TOC_PeelSticker": "Tirar o adesivo",
     "ContextMenu_TOC_WipeSigns": "Apagar as assinaturas",
-    "ContextMenu_TOC_SignOther": "Assinar %1 de %2"
+    "ContextMenu_TOC_SignOther": "Assinar %1 de %2",
+    "ContextMenu_TOC_ShowFoot": "Com sapatos: mostrar o pé da prótese",
+    "ContextMenu_TOC_ShowShoe": "Com sapatos: mostrar o sapato"
 }

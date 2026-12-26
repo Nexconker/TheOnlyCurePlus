@@ -57,5 +57,9 @@
     "Sandbox_TOC_RehabDays": "Rééducation (jours)",
     "Sandbox_TOC_RehabDays_tooltip": "Jours à porter une nouvelle prothèse avant qu'elle ne soit plus maladroite. Les exercices du panneau de santé raccourcissent ce délai. 0 = désactivé, les prothèses fonctionnent pleinement dès le début.",
     "Sandbox_TOC_Cannibalism": "Manger les membres amputés",
-    "Sandbox_TOC_Cannibalism_tooltip": "Les membres amputés peuvent être cuits, mangés ou découpés en viande humaine. C'est dur pour le moral au début, et la viande d'un membre infecté peut infecter celui qui la mange, surtout crue."
+    "Sandbox_TOC_Cannibalism_tooltip": "Les membres amputés peuvent être cuits, mangés ou découpés en viande humaine. C'est dur pour le moral au début, et la viande d'un membre infecté peut infecter celui qui la mange, surtout crue.",
+    "Sandbox_TOC_CyberProstheses": "Prothèses cybernétiques",
+    "Sandbox_TOC_CyberProstheses_tooltip": "Les bras, mains et jambes cybernétiques peuvent être fabriqués. À désactiver pour une ambiance réaliste de 1993. Les pièces déjà existantes continuent de fonctionner.",
+    "Sandbox_TOC_ChainsawProsthesis": "Prothèse tronçonneuse",
+    "Sandbox_TOC_ChainsawProsthesis_tooltip": "La tronçonneuse à monter sur un bras prothétique peut être fabriquée. À désactiver pour une ambiance réaliste de 1993. Les pièces déjà existantes continuent de fonctionner."
 }

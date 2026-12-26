@@ -140,8 +140,8 @@ end
 function AmputationHandler:healInfection(isPartInfected)
     local plStats = self.patientPl:getStats()
     local bd = self.patientPl:getBodyDamage()
+    if not bd:isInfected() then return "none" end        -- 3.6.0: first of all: nothing to cure is never "doomed"
     if isPartInfected then return "doomed" end
-    if not bd:isInfected() then return "none" end
     if require("TOC/Plus/Cannibalism").InfectedByEating(self.patientPl) then return "doomed" end       -- 3.5.0
     -- 3.3.5 (revisión): con un mordisco en otro miembro que sigue en su sitio (mordido en las dos manos, cortada una) la
     -- infección no se va. Los datos ya marcan como cortados este miembro y los que dependen de él.

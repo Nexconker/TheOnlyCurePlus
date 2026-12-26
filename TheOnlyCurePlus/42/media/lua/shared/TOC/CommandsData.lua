@@ -25,6 +25,7 @@ CommandsData.client = {
         ReceiveSurgeryResult = "ReceiveSurgeryResult",          ---@alias receiveSurgeryResultParams {limbName : string, severity : number, died : boolean?}
         ReceivePlusMessage = "ReceivePlusMessage",              ---@alias receivePlusMessageParams {text : string, bad : boolean?}
         ReceiveSignature = "ReceiveSignature",                  ---@alias receiveSignatureParams {itemId : number, name : string, signs : table} (3.5.0)
+        ReceiveLook = "ReceiveLook",                            ---@alias receiveLookParams {player : number, item : number, tex : number, decal : string?}
         ReceiveZombieCrawler = "ReceiveZombieCrawler",          ---@alias receiveZombieCrawlerParams {zombieID : number}
 
         --* ADMIN ONLY --*

@@ -21,5 +21,6 @@
     "Tooltip_TOC_NeedPen": "Hace falta un bolígrafo, lápiz, marcador o crayón",
     "Tooltip_TOC_NeedStickers": "Hace falta una plancha de stickers",
     "Tooltip_TOC_StickerSheet": "Haz clic derecho en una prótesis para ponerle uno.",
-    "Tooltip_TOC_BuildWorkbench": "Un banco para montar, desmontar y pintar prótesis."
+    "Tooltip_TOC_BuildWorkbench": "Un banco para montar, desmontar y pintar prótesis.",
+    "Tooltip_TOC_ShoeLook": "Sólo cambia el aspecto. Las sandalias, pantuflas y otro calzado abierto siempre dejan el pie a la vista."
 }

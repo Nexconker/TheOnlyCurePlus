@@ -13,7 +13,7 @@ LUA = os.path.join(BA.MOD, "lua", "shared")
 # ---------- ropa
 def tag(t, s): return [x.strip() for x in re.findall(r"<%s>(.*?)</%s>" % (t, t), s)]
 order = [m.group(1).lower().replace("_", "") for m in re.finditer(r"getOrCreateLocation\(ItemBodyLocation\.(\w+)\)", open(BA.PZ + r"\lua\shared\NPCs\BodyLocations.lua", encoding="utf-8").read())]
-order.remove("pants"); i = order.index("longdress"); order[i + 1:i + 1] = ["toc:leg_l", "toc:leg_r", "pants"]; i = order.index("vesttexture"); order[i + 1:i + 1] = ["toc:arm_l", "toc:arm_r", "toc:armprost_l", "toc:armprost_r"]
+[order.remove(x) for x in ("pants", "shortpants", "shortsshort")]; i = order.index("longdress"); order[i + 1:i + 1] = ["toc:leg_l", "toc:leg_r", "shortsshort", "shortpants", "pants"]; i = order.index("vesttexture"); order[i + 1:i + 1] = ["toc:arm_l", "toc:arm_r", "toc:armprost_l", "toc:armprost_r"]
 IDX = {o: i for i, o in enumerate(order)}
 class G: pass
 def garment(full, loc, xmlpath, root, modid):

@@ -30,7 +30,7 @@ icon=icon.png
 description=Fork of ZioPao's The Only Cure for Build 42. Staged field surgery with real risk, visible infection window and diagnosis, sepsis and convalescence, prosthesis tiers that wear out and fit the stump (foot, calf or thigh; hand, forearm or upper arm), hands that close when gripping, one-handed actions done with the hand you have left, leg amputations with crutches, crawling and above-knee prostheses, modular arm prostheses (bases + swappable attachments: hands, hook, chainsaw, bayonet) with a cybernetic tier, paintable prostheses at a craftable prosthesis workbench, crawler zombies, severed limbs as items. Enable only one of The Only Cure / The Only Cure+.
 id=TheOnlyCurePlus
 url=https://github.com/Nexconker/TheOnlyCurePlus
-modversion=3.5.0
+modversion=3.6.0
 versionMin=42.20
 incompatible=\\TheOnlyCure,\\BB_FirstAidOverhaul
 pack=TOCPlus_bench
@@ -53,12 +53,14 @@ if os.path.exists(old_txt):
 if not item_id and os.path.exists(ID_FILE):
     item_id = open(ID_FILE, encoding="utf-8").read().strip() or None
 if item_id: open(ID_FILE, "w", encoding="utf-8").write(item_id)
-if os.path.exists(WS): shutil.rmtree(WS)
+if os.path.exists(os.path.join(WS, "Contents")): shutil.rmtree(os.path.join(WS, "Contents"))      # solo lo que genera este script: Contents_* son copias guardadas
 os.makedirs(os.path.join(WS, "Contents", "mods"), exist_ok=True)
 IGNORE = shutil.ignore_patterns("*.pyc", "__pycache__", "*.bak*", "Thumbs.db", ".git", "*.blend", "*.json.tmp")
 shutil.copytree(MOD, dst, ignore=IGNORE)
 for sub in SUBMODS:
     if os.path.exists(sub): shutil.copytree(sub, os.path.join(WS, "Contents", "mods", os.path.basename(sub)), ignore=IGNORE)
+import subprocess, sys      # 3.6.0: modelos y animaciones comprimidos sin perdida (comprobado con la libreria del juego: xz/Check.java)
+subprocess.run([sys.executable, os.path.join(HERE, "xz_pack.py"), os.path.join(WS, "Contents", "mods")], check=True)
 from PIL import Image
 Image.open(os.path.join(W, "en", "preview.png") if os.path.exists(os.path.join(W, "en", "preview.png")) else os.path.join(W, "preview.png")).convert("RGB").resize((256, 256), Image.LANCZOS).save(os.path.join(WS, "preview.png"))   # el juego exige 256x256
 lines = ["version=1"] + (["id=" + item_id] if item_id else []) + ["title=The Only Cure+ (Field Surgery)"]

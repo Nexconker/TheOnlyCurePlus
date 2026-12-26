@@ -10,17 +10,16 @@ The Only Cure+ es gratis y lo seguirá siendo. Si te gusta y quieres ayudar, pue
 [b]Mod ID:[/b] TheOnlyCurePlus · [b]Fallos:[/b] [url=https://github.com/Nexconker/TheOnlyCurePlus/issues]GitHub issues[/url]
 [i]Un mordisco no es el final. Una sierra, pulso y algo de suerte todavía pueden salvarte.[/i]
 
-[b]Independiente:[/b] es el mod completo y no necesita ningún otro. [b]No[/b] actives a la vez The Only Cure original. «Field Surgery» es parte del nombre, no otro mod.
+[b]Independiente:[/b] es el mod completo y no necesita ningún otro. [b]No[/b] actives a la vez The Only Cure original.
 
-Fork completo de [b]The Only Cure[/b] de ZioPao para [b]Build 42[/b]: operar con riesgo real, un cuerpo que importa y prótesis que parecen parte del personaje.
+Fork completo de [b]The Only Cure[/b] de ZioPao para [b]Build 42[/b]: operar con riesgo real y prótesis que parecen parte del personaje.
 
-[h2]✚ Nuevo en la 3.3: prótesis modulares[/h2]
+[h2]✚ Prótesis modulares[/h2]
 La prótesis de brazo ahora son dos piezas: una [b]base[/b] en el muñón y un [b]cabezal[/b] que se cambia sin quitarse la base.
 [list]
 [*][b]5 bases[/b]: de madera, de chatarra, armazón mecánico, médica y [b]cibernética[/b]. Cada una modelada para mano, antebrazo o brazo entero.
 [*][b]7 cabezales[/b]: pomo de madera, gancho, mano mecánica, mano médica, mano cibernética, motosierra y bayoneta.
 [*]Hay pares que no encajan: motosierra sólo en metal, manos mecánica y médica no en madera, mano cibernética desde tier 3.
-[*]Tus brazos antiguos se convierten solos.
 [/list]
 
 [h2]✚ Tier cibernético[/h2]
@@ -32,7 +31,7 @@ La prótesis de brazo ahora son dos piezas: una [b]base[/b] en el muñón y un [
 
 [h2]✚ Banco de prótesis y pintura[/h2]
 [list]
-[*]Construye el [b]banco de prótesis[/b] (Carpintería 3) y colócalo como cualquier mueble. Tiene modelo 3D, también para Viewpoint.
+[*]Construye el [b]banco de prótesis[/b] (Carpintería 3) y colócalo como cualquier mueble. Funciona con Viewpoint.
 [*]Su ventana: pon bases, monta cabezales, mira a tu personaje en 3D y compara estadísticas.
 [*]Allí puedes [b]pintar tus prótesis[/b] con cualquier lata de pintura vanilla y una brocha: 10 colores para bases, cabezales y piernas. Y además [b]firmarlas o ponerles stickers[/b].
 [/list]
@@ -49,6 +48,7 @@ La prótesis de brazo ahora son dos piezas: una [b]base[/b] en el muñón y un [
 [h2]✚ Prótesis que encajan[/h2]
 [list]
 [*]Piernas: [b]pata de palo[/b] (Carpintería 3), [b]pierna mecánica[/b] (Soldadura 4), [b]pierna médica[/b] (botín de hospital) y la [b]pierna cibernética[/b]. La pata de palo nunca esprinta.
+[*][b]Vístete como quieras[/b]: los zapatos se ven en el pie ortopédico (o los ocultas) y los pantalones encajan sobre la pierna.
 [*]Madera y gancho no sujetan armas a dos manos ni nada que exija dedos. Con una base sin cabezal no puedes sujetar nada.
 [*]Las manos mecánica, médica y cibernética [b]se cierran al agarrar[/b]: el arma o la herramienta queda en el puño.
 [*]Las acciones de una mano usan la mano que te queda: se acabó la mano fantasma.
@@ -83,15 +83,15 @@ English, Español, Deutsch, Français, Italiano, Polski, Русский, Укр�
 ¿Usas Tomb's Player Body? Activa el mod opcional incluido [b]The Only Cure+ - TombBody fit[/b] y cárgalo después de ambos. Muñones y prótesis quedan ajustados al cuerpo de Tomb, con tu propia textura de Tomb.
 
 [h2]Cambios[/h2]
-[b]3.5.0[/b]: [b]stickers y firmas[/b]; [b]las extremidades se cocinan y se comen[/b]; mejor encaje del muslo; banco en el menú Construir; la muleta ya no se lleva como un garrote.
+[b]3.6.0[/b]: [b]modelos nuevos para todas las prótesis[/b]; zapatos en los pies ortopédicos; shorts arreglados; más sitios para stickers; opciones para quitar las cibernéticas y la motosierra; descarga menor.
+[b]3.5.0[/b]: stickers y firmas; las extremidades se cocinan y se comen; mejor encaje del muslo; banco en el menú Construir.
 [b]3.4.0[/b]: rehabilitación; muleta improvisada.
-[b]3.3.12-3.3.13[/b]: [b]los muñones ya no rompen la ropa[/b]; descarga menor.
-[b]3.3.1-3.3.11[/b]: arreglado para la 42.23; arreglos de MP.
+[b]3.3.1-3.3.13[/b]: arreglado para la 42.23; los muñones ya no rompen la ropa.
 [b]3.3.0[/b]: prótesis modulares, tier cibernético, banco y pintura.
 Historial completo: [url=https://github.com/Nexconker/TheOnlyCurePlus/blob/main/CHANGELOG.md]CHANGELOG en GitHub[/url].
 
 [h2]Compatibilidad[/h2]
-Activa [b]solo uno[/b] de The Only Cure o The Only Cure+: comparten ítems y datos de partida. No compatible con BB First Aid Overhaul ni con Casualties Undead. Fancy Handwork y Brutal Handwork no tienen versión para Build 42.
+Activa [b]solo uno[/b] de The Only Cure o The Only Cure+: comparten ítems y datos de partida. No compatible con BB First Aid Overhaul ni con Casualties Undead.
 [list]
 [*]Se puede añadir a una partida empezada, también en multijugador (reinicia el servidor). Haz copia de tu partida antes de actualizar desde la 3.2: los brazos puestos se convierten al cargar.
 [/list]

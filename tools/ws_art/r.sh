@@ -1,0 +1,3 @@
+#!/bin/bash
+# bash ws_art/r.sh ancho muestras escena...
+S=$1; N=$2; shift 2; for e in "$@"; do "/c/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b -P ws_art/render_ws36.py -- out/ws36/$e.png $S $N escena=$e $X 2>&1 | grep -iE "error|line [0-9]|LISTO" | grep -v HIP; done

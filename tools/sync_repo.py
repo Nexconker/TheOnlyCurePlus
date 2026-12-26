@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(os.path.dirname(HERE), "github", "TheOnlyCurePlus")
 MOD = os.path.join(os.path.expanduser("~"), "Zomboid", "mods", "TheOnlyCurePlus")
 
-IGN = shutil.ignore_patterns("__pycache__", "*.pyc", "out", "*.blend", "*.blend1", "*.bak*", "Thumbs.db", ".git", "models")
+IGN = shutil.ignore_patterns("__pycache__", "*.pyc", "out", "*.blend", "*.blend1", "*.bak*", "Thumbs.db", ".git", "models", "cu_bridge", "patch_360.py")
 os.makedirs(REPO, exist_ok=True)
 for sub, src in (("TheOnlyCurePlus", MOD), ("tools", HERE)):
     dst = os.path.join(REPO, sub)

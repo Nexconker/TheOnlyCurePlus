@@ -176,7 +176,18 @@ def bodies():
 
 def model_name(kind, part, side, sex): return "StumpTip%s_%s_%s_%s" % (kind, part, side, sex)
 
-def build_models():
+def tuck(r, fa, side):
+    """3.6.0: la punta de la muñeca dentro del brazalete fino: se recoge hacia el eje y va fija al antebrazo. Con el peso de la
+    mano, al doblar la muñeca asomaba 3-5 mm por el borde del brazalete (check_arm_width.py)."""
+    V, UV, W, F, k = r; o, B = np.array(fa["o"]), np.array([fa["axis"], fa["front"], fa["down"]]); q = (np.asarray(V, float) - o) @ B.T
+    t = q[:, 0]; t0 = t.min() + .003; u = np.clip((t - t0) / max(1e-6, t.max() - .006 - t0), 0, 1); m = t > np.median(t); c = (q[m, 1:].max(0) + q[m, 1:].min(0)) / 2
+    q[:, 1:] = c + (q[:, 1:] - c) * (1 - .22 * u)[:, None]; W2 = []
+    for w, x in zip(W, u):
+        far = {b: v for b, v in w.items() if "Hand" in b or "Finger" in b}; out = {b: v * (1 - x) if b in far else v for b, v in w.items()}; fb = "Bip01_%s_Forearm" % side
+        out[fb] = out.get(fb, 0) + sum(far.values()) * x; W2.append({b: v for b, v in out.items() if v > 1e-6})
+    return q @ B + o, UV, W2, F, k
+
+def build_models(only=None):
     import json
     fitf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "fit.json")
     fit = json.load(open(fitf, encoding="utf-8"))
@@ -189,6 +200,7 @@ def build_models():
                 if part == "Hand": start = 0.352                            # la máscara vanilla de la mano empieza en 0.36
                 elif part == "Foot": start = 0.098                          # la del pie llega hasta 0.086
                 else: start = cut - RING if limb == "Arm" else cut + RING
+                if only and part not in only: continue
                 r = stump_tip(body, limb, side, part, cut, start)
                 write_model(model_name("", part, side, sex), body, tex, *r, puff=PUFF)
                 rep = [part, side, sex, len(r[0]), len(r[3])]
@@ -196,6 +208,7 @@ def build_models():
                     # con prótesis: sin anillo (asomaría por el encaje), sólo la tapa que cierra el hueco del borde
                     c2 = min(cut, MS.prost_cut(fit["bodies"][sex]["arms"][side], part)) - (0.004 if part != "Hand" else 0)
                     r = stump_tip(body, limb, side, part, c2, 0.352 if part == "Hand" else None)
+                    if part == "Hand": r = tuck(r, fit["bodies"][sex]["arms"][side], side)
                     write_model(model_name("Prost", part, side, sex), body, tex, *r, puff=0)
                 print("  ", *rep)
 

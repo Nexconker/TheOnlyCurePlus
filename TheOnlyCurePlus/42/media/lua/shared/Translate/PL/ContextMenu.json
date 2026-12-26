@@ -53,7 +53,12 @@
     "ContextMenu_TOC_Sticker_Biohazard": "Zagrożenie biologiczne",
     "ContextMenu_TOC_Sticker_Bandage": "Plaster",
     "ContextMenu_TOC_Sticker_EightBall": "Bila z ósemką",
+    "ContextMenu_TOC_Place_Socket": "Na leju",
+    "ContextMenu_TOC_Place_Thigh": "Na udzie",
+    "ContextMenu_TOC_Place_Shin": "Na goleni",
     "ContextMenu_TOC_PeelSticker": "Odklej naklejkę",
     "ContextMenu_TOC_WipeSigns": "Zmaż podpisy",
-    "ContextMenu_TOC_SignOther": "Podpisz: %1 (%2)"
+    "ContextMenu_TOC_SignOther": "Podpisz: %1 (%2)",
+    "ContextMenu_TOC_ShowFoot": "W butach: pokaż stopę protezy",
+    "ContextMenu_TOC_ShowShoe": "W butach: pokaż but"
 }

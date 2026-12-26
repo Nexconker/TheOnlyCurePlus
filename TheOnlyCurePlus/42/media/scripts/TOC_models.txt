@@ -195,7 +195,7 @@ module Base
     model prostheticLegCyber
 	{
 		mesh = Prosthesis/cyberLeg_Ground,
-		texture = Prosthesis/cyberArm,
+		texture = Prosthesis/cyberLeg,
 	}
     model TOC_Invisible
 	{

@@ -1,0 +1,594 @@
+/* GENERADO por tools/make_leg_wear.py: no son objetos del juego, sólo aspectos que elige TOC/Plus/LegWear.lua. Nunca se crean como objetos. */
+module TOC
+{
+	imports { Base }
+
+	item ProstLegFull_CyberLegAnkle_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_CyberLegAnkle_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegBoot_CyberLegAnkle_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegBoot_CyberLegAnkle_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_CyberLegAnkle_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_CyberLegAnkle_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegBoot_CyberLegAnkle_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegBoot_CyberLegAnkle_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_CyberLegThigh_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_CyberLegThigh_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_CyberLegThigh_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_CyberLegThigh_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegS_CyberLegThigh_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegS_CyberLegThigh_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_CyberLegThigh_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_CyberLegThigh_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_CyberLegThigh_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_CyberLegThigh_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegS_CyberLegThigh_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegS_CyberLegThigh_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_CyberLeg_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_CyberLeg_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_CyberLeg_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_CyberLeg_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_CyberLeg_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_CyberLeg_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_CyberLeg_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_CyberLeg_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_MechLegAnkle_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_MechLegAnkle_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegBoot_MechLegAnkle_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegBoot_MechLegAnkle_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_MechLegAnkle_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_MechLegAnkle_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegBoot_MechLegAnkle_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegBoot_MechLegAnkle_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_MechLegThigh_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_MechLegThigh_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_MechLegThigh_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_MechLegThigh_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegS_MechLegThigh_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegS_MechLegThigh_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_MechLegThigh_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_MechLegThigh_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_MechLegThigh_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_MechLegThigh_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegS_MechLegThigh_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegS_MechLegThigh_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_MechLeg_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_MechLeg_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_MechLeg_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_MechLeg_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_MechLeg_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_MechLeg_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_MechLeg_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_MechLeg_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_MedicalLegAnkle_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_MedicalLegAnkle_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegBoot_MedicalLegAnkle_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegBoot_MedicalLegAnkle_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_MedicalLegAnkle_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_MedicalLegAnkle_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegBoot_MedicalLegAnkle_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegBoot_MedicalLegAnkle_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_MedicalLegThigh_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_MedicalLegThigh_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_MedicalLegThigh_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_MedicalLegThigh_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegS_MedicalLegThigh_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegS_MedicalLegThigh_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_MedicalLegThigh_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_MedicalLegThigh_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_MedicalLegThigh_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_MedicalLegThigh_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegS_MedicalLegThigh_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegS_MedicalLegThigh_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_MedicalLeg_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_MedicalLeg_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_MedicalLeg_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_MedicalLeg_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_MedicalLeg_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_MedicalLeg_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_MedicalLeg_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_MedicalLeg_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_PegLegAnkle_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_PegLegAnkle_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_PegLegAnkle_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_PegLegAnkle_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_PegLegThigh_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_PegLegThigh_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_PegLegThigh_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_PegLegThigh_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegS_PegLegThigh_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegS_PegLegThigh_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_PegLegThigh_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_PegLegThigh_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_PegLegThigh_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_PegLegThigh_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegS_PegLegThigh_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegS_PegLegThigh_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_PegLeg_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_PegLeg_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_PegLeg_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_PegLeg_L,
+		BodyLocation = toc:LegProst_L,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegFull_PegLeg_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegFull_PegLeg_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ProstLegL_PegLeg_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ProstLegL_PegLeg_R,
+		BodyLocation = toc:LegProst_R,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ShoeShellH_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ShoeShellH_L,
+		BodyLocation = base:zeddmg,
+		BloodLocation = Shoes,
+		WorldRender = false,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ShoeShellH_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ShoeShellH_R,
+		BodyLocation = base:zeddmg,
+		BloodLocation = Shoes,
+		WorldRender = false,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ShoeShellL_L
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ShoeShellL_L,
+		BodyLocation = base:zeddmg,
+		BloodLocation = Shoes,
+		WorldRender = false,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+	item ShoeShellL_R
+	{
+		ItemType = base:clothing,
+		DisplayCategory = Amputation,
+		hidden = true,
+		ClothingItem = ShoeShellL_R,
+		BodyLocation = base:zeddmg,
+		BloodLocation = Shoes,
+		WorldRender = false,
+		Weight = 0,
+		CanHaveHoles = false,
+	}
+}

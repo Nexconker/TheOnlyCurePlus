@@ -53,7 +53,12 @@
     "ContextMenu_TOC_Sticker_Biohazard": "Биологическая опасность",
     "ContextMenu_TOC_Sticker_Bandage": "Пластырь",
     "ContextMenu_TOC_Sticker_EightBall": "Шар-восьмёрка",
+    "ContextMenu_TOC_Place_Socket": "На гильзу",
+    "ContextMenu_TOC_Place_Thigh": "На бедро",
+    "ContextMenu_TOC_Place_Shin": "На голень",
     "ContextMenu_TOC_PeelSticker": "Снять наклейку",
     "ContextMenu_TOC_WipeSigns": "Стереть подписи",
-    "ContextMenu_TOC_SignOther": "Подписать: %1 (%2)"
+    "ContextMenu_TOC_SignOther": "Подписать: %1 (%2)",
+    "ContextMenu_TOC_ShowFoot": "В обуви: показывать стопу протеза",
+    "ContextMenu_TOC_ShowShoe": "В обуви: показывать обувь"
 }

@@ -57,5 +57,9 @@
     "Sandbox_TOC_RehabDays": "Rehabilitacja (dni)",
     "Sandbox_TOC_RehabDays_tooltip": "Liczba dni noszenia nowej protezy, zanim przestanie być nieporęczna. Ćwiczenia z panelu zdrowia skracają ten czas. 0 = wyłączone, protezy od razu działają w pełni.",
     "Sandbox_TOC_Cannibalism": "Jedzenie odciętych kończyn",
-    "Sandbox_TOC_Cannibalism_tooltip": "Odcięte kończyny można gotować, jeść lub rozbierać na ludzkie mięso. Na początku mocno obciąża to psychikę, a mięso z zakażonej kończyny może zakazić jedzącego, zwłaszcza surowe."
+    "Sandbox_TOC_Cannibalism_tooltip": "Odcięte kończyny można gotować, jeść lub rozbierać na ludzkie mięso. Na początku mocno obciąża to psychikę, a mięso z zakażonej kończyny może zakazić jedzącego, zwłaszcza surowe.",
+    "Sandbox_TOC_CyberProstheses": "Protezy cybernetyczne",
+    "Sandbox_TOC_CyberProstheses_tooltip": "Można wytwarzać cybernetyczne ręce, dłonie i nogi. Wyłącz, aby zachować realia 1993 roku. Istniejące już części nadal działają.",
+    "Sandbox_TOC_ChainsawProsthesis": "Proteza z piłą łańcuchową",
+    "Sandbox_TOC_ChainsawProsthesis_tooltip": "Można wytworzyć piłę łańcuchową montowaną na protezie ręki. Wyłącz, aby zachować realia 1993 roku. Istniejące już części nadal działają."
 }

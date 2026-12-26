@@ -1,5 +1,30 @@
 # Changelog
 
+## 3.6.0
+
+- Every prosthesis has a new model: 5 arm bases, 7 attachments and 4 legs, with new textures and icons. Slimmer limbs that follow
+  the body. A prosthesis for a missing hand is now only the hand and a slim cuff. Same items, recipes and stats: what you
+  already wear changes its look by itself.
+- Shoes on prosthetic feet (mechanical, medical and cybernetic legs). Right click the leg to show the shoe or the prosthetic
+  foot. The peg leg has no foot.
+- Fixed: shorts and long shorts were cut short above the stump.
+- Stickers can also go on the shin or the thigh of peg, medical and cybernetic legs. Arm stickers now keep their size on every
+  level (hand, forearm, whole arm).
+- Multiplayer: paint, stickers, signatures and the shoe / foot choice of a prosthesis somebody is already wearing are sent to
+  the other players right away.
+- Immersive Snow: no more snow on a limb that is not there.
+- Two sandbox options for servers with a realistic 1993 setting, both on by default. Turned off, the recipes disappear from the
+  crafting menu and the server refuses them. Pieces that already exist keep working.
+  - `CyberProstheses`: cybernetic arms, hands and legs.
+  - `ChainsawProsthesis`: the chainsaw attachment for a prosthetic arm.
+- Fixed: after dying in singleplayer, the data of the dead character stayed in memory until the new one had its own.
+- Fixed: cutting a limb of somebody who is not infected could be reported as a lost cause.
+- Fixed: in split screen, the second player changed the crutch and crawling state of the first one.
+- Smaller download: models and animations are compressed without loss.
+- Tomb's Player Body add-on 1.3.0: every new prosthesis refitted to that body.
+- New cover, Workshop images and guide pictures.
+- Tools: `lowpoly_arms.py`, `lowpoly_legs.py`, `make_leg_wear.py`, `xz_pack.py`, `png_pack.py`, `test_leg_wear.py`.
+
 ## 3.5.0
 
 - Stickers and signatures. Right click a base or a prosthetic leg > Decorate.

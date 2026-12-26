@@ -422,6 +422,7 @@ end
 
 local function OnPlayerUpdate(player)
     if not player or not instanceof(player, "IsoPlayer") or not player:isLocalPlayer() then return end
+    if player:getPlayerNum() ~= 0 then return end       -- 3.6.0: split screen: the mod handles the first player only
     -- 3.3.5 (revisión): personaje nuevo (respawn): lo aplicado era del anterior; el nuevo empieza sin nada puesto
     if LegMobility.obj ~= player then
         LegMobility.obj = player

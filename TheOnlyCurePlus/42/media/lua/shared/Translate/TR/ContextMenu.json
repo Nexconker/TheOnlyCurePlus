@@ -53,7 +53,12 @@
     "ContextMenu_TOC_Sticker_Biohazard": "Biyolojik tehlike",
     "ContextMenu_TOC_Sticker_Bandage": "Yara bandı",
     "ContextMenu_TOC_Sticker_EightBall": "Sekiz numaralı top",
+    "ContextMenu_TOC_Place_Socket": "Sokete",
+    "ContextMenu_TOC_Place_Thigh": "Uyluğa",
+    "ContextMenu_TOC_Place_Shin": "Kaval kemiğine",
     "ContextMenu_TOC_PeelSticker": "Çıkartmayı sök",
     "ContextMenu_TOC_WipeSigns": "İmzaları sil",
-    "ContextMenu_TOC_SignOther": "İmzala: %1 (%2)"
+    "ContextMenu_TOC_SignOther": "İmzala: %1 (%2)",
+    "ContextMenu_TOC_ShowFoot": "Ayakkabıyla: protez ayağı göster",
+    "ContextMenu_TOC_ShowShoe": "Ayakkabıyla: ayakkabıyı göster"
 }

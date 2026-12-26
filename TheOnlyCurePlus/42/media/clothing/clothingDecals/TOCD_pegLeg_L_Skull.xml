@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <clothingDecal>
 	<texture>Prosthesis/Decor/Skull_L</texture>
-	<x>75</x>
-	<y>92</y>
+	<x>67</x>
+	<y>7</y>
 	<width>140</width>
-	<height>52</height>
+	<height>16</height>
 </clothingDecal>

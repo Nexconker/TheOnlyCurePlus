@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>Prosthesis\medicalLegAnkle_L_M</m_MaleModel>
+    <m_FemaleModel>Prosthesis\medicalLegAnkle_L_F</m_FemaleModel>
+    <m_GUID>8c08fbae-2675-537f-aae2-2515822b2449</m_GUID>
+    <m_Static>false</m_Static>
+    <m_AllowRandomHue>false</m_AllowRandomHue>
+    <m_AllowRandomTint>false</m_AllowRandomTint>
+    <m_DecalGroup>TOCProsthesis</m_DecalGroup>
+    <m_MasksFolder>none</m_MasksFolder>
+    <textureChoices>Prosthesis\medicalLeg</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_black</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_white</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_grey</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_red</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_orange</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_yellow</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_green</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_blue</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_purple</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_pink</textureChoices>
+    <textureChoices>Prosthesis\medicalLeg</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_black</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_white</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_grey</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_red</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_orange</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_yellow</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_green</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_blue</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_purple</textureChoices>
+    <textureChoices>Prosthesis\Paint\medicalLeg_pink</textureChoices>
+</clothingItem>

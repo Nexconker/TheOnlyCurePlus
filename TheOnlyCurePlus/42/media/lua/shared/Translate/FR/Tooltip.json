@@ -21,5 +21,6 @@
     "Tooltip_TOC_NeedPen": "Il faut un stylo, un crayon, un marqueur ou un crayon de cire",
     "Tooltip_TOC_NeedStickers": "Il faut une planche d'autocollants",
     "Tooltip_TOC_StickerSheet": "Clic droit sur une prothèse pour en coller un.",
-    "Tooltip_TOC_BuildWorkbench": "Un établi pour assembler, démonter et peindre des prothèses."
+    "Tooltip_TOC_BuildWorkbench": "Un établi pour assembler, démonter et peindre des prothèses.",
+    "Tooltip_TOC_ShoeLook": "Ne change que l'apparence. Les sandales, chaussons et autres chaussures ouvertes laissent toujours voir le pied."
 }

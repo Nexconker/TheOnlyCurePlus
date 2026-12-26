@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>Shoes\ShoeShellL_L_Male</m_MaleModel>
+    <m_FemaleModel>Shoes\ShoeShellL_L_Female</m_FemaleModel>
+    <m_GUID>c4aaf51e-a6af-510c-b93b-627ab6628037</m_GUID>
+    <m_Static>false</m_Static>
+    <m_AllowRandomHue>false</m_AllowRandomHue>
+    <m_AllowRandomTint>true</m_AllowRandomTint>
+    <m_MasksFolder>none</m_MasksFolder>
+    <textureChoices>clothes\shoes_socks_textres\armyboots</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\armyboots_desert</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\bikerboots</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\blackshoes</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\brownshoes</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\boots_hide</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\cowboyboots_black</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\cowboyboots_brown</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\cowboyboots_fancy</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\cowboyboots_snakeskin</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\crudeleatherfootwear</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\ridingboots_black</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\ridingboots_brown</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\shoes_bowling</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\sneakers</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\trainers_black</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\trainers_blue</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\trainers_red</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\trainers_white</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\wellies</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\wellies_white</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\socks_ragberlap</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\socks_ragdenim</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\socks_ragleather</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\socks_ragsheet</textureChoices>
+    <textureChoices>clothes\shoes_socks_textres\socks_tarp</textureChoices>
+</clothingItem>

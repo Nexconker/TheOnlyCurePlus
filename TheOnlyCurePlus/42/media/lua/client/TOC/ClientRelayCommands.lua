@@ -91,6 +91,12 @@ function ClientRelayCommands.ReceiveZombieCrawler(args)
     end)
 end
 
+---3.6.0: paint, stickers or shoe/foot choice changed on a piece somebody is wearing
+---@param args receiveLookParams
+function ClientRelayCommands.ReceiveLook(args)
+    require("TOC/Plus/LookSync").Receive(args)
+end
+
 --* TRIGGERED BY ADMINS *--
 function ClientRelayCommands.ReceiveExecuteInitialization()
     local LocalPlayerController = require("TOC/Controllers/LocalPlayerController")

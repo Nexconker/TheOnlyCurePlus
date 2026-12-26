@@ -57,5 +57,9 @@
     "Sandbox_TOC_RehabDays": "Rehabilitación (días)",
     "Sandbox_TOC_RehabDays_tooltip": "Días llevando una prótesis nueva hasta que deja de ser torpe. Los ejercicios del panel de salud lo acortan. 0 = desactivado, las prótesis funcionan del todo desde el principio.",
     "Sandbox_TOC_Cannibalism": "Comer extremidades amputadas",
-    "Sandbox_TOC_Cannibalism_tooltip": "Las extremidades amputadas se pueden cocinar, comer o despiezar en carne humana. Al principio afecta mucho a la mente, y la carne de una extremidad infectada puede infectar a quien la coma, sobre todo cruda."
+    "Sandbox_TOC_Cannibalism_tooltip": "Las extremidades amputadas se pueden cocinar, comer o despiezar en carne humana. Al principio afecta mucho a la mente, y la carne de una extremidad infectada puede infectar a quien la coma, sobre todo cruda.",
+    "Sandbox_TOC_CyberProstheses": "Prótesis cibernéticas",
+    "Sandbox_TOC_CyberProstheses_tooltip": "Se pueden fabricar brazos, manos y piernas cibernéticos. Desactívalo para una ambientación realista de 1993. Las piezas que ya existan siguen funcionando.",
+    "Sandbox_TOC_ChainsawProsthesis": "Prótesis de motosierra",
+    "Sandbox_TOC_ChainsawProsthesis_tooltip": "Se puede fabricar la motosierra que se monta en un brazo protésico. Desactívalo para una ambientación realista de 1993. Las piezas que ya existan siguen funcionando."
 }

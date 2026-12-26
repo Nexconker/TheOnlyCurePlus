@@ -55,6 +55,8 @@ function Main.WipeData(player)
     local key = CommandsData.GetKey(username)
     if not isClient() then
         ModData.remove(key)
+        -- 3.6.0: the copy in memory goes too, or until the new character has its own data it looked like the dead one
+        require("TOC/Controllers/DataController").DestroyInstance(username)
     else
         ModData.add(key, {})
         sendClientCommand(CommandsData.modules.TOC_RELAY, "WipeOwnData", {})      -- 3.3.5: el servidor lo valida

@@ -53,7 +53,12 @@
     "ContextMenu_TOC_Sticker_Biohazard": "Biohazard",
     "ContextMenu_TOC_Sticker_Bandage": "Band-aid",
     "ContextMenu_TOC_Sticker_EightBall": "Eight ball",
+    "ContextMenu_TOC_Place_Socket": "On the socket",
+    "ContextMenu_TOC_Place_Thigh": "On the thigh",
+    "ContextMenu_TOC_Place_Shin": "On the shin",
     "ContextMenu_TOC_PeelSticker": "Peel off the sticker",
     "ContextMenu_TOC_WipeSigns": "Wipe off the signatures",
-    "ContextMenu_TOC_SignOther": "Sign %1 of %2"
+    "ContextMenu_TOC_SignOther": "Sign %1 of %2",
+    "ContextMenu_TOC_ShowFoot": "With shoes on: show the prosthetic foot",
+    "ContextMenu_TOC_ShowShoe": "With shoes on: show the shoe"
 }

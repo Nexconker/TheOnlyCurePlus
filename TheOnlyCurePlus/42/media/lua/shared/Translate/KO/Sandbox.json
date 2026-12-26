@@ -57,5 +57,9 @@
     "Sandbox_TOC_RehabDays": "재활 (일)",
     "Sandbox_TOC_RehabDays_tooltip": "새 의수족을 착용하고 어색함이 사라질 때까지 걸리는 일수입니다. 건강 창의 재활 운동으로 줄일 수 있습니다. 0 = 끔, 처음부터 완전히 작동합니다.",
     "Sandbox_TOC_Cannibalism": "절단된 신체 먹기",
-    "Sandbox_TOC_Cannibalism_tooltip": "절단된 신체를 요리하거나 먹거나 인육으로 손질할 수 있습니다. 처음에는 정신적으로 힘들며, 감염된 신체의 고기는 특히 날것일 때 먹은 사람을 감염시킬 수 있습니다."
+    "Sandbox_TOC_Cannibalism_tooltip": "절단된 신체를 요리하거나 먹거나 인육으로 손질할 수 있습니다. 처음에는 정신적으로 힘들며, 감염된 신체의 고기는 특히 날것일 때 먹은 사람을 감염시킬 수 있습니다.",
+    "Sandbox_TOC_CyberProstheses": "사이버네틱 의수·의족",
+    "Sandbox_TOC_CyberProstheses_tooltip": "사이버네틱 팔, 손, 다리를 제작할 수 있습니다. 현실적인 1993년 배경을 원하면 끄세요. 이미 만들어진 부품은 계속 작동합니다.",
+    "Sandbox_TOC_ChainsawProsthesis": "전기톱 의수",
+    "Sandbox_TOC_ChainsawProsthesis_tooltip": "의수에 장착하는 전기톱을 제작할 수 있습니다. 현실적인 1993년 배경을 원하면 끄세요. 이미 만들어진 부품은 계속 작동합니다."
 }

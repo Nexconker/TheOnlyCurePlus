@@ -21,5 +21,6 @@
     "Tooltip_TOC_NeedPen": "Tükenmez kalem, kurşun kalem, keçeli kalem veya mum boya gerekli",
     "Tooltip_TOC_NeedStickers": "Çıkartma sayfası gerekli",
     "Tooltip_TOC_StickerSheet": "Yapıştırmak için proteze sağ tıkla.",
-    "Tooltip_TOC_BuildWorkbench": "Protez montajı, sökümü ve boyaması için bir tezgah."
+    "Tooltip_TOC_BuildWorkbench": "Protez montajı, sökümü ve boyaması için bir tezgah.",
+    "Tooltip_TOC_ShoeLook": "Yalnızca görünümü değiştirir. Sandalet, terlik ve diğer açık ayakkabılar ayağı her zaman açıkta bırakır."
 }

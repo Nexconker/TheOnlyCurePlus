@@ -27,6 +27,7 @@ function instanceItem(ft)
     local it = og_inst(ft); if not it then return nil end
     local vis = { d = nil }
     function vis:getDecal() return self.d end
+    function vis:getTextureChoice() return self.tc or 0 end
     function vis:setDecal(x) self.d = x end
     it.getVisual = function() return vis end
     return it
@@ -80,8 +81,21 @@ for server in (False, True):
     ok("sticker, firma, quitar y borrar", r.none is None and not r.bad and r.st and r.sg and r.d1.endswith("_L_Skull") and r.d2.endswith("_L_Skull_s") and r.d4.endswith("_L_None_s") and r.d5 is None and r.tip2 is None and r.reset > 3, (r.d1, r.d2, r.d4))
     ok("los decals existen", {r.d1, r.d2, r.d3, r.d4} <= dec); ok("al cambiar de lado usa el otro", "_R_" in r.d3, r.d3)
     ok("texto limpio y con límite", len(r.text) <= 40 and not re.search(r"[<>%\n]", r.text + r.name) and r.text.startswith("hola"), repr(r.text)); ok("máximo 8 firmas", r.n == 8 and r.tip.count("\n") == 8); ok("las cabezas no se decoran", not r.head)
-    names = L.eval("function(D) local t={} for _, b in ipairs({'Prost_BaseWood','Prost_BaseScrap','Prost_BaseMech','Prost_BaseMed','Prost_BaseCyber','Prost_PegLeg','Prost_MechLeg','Prost_MedicalLeg','Prost_CyberLeg'}) do for _, s in ipairs({'L','R'}) do local it=instanceItem('TOC.'..b..'_'..s); for i=0,#D.STICKERS do for f=0,1 do it.md={TOCSticker=D.STICKERS[i],TOCSigns=f==1 and {{name='a',text='b'}} or nil}; local n=D.DecalName(it); if n then t[#t+1]=n end end end end end return t end")(D)
+    names = L.eval("function(D) local t={} for _, b in ipairs({'Prost_BaseWood','Prost_BaseScrap','Prost_BaseMech','Prost_BaseMed','Prost_BaseCyber','Prost_PegLeg','Prost_PegLegAnkle','Prost_PegLegThigh','Prost_MechLeg','Prost_MechLegAnkle','Prost_MechLegThigh','Prost_MedicalLeg','Prost_MedicalLegAnkle','Prost_MedicalLegThigh','Prost_CyberLeg','Prost_CyberLegAnkle','Prost_CyberLegThigh'}) do for _, s in ipairs({'L','R'}) do local it=instanceItem('TOC.'..b..'_'..s); for i=0,#D.STICKERS do for f=0,1 do it.md={TOCSticker=D.STICKERS[i],TOCSigns=f==1 and {{name='a',text='b'}} or nil}; local n=D.DecalName(it); if n then t[#t+1]=n end end end end end return t end")(D)
     miss = [n for n in names.values() if n not in dec]; ok("todas las combinaciones tienen dibujo", not miss, "%d %s" % (len(names), miss[:3]))
+    r = L.eval(r'''function(D) local out, names = {}, {}; local p = newPlayer("Ana")
+        local function it(t) local i = instanceItem("TOC." .. t); return i end
+        for _, b in ipairs({"PegLeg","MedicalLeg","CyberLeg","MechLeg"}) do for _, l in ipairs({"","Ankle","Thigh"}) do for _, s in ipairs({"L","R"}) do for _, pl in ipairs({"Shin","Thigh","Nada"}) do for _, st in ipairs(D.STICKERS) do for f = 0, 1 do
+            local i = it("Prost_" .. b .. l .. "_" .. s); D.SetSticker(i, st, pl); i.md.TOCSigns = f == 1 and {{name="a",text="b"}} or nil; names[#names+1] = D.DecalName(i) end end end end end end
+        out.names = names
+        local i = it("Prost_MedicalLeg_L"); out.a = D.Do(p, i, "sticker", "Skull:Shin") and i:getVisual():getDecal(); out.b = D.Do(p, i, "sticker", "Skull") and i:getVisual():getDecal(); out.c = D.Do(p, i, "sticker", "Skull:Thigh") and i:getVisual():getDecal()
+        out.hack = D.Do(p, i, "sticker", "Skull:Shin:x") or D.Do(p, i, "sticker", ":Shin") or D.Do(p, i, "sticker", 5) or D.Do(p, i, "sticker", {}) or D.Do(p, i, "sticker", nil)
+        D.Do(p, i, "sticker", "Paw:Shin"); D.Do(p, i, "peel"); out.peel = i.md.TOCStickerPlace == nil and i:getVisual():getDecal() == nil
+        local t = it("Prost_MedicalLegThigh_L"); D.Do(p, t, "sticker", "Paw:Thigh"); local n = it("Prost_MedicalLegAnkle_L"); n.md = t.md; D.Refresh(n); out.refit = n:getVisual():getDecal(); local m = it("Prost_MechLeg_L"); D.Do(p, m, "sticker", "Paw:Shin"); out.mech = m:getVisual():getDecal()
+        out.arm = #D.GetPlaces(it("Prost_BaseMed_L")); return out end''')(D)
+    miss = [n for n in r.names.values() if n not in dec]; ok("stickers en muslo y espinilla: todos tienen dibujo", not miss, "%d %s" % (len(set(r.names.values())), miss[:3]))
+    ok("elegir sitio, volver al encaje y sitio que no existe", (r.a, r.b, r.c) == ("TOCD_medicalLeg_L_Skull_Shin", "TOCD_medicalLeg_L_Skull", "TOCD_medicalLeg_L_Skull"), (r.a, r.b, r.c)); ok("valores raros rechazados", not r.hack); ok("quitar borra el sitio", r.peel)
+    ok("al pasar a un nivel sin ese sitio vuelve al encaje", r.refit == "TOCD_medicalLegAnkle_L_Paw", r.refit); ok("la mecánica y los brazos sólo en el encaje", r.mech == "TOCD_mechLeg_L_Paw" and r.arm == 0, r.mech)
     if server:
         L.execute("CMDTAB={}; Events.OnClientCommand={Add=function(f) CMDTAB[1]=f end}")
         g.instanceof = g.instanceof; S = req("TOC/ServerItemsCommands"); CM = req("TOC/CommonMethods")
@@ -93,7 +107,10 @@ for server in (False, True):
           out.name = it.md.TOCSigns[1].name; out.decal = it:getVisual():getDecal()
           S.Decorate(a, { itemId = it.id, kind = "wipe" }); out.steal = #D.GetSigns(it); SYNC = {}; S.Decorate(b, { itemId = it.id, kind = "wipe" }); out.own, out.sync = #D.GetSigns(it), #SYNC
           S.Decorate(b, nil); S.Decorate(b, { itemId = it.id, kind = {}, value = {} }); S.Decorate(b, { itemId = it.id, kind = "sign", value = {} }); return out end''')(D, S, CM)
-        ok("firmar la de otro: llega, avisa a los dos y queda el nombre real", r.ok == 1 and r.msg == 2 and r.name == "Ana Diaz" and r.decal == "TOCD_pegLeg_R_None_s"); ok("rechaza spam, lejos y sin bolígrafo", (r.spam, r.far, r.nopen) == (1, 1, 1), (r.spam, r.far, r.nopen))
+        r2 = L.eval(r'''function(LS) local out, b = {}, newPlayer("Caro"); local it = b:getInventory():AddItem("TOC.Prost_CyberLeg_L"); b:setWornItem(it:getBodyLocation(), it)
+          it.md.TOCSticker = "Skull"; it:getVisual():setDecal("TOCD_cyberArm_L_Skull"); MSG = {}; LS.SendDecals(b); out.n = #MSG; out.sent = MSG[1] and MSG[1][3].decal; out.now = it:getVisual():getDecal(); return out end''')(req("TOC/Plus/LookSync"))
+        ok("servidor: un sticker guardado con el nombre viejo se manda ya corregido", (r2.n, r2.sent, r2.now) == (1, "TOCD_cyberLeg_L_Skull", "TOCD_cyberLeg_L_Skull"), (r2.n, r2.sent, r2.now))
+        ok("firmar la de otro: llega, avisa a los dos y queda el nombre real", r.ok == 1 and r.msg == 3 and r.name == "Ana Diaz" and r.decal == "TOCD_pegLeg_R_None_s"); ok("rechaza spam, lejos y sin bolígrafo", (r.spam, r.far, r.nopen) == (1, 1, 1), (r.spam, r.far, r.nopen))
         ok("texto que no es texto: firma sola, sin error", r.num == 2 and r.again == 3, (r.num, r.again)); ok("nadie toca la prótesis de otro con Decorate", r.steal == 3 and r.own == 0 and r.sync == 1)
     # ---------- canibalismo
     ok("todos los miembros se comen y cocinan", all("CantEat" not in b and "IsCookable = true" in b and "OnEat = TOC_Cannibalism.OnEat" in b for n, b in ITEMS.items() if n != "StickerSheet"))

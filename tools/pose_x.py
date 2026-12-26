@@ -150,7 +150,8 @@ def posed_x(path, tex, W):
     for sk in m["skin"]:
         offsets[sk["bone"]] = list(sk["offset"])
         for vi, w in zip(sk["indices"], sk["weights"]): weights[vi].append((sk["bone"], w))
-    return {"v": skin(verts, weights, offsets, W), "f": faces, "uv": uv, "tex": tex}
+    v = skin(verts, weights, offsets, W); n = skin(verts + np.array(m["normals"], float) * 0.001, weights, offsets, W) - v
+    return {"v": v, "f": faces, "uv": uv, "tex": tex, "n": n}
 
 def export(name, meshes):
     from PIL import Image
@@ -160,7 +161,7 @@ def export(name, meshes):
         if not isinstance(tex, str):
             p = os.path.join(OUT, "%s_tex%d.png" % (name, i)); tex.save(p); tex = p
         out.append({"verts": np.asarray(m["v"], float).round(5).tolist(), "faces": np.asarray(m["f"], int).tolist(),
-                    "uvs": np.asarray(m["uv"], float).round(5).tolist(), "tex": tex, "alpha": bool(m.get("alpha"))})
+                    "uvs": np.asarray(m["uv"], float).round(5).tolist(), "tex": tex, "alpha": bool(m.get("alpha")), **({"normals": (np.asarray(m["n"], float) * 1000).round(3).tolist()} if "n" in m and "Prosthesis" in str(tex) else {})})
     json.dump(out, open(os.path.join(OUT, name + ".json"), "w")); print("scene", name, len(out), "mallas")
 
 if __name__ == "__main__":

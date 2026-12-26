@@ -48,9 +48,9 @@ def rewrite(path, faces):
     def rows(L, s): return ",\n".join(s(x) for x in L) + ";"
     tri = rows(F, lambda f: "3;%d,%d,%d;" % f)
     out = ["Mesh %s {" % a.group(1), "%d;" % len(V), rows(V, lambda v: "%s;%s;%s;" % tuple(num(c, 5) for c in v)), "%d;" % len(F), tri,
-           "MeshNormals {", "%d;" % len(V), rows(Nn, lambda v: "%s;%s;%s;" % tuple(num(c, 3) for c in v)), "%d;" % len(F), tri, "}",
+           "MeshNormals {", "%d;" % len(V), rows(Nn, lambda v: "%s;%s;%s;" % tuple(num(c, 2) for c in v)), "%d;" % len(F), tri, "}",
            "MeshMaterialList {", "1;", "%d;" % len(F), ",".join(["0"] * len(F)) + ";", "{ %s }" % mat, "}",
-           "MeshTextureCoords %s {" % tc, "%d;" % len(V), rows(UV, lambda v: "%s;%s;" % (num(v[0], 5), num(v[1], 5))), "}"]
+           "MeshTextureCoords %s {" % tc, "%d;" % len(V), rows(UV, lambda v: "%s;%s;" % (num(v[0], 4), num(v[1], 4))), "}"]
     skins = []
     for sk in m["skin"]:
         L = [(remap[int(i)], w) for i, w in zip(sk["indices"], sk["weights"]) if int(i) in remap]
@@ -59,7 +59,7 @@ def rewrite(path, faces):
         hd = re.search(r"XSkinMeshHeader *\{([^}]*)\}", old).group(1); mv, mf = re.findall(r"\d+", hd)[:2]
         out += ["XSkinMeshHeader {", "%s;" % mv, "%s;" % mf, "%d;" % len(skins), "}"]
         for b, L, off in skins:
-            out += ["SkinWeights {", '"%s";' % b, "%d;" % len(L), ",".join(str(i) for i, _ in L) + ";", ",".join(num(w, 4) for _, w in L) + ";", ",".join(num(x, 6) for x in off) + ";;", "}"]
+            out += ["SkinWeights {", '"%s";' % b, "%d;" % len(L), ",".join(str(i) for i, _ in L) + ";", ",".join(num(w, 3) for _, w in L) + ";", ",".join(num(x, 6) for x in off) + ";;", "}"]
     out.append("}")
     head = text[:a0]; head = head.replace("\n", "\n" + MARK + "\n", 1)
     new = head + "\n".join(out) + text[end:]

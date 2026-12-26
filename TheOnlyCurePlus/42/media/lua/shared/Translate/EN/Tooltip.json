@@ -21,5 +21,6 @@
     "Tooltip_TOC_NeedPen": "Needs a pen, pencil, marker or crayon",
     "Tooltip_TOC_NeedStickers": "Needs a sticker sheet",
     "Tooltip_TOC_StickerSheet": "Right click a prosthesis to put one on it.",
-    "Tooltip_TOC_BuildWorkbench": "A bench to assemble, take apart and paint prostheses."
+    "Tooltip_TOC_BuildWorkbench": "A bench to assemble, take apart and paint prostheses.",
+    "Tooltip_TOC_ShoeLook": "Only changes how it looks. Sandals, slippers and other open footwear always leave the foot in view."
 }

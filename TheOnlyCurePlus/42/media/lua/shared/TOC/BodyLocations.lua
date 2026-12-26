@@ -118,8 +118,13 @@ local legRef = hasLocation("Human", BLV.LONG_DRESS) and hasLocation("Human", BLV
 local armRef = hasLocation("Human", BLV.VEST_TEXTURE) and BLV.VEST_TEXTURE or nil
 for _, n in ipairs(LEG_NAMES) do table.insert(defs, {name = n, reference = legRef or BLV.FULL_TOP, before = false}) end
 if legRef then
-    table.insert(defs, {name = BLV.PANTS, reference = legRef, before = false})
-    moved[tostring(BLV.PANTS)] = true
+    -- 3.6.0: también los pantalones cortos: la máscara del muñón les borraba la pernera y el encaje atravesaba la tela
+    for _, loc in ipairs({ BLV.SHORTS_SHORT, BLV.SHORT_PANTS, BLV.PANTS }) do
+        if hasLocation("Human", loc) then
+            table.insert(defs, {name = loc, reference = legRef, before = false})
+            moved[tostring(loc)] = true
+        end
+    end
 end
 for _, n in ipairs(ARM_NAMES) do table.insert(defs, {name = n, reference = armRef or BLV.FULL_TOP, before = false}) end
 
@@ -134,7 +139,9 @@ pcall(function()
             print("TOC+ BodyLocations: " .. n .. " creada al final (no se encontró su referencia)")
         end
     end
-    if legRef and not hasLocation("Human", BLV.PANTS) then group:getOrCreateLocation(BLV.PANTS) end
+    for _, loc in ipairs({ BLV.SHORTS_SHORT, BLV.SHORT_PANTS, BLV.PANTS }) do
+        if moved[tostring(loc)] and not hasLocation("Human", loc) then group:getOrCreateLocation(loc) end
+    end
 end)
 
 for _, n in ipairs(names) do
@@ -196,8 +203,71 @@ local function ensureLocations(when)
     if not ok then print("TOC+ BodyLocations (" .. when .. "): " .. tostring(err)) end
 end
 
+---3.6.0: prendas PINTADAS que quedarían por encima del muñón (manga o pernera "fantasma" en el miembro que falta).
+---  1) en ubicaciones de pantalón (pantalones de fútbol del juego, mallas de otros mods): pasan a PANTS_SKINNY, que va debajo;
+---  2) ubicaciones propias de otros mods (siempre al final de la lista) cuyas prendas son todas pintadas: se bajan justo antes del muñón.
+---Mira el aspecto de cada prenda, no listas de mods. Mismo resultado en cliente y servidor.
+local COVERS_LIMB = { "arm", "leg", "sleeve", "jacket", "shirt", "trousers", "shorts", "hand", "foot", "shoes", "full", "sweater", "jumper" }
+local function coversLimb(script)
+    local types = script:getBloodClothingType()
+    for i = 0, (types and types:size() or 0) - 1 do
+        local t = string.lower(tostring(types:get(i)))
+        for _, k in ipairs(COVERS_LIMB) do if string.find(t, k, 1, true) and not string.find(t, "nosleeves", 1, true) then return true end end
+    end
+    return false
+end
+
+local function lowerPainted()
+    if not legRef then return end
+    local group = BodyLocations.getGroup("Human")
+    local first = group:getLocation(tocId("toc:Leg_L"))
+    if not first or not group:getLocation(BLV.PANTS_SKINNY) then return end
+    local trouser = { [tostring(BLV.PANTS)] = true, [tostring(BLV.SHORT_PANTS)] = true, [tostring(BLV.SHORTS_SHORT)] = true }
+    local own = {}                                                          -- ubicación de otro mod -> { loc, painted, limb }
+    local all = getScriptManager():getAllItems()
+    for i = 0, all:size() - 1 do
+        local script = all:get(i)
+        local loc = script:getBodyLocation()
+        local ci = loc and script:getClothingItemAsset()
+        if ci then
+            local key = tostring(loc)
+            local male, female = ci:getModel(false), ci:getModel(true)
+            local bases = ci:getBaseTextures()
+            local painted = (male == nil or male == "") and (female == nil or female == "") and bases ~= nil and bases:size() > 0
+            if trouser[key] then
+                if painted then script:setBodyLocation(BLV.PANTS_SKINNY) end
+            elseif not string.find(key, "^base:") and not string.find(key, "^toc:") and string.find(key, ":", 1, true) then
+                local o = own[key] or { loc = loc, painted = true, limb = false }
+                own[key] = o
+                if not painted then o.painted = false end
+                if painted and coversLimb(script) then o.limb = true end
+            end
+        end
+    end
+    -- en el orden que ya tenían entre ellas
+    local list = {}
+    for i = 0, group:size() - 1 do
+        local o = own[tostring(group:getLocationByIndex(i):getId())]
+        if o and o.painted and o.limb then list[#list + 1] = o.loc end
+    end
+    local legL = tocId("toc:Leg_L")
+    for _, loc in ipairs(list) do
+        local at = group:indexOf(legL)
+        if group:indexOf(loc) > at then group:moveLocationToIndex(loc, at) end
+    end
+end
+
+local function safeLower()
+    local ok, err = pcall(lowerPainted)
+    if not ok then print("TOC+ BodyLocations (ropa pintada): " .. tostring(err)) end
+end
+
 ensureLocations("carga")
 if Events then
+    if Events.OnGameBoot then Events.OnGameBoot.Add(safeLower) end
     if Events.OnGameBoot then Events.OnGameBoot.Add(function() ensureLocations("OnGameBoot") end) end
+    -- otra vez al entrar al mundo: tras recargar el Lua (unirse a un servidor, "Continuar") OnGameBoot llega antes de que el juego
+    -- termine de leer los XML de ropa y las prendas de mods aún no tienen aspecto. Repetirlo no cambia nada.
+    if Events.OnInitWorld then Events.OnInitWorld.Add(safeLower) end
     if Events.OnInitWorld then Events.OnInitWorld.Add(function() ensureLocations("OnInitWorld") end) end
 end

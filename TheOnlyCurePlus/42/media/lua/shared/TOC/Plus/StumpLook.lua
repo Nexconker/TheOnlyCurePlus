@@ -10,6 +10,8 @@
 -- Máscaras, modelos y tabla de prendas: tools/make_stump_look.py (ahí está explicado cómo compone el juego las texturas).
 local StaticData = require("TOC/StaticData")
 local Data = require("TOC/Plus/StumpLookData")
+local LegWear = require("TOC/Plus/LegWear")
+local LookSync = require("TOC/Plus/LookSync")
 ------------------
 
 local StumpLook = {}
@@ -61,6 +63,8 @@ function StumpLook.ParseXml(xml)
     local model = string.match(xml, "<m_MaleModel>%s*(.-)%s*</m_MaleModel>") or string.match(xml, "<m_FemaleModel>%s*(.-)%s*</m_FemaleModel>")
     -- una prenda de malla que no oculta el brazo del cuerpo deja el antebrazo al aire (chalecos, mangas remangadas)
     info.short = model ~= nil and model ~= "" and not hidesArm
+    -- 3.6.0: sin máscara de pantorrilla la prenda no llega al tobillo (piratas, bermudas)
+    info.legMask = string.find(xml, "<m_Masks>%s*[79]%s*</m_Masks>") ~= nil
     return info
 end
 
@@ -203,7 +207,13 @@ function StumpLook.Update(character)
         local v = item and item:getVisual()
         if v then visuals[#visuals + 1] = v end
     end
-    if StumpLook.ApplyTo(visuals) then character:resetModelNextFrame() end
+    local changed = StumpLook.ApplyTo(visuals)
+    local ok, legs = pcall(LegWear.Update, character, garment)              -- 3.6.0: aparte, para que un fallo aquí no toque los muñones
+    if not ok and not LegWear.warned then
+        LegWear.warned = true
+        print("[TOC+] LegWear: " .. tostring(legs))
+    end
+    if changed or (ok and legs) then character:resetModelNextFrame() end
 end
 
 ---Zombi: sus prendas son sólo aspectos (ItemVisuals)
@@ -215,7 +225,24 @@ function StumpLook.UpdateZombie(zombie)
     if StumpLook.ApplyTo(visuals) then zombie:resetModelNextFrame() end
 end
 
-if isServer() then return StumpLook end
+if Events.OnDeadBodySpawn then Events.OnDeadBodySpawn.Add(function(body) pcall(LegWear.ClearShells, body) end) end
+
+if isServer() then
+    -- 3.6.0: partidas guardadas con prendas pintadas en su sitio de antes
+    Events.EveryTenMinutes.Add(function()
+        local players = getOnlinePlayers()
+        for i = 0, (players and players:size() or 0) - 1 do
+            local player = players:get(i)
+            pcall(LegWear.FixPlaces, player)
+            pcall(LookSync.SendDecals, player)
+        end
+    end)
+    -- en un servidor OnDeadBodySpawn no se dispara: se limpia antes de que el cadáver copie el cuerpo
+    Events.OnCharacterDeath.Add(function(character)
+        if instanceof(character, "IsoPlayer") then pcall(LegWear.ClearShells, character) end
+    end)
+    return StumpLook
+end
 
 local function safe(character)
     local ok, err = pcall(StumpLook.Update, character)

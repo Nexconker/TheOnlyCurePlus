@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>Prosthesis\cyberLegThighHemS_R_M</m_MaleModel>
+    <m_FemaleModel>Prosthesis\cyberLegThighHemS_R_F</m_FemaleModel>
+    <m_GUID>b5b4cd2c-9676-51db-9e7f-349e0da62c01</m_GUID>
+    <m_Static>false</m_Static>
+    <m_AllowRandomHue>false</m_AllowRandomHue>
+    <m_AllowRandomTint>false</m_AllowRandomTint>
+    <m_DecalGroup>TOCProsthesis</m_DecalGroup>
+    <m_MasksFolder>none</m_MasksFolder>
+    <textureChoices>Prosthesis\cyberLeg</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_black</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_white</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_grey</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_red</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_orange</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_yellow</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_green</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_blue</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_purple</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_pink</textureChoices>
+    <textureChoices>Prosthesis\cyberLeg</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_black</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_white</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_grey</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_red</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_orange</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_yellow</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_green</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_blue</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_purple</textureChoices>
+    <textureChoices>Prosthesis\Paint\cyberLeg_pink</textureChoices>
+</clothingItem>

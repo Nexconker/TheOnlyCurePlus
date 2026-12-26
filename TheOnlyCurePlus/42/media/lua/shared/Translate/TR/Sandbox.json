@@ -57,5 +57,9 @@
     "Sandbox_TOC_RehabDays": "Rehabilitasyon (gün)",
     "Sandbox_TOC_RehabDays_tooltip": "Yeni bir protezin sakarlığı geçene kadar takılması gereken gün sayısı. Sağlık panelindeki egzersizler süreyi kısaltır. 0 = kapalı, protezler baştan itibaren tam çalışır.",
     "Sandbox_TOC_Cannibalism": "Kesilmiş uzuvları yeme",
-    "Sandbox_TOC_Cannibalism_tooltip": "Kesilmiş uzuvlar pişirilebilir, yenebilir veya insan etine parçalanabilir. Başta akıl sağlığını zorlar ve enfekte bir uzvun eti, özellikle çiğse, yiyen kişiyi enfekte edebilir."
+    "Sandbox_TOC_Cannibalism_tooltip": "Kesilmiş uzuvlar pişirilebilir, yenebilir veya insan etine parçalanabilir. Başta akıl sağlığını zorlar ve enfekte bir uzvun eti, özellikle çiğse, yiyen kişiyi enfekte edebilir.",
+    "Sandbox_TOC_CyberProstheses": "Sibernetik protezler",
+    "Sandbox_TOC_CyberProstheses_tooltip": "Sibernetik kollar, eller ve bacaklar üretilebilir. Gerçekçi bir 1993 ortamı için kapatın. Var olan parçalar çalışmaya devam eder.",
+    "Sandbox_TOC_ChainsawProsthesis": "Motorlu testere protezi",
+    "Sandbox_TOC_ChainsawProsthesis_tooltip": "Protez kola takılan motorlu testere üretilebilir. Gerçekçi bir 1993 ortamı için kapatın. Var olan parçalar çalışmaya devam eder."
 }

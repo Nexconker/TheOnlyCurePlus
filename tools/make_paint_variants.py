@@ -4,7 +4,7 @@ bandas pintables (carcasas, placas, madera); cuero, goma, juntas y acentos queda
 del original (arañazos, desgaste, líneas), así que la pintura se ve gastada igual que la pieza.
 El orden de PAINTS es el índice de textureChoices (0 = acabado original) que usa TOC/Plus/ProsthesisPaint.lua.
 Uso: TOC_MEDIA=...Dev python make_paint_variants.py"""
-import os
+import os, sys
 import numpy as np
 from PIL import Image
 
@@ -17,8 +17,8 @@ PAINTS = [("Black", (38, 38, 42)), ("White", (232, 232, 228)), ("Grey", (128, 13
 PAINTABLE = {"pegArm": [(0.30, 0.90)], "knifeArm": [(0.30, 0.60)], "hookArm": [(0.30, 0.60)],
              "normalArm": [(0.20, 0.86)], "medicalArm": [(0.20, 1.0)], "cyberArm": [(0.14, 0.46)],
              # piernas (2026-10-17, "quiero que las piernas se pinten también"): madera de la pata de palo, acero de la
-             # mecánica, polímero (encaje y carcasa) de la médica; la cyber comparte cyberArm
-             "pegLeg": [(0.30, 0.91)], "mechLeg": [(0.20, 0.86)], "medicalLeg": [(0.0, 0.20)]}
+             # mecánica, polímero (encaje y carcasa) de la médica; la cyber tiene cyberLeg desde la 3.6.0
+             "pegLeg": [(64/256, 160/256)], "mechLeg": [(64/256, 128/256)], "medicalLeg": [(0, 64/256), (64/256, 160/256)], "cyberLeg": [(72/512, 236/512)]}      # piernas 3.6.0: franjas de lowpoly_kit.py
 
 def tint(region, rgb):
     a = region.astype(float)
@@ -34,6 +34,7 @@ def main():
     src_dir = os.path.join(MOD, "textures", "Prosthesis"); out_dir = os.path.join(src_dir, "Paint")
     os.makedirs(out_dir, exist_ok=True)
     for atlas, bands in PAINTABLE.items():
+        if sys.argv[1:] and atlas not in sys.argv[1:]: continue      # python make_paint_variants.py pegLeg mechLeg ...
         im = np.array(Image.open(os.path.join(src_dir, atlas + ".png")).convert("RGBA"))
         H = im.shape[0]
         for name, rgb in PAINTS:

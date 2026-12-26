@@ -1,7 +1,7 @@
 """Ejecuta el BodyLocations.lua del mod con lupa sobre una imitación de la API del juego y la lista real de ubicaciones vanilla: imprime el orden alrededor de las ubicaciones TOC y las relaciones alt. Uso: python test_bodylocations.py"""
-import re, lupa
+import re, os, lupa
 V = r"D:\SteamLibrary\steamapps\common\ProjectZomboid\media\lua\shared\NPCs\BodyLocations.lua"
-MODF = r"C:\Users\nexco\Zomboid\mods\TheOnlyCurePlus\42\media\lua\shared\TOC\BodyLocations.lua"
+MODF = os.environ.get("TOC_MEDIA", r"C:\Users\nexco\Zomboid\mods\TheOnlyCurePlus\42\media") + r"\lua\shared\TOC\BodyLocations.lua"
 order = [m.group(1) for m in (re.match(r"\s*group:getOrCreateLocation\(ItemBodyLocation\.(\w+)\)", l) for l in open(V, encoding="utf-8", errors="ignore")) if m]
 L = lupa.LuaRuntime(unpack_returned_tuples=True)
 L.execute(r'''

@@ -80,7 +80,7 @@ def p_cover(c, y):
     c.setFillColor(BONE); c.setFont("Title", 42); c.drawString(M + 48, PH - 180, "FIELD SURGERY")
     c.setFillColor(RED); c.rect(M, PH - 196, 360, 4, fill=1, stroke=0)
     c.setFillColor(GOLD); c.setFont("Title", 30); c.drawString(M, PH - 236, "PLAYER GUIDE")
-    c.setFillColor(GREY); c.setFont("Body", 12); c.drawString(M, PH - 256, "Version 3.5.0  ·  Project Zomboid Build 42  ·  Singleplayer and multiplayer")
+    c.setFillColor(GREY); c.setFont("Body", 12); c.drawString(M, PH - 256, "Version 3.6.0  ·  Project Zomboid Build 42  ·  Singleplayer and multiplayer")
     flow(c, [P("Everything you need to survive a bite, cut the limb off properly, heal, and get back on your feet "
                "(or onto a mechanical one). Every box, tab and line marked like " + link("this", "contents") +
                " is clickable. Use the bookmarks panel of your PDF reader to jump around.", "body")], M - 8, PH - 350, 340, 90)
@@ -464,6 +464,7 @@ def p_legs(c, y):
         "One prosthetic leg and one missing leg: you still need a crutch.",
         "Crutch: about 2 minutes of walking to get tired; crawling: about 40 seconds (sandbox <i>CrutchStaminaDrain</i>, "
         "<i>CrawlStaminaDrain</i>). Characters who start as amputees tire half as fast.",
+        "<b>Shoes</b> show on mechanical, medical and cyber feet. Right-click the leg to choose the shoe or the prosthetic foot.",
         "Leg amputee traits give you a crutch at the start. Recipe: " + link("Crutch", "recipes2") + "."], "small"),
         X0, y, w1, ybot=YB + 178)
     img_fit(c, card_path("card_crawl"), X0, YB, w1, 170)
@@ -506,7 +507,7 @@ def p_workbench(c, y):
         c.setFillColor(GREY); c.setFont("Body", 6.8); c.drawCentredString(x2 + 10 + i * sw + (sw - 4) / 2, y - 278, n)
     flow(c, bullets(["Only at the bench: <b>Paint</b> button. Needs a vanilla paint can of that colour (one use) and a <b>paintbrush</b>.",
                      "Bases, attachments (not the chainsaw) and every leg. <b>Scrape off the paint</b> to get the original finish back (no items needed).",
-                     "Anywhere: right-click a base or a leg > <b>Decorate</b> to <b>sign</b> it or put on one of 10 <b>stickers</b>. In multiplayer, right-click a player to sign theirs."], "small"),
+                     "Anywhere: right-click a base or a leg > <b>Decorate</b> to <b>sign</b> it or put on one of 10 <b>stickers</b> (peg, medical and cyber legs: also on the shin or thigh). In multiplayer, right-click a player to sign theirs."], "small"),
          x2, YB + 92, w2, y - 284 - YB - 92, pad=8)
     icon_strip(c, ["v:Paint_Black", "v:Paint_Grey", "v:Paint_Orange", "v:Paint_Yellow", "v:Paint_Pink", "v:Paintbrush"], x2 + 14, YB + 14, size=40, gap=14)
     c.setFillColor(GREY); c.setFont("Body", 8.4); c.drawString(x2 + 14, YB + 62, "Vanilla paint cans and a paintbrush: that is all you need.")
@@ -571,6 +572,7 @@ def p_options(c, y):
             ["Enable zombie amputations", "<b>off</b>", "Zombies lose the limb you hit hard"],
             ["Zombies that lose a leg crawl", "on", ""],
             ["Eat severed limbs", "on", "Cook, eat and butcher them. Infected meat can infect"],
+            ["Cybernetic / chainsaw prostheses", "on / on", "Off: they cannot be crafted. Existing pieces keep working"],
             ["Hide amputee traits", "off", ""]]
     x2 = X0 + w1 + 12
     col(c, [P("SANDBOX OPTIONS (page \"The Only Cure+\")", "h3"), table(rows, [170, 60, None])], x2, y, X1 - x2)
@@ -593,6 +595,7 @@ FAQ = [
     ("How do I paint a prosthesis?", "At the " + link("workbench", "workbench") + ": <b>Paint</b> button, with a vanilla paint can and a paintbrush."),
     ("I wear two prostheses of the same kind?", "Recipes give the left one; the second goes to the free side by itself (3.3.4)."),
     ("My prosthesis fell off!", "It broke from wear (condition 0). Repair it before it gets there: see " + link("repair", "arms2") + "."),
+    ("Can I wear shoes and trousers over a prosthetic leg?", "Yes. Shorts, long trousers and boots all work. The peg leg has no foot, so it shows no shoe."),
     ("Build 41?", "No. Build 42 only (42.20 or newer)."),
 ]
 def p_faq(c, y):

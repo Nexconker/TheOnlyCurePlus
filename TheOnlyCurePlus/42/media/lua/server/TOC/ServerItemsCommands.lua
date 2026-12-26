@@ -194,6 +194,14 @@ function ServerItemsCommands.SetPaint(playerObj, args)
     syncItemModData(playerObj, item)
 end
 
+---3.6.0: show the prosthetic foot or the shoe over it (own pieces only)
+function ServerItemsCommands.SetShowFoot(playerObj, args)
+    if not playerObj or type(args) ~= "table" or type(args.itemId) ~= "number" then return end
+    local item = playerObj:getInventory():getItemWithIDRecursiv(args.itemId)
+    if not item then return end
+    if require("TOC/Plus/ProsthesisPaint").SetShowFoot(playerObj, item, args.show == true) then syncItemModData(playerObj, item) end
+end
+
 ---3.5.0: stickers and signatures on one's own prosthesis (the client has already spent the sticker)
 function ServerItemsCommands.Decorate(playerObj, args)
     if not playerObj or type(args) ~= "table" or type(args.itemId) ~= "number" then return end

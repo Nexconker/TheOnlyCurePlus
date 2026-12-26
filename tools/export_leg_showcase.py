@@ -41,7 +41,7 @@ def export():
             for tier, _, _ in TIERS:
                 nm = "lg_%s_%s_%s" % (tier, lvl or "Calf", pose)
                 P.export(nm, [O.body(W, tex, SEXN), st, hair,
-                              P.posed_x(os.path.join(SRC, "models_X", "Prosthesis", "%s%s_R_%s.X" % (tier, lvl, "F" if FEMALE else "M")), os.path.join(MOD, "textures", "Prosthesis", TEXF.get(tier, tier) + ".png"), W)])
+                              P.posed_x(os.path.join(SRC, "models_X", "Prosthesis", "%s%s_R_%s.X" % (tier, lvl, "F" if FEMALE else "M")), os.path.join(SRC if _a and os.path.isdir(os.path.join(SRC, "textures", "Prosthesis")) else MOD, "textures", "Prosthesis", TEXF.get(tier, tier) + ".png"), W)])
                 jobs[nm] = [nm, 225 if pose == "rest" else 270, focus, 6.4, 6]
                 if pose == "rest": jobs["cl_" + nm] = [nm, 250, [focus[0], focus[1], focus[2] - 0.6], 3.8, 8]
     json.dump(jobs, open(os.path.join(OUTD, "tomb_jobs.json"), "w"), indent=0)

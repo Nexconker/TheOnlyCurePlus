@@ -53,7 +53,12 @@
     "ContextMenu_TOC_Sticker_Biohazard": "생물재해",
     "ContextMenu_TOC_Sticker_Bandage": "반창고",
     "ContextMenu_TOC_Sticker_EightBall": "8번 공",
+    "ContextMenu_TOC_Place_Socket": "소켓에",
+    "ContextMenu_TOC_Place_Thigh": "허벅지에",
+    "ContextMenu_TOC_Place_Shin": "정강이에",
     "ContextMenu_TOC_PeelSticker": "스티커 떼기",
     "ContextMenu_TOC_WipeSigns": "서명 지우기",
-    "ContextMenu_TOC_SignOther": "%2 님의 %1에 서명하기"
+    "ContextMenu_TOC_SignOther": "%2 님의 %1에 서명하기",
+    "ContextMenu_TOC_ShowFoot": "신발 착용 시: 의족 발 보이기",
+    "ContextMenu_TOC_ShowShoe": "신발 착용 시: 신발 보이기"
 }

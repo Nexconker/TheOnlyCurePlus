@@ -10,7 +10,7 @@ import build_assets as BA
 
 SRC = _args[0] if len(_args) > 0 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "blender")
 MOD = _args[1] if len(_args) > 1 else BA.MOD
-TEX = {"pegLeg": "Prosthesis/pegLeg", "mechLeg": "Prosthesis/mechLeg", "medicalLeg": "Prosthesis/medicalLeg", "cyberLeg": "Prosthesis/cyberArm",
+TEX = {"pegLeg": "Prosthesis/pegLeg", "mechLeg": "Prosthesis/mechLeg", "medicalLeg": "Prosthesis/medicalLeg", "cyberLeg": "Prosthesis/cyberLeg",
        "pegArm": "Prosthesis/pegArm", "hookArm": "Prosthesis/hookArm", "normalArm": "Prosthesis/normalArm", "medicalArm": "Prosthesis/medicalArm",
        "chainsawArm": "Prosthesis/chainsawArm", "knifeArm": "Prosthesis/knifeArm",
        # 3.3 modular: bases y cabezales (atlas existentes)

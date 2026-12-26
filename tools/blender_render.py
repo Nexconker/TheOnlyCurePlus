@@ -18,7 +18,7 @@ except TypeError:
     try: scene.render.engine = "BLENDER_EEVEE"
     except TypeError: pass
 scene.render.film_transparent = True
-scene.render.resolution_x = SIZE; scene.render.resolution_y = SIZE; scene.render.resolution_percentage = 100
+scene.render.resolution_x = SIZE; scene.render.resolution_y = int(SIZE * float(os.environ.get("TOC_ASPECT", 1))); scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "PNG"; scene.render.image_settings.color_mode = "RGBA"
 try:
     scene.eevee.taa_render_samples = 64
@@ -37,6 +37,7 @@ def material(texpath, name, alpha=False):
     bsdf.inputs["Roughness"].default_value = 0.55
     if "metal" in texpath.lower() or "hook" in texpath.lower() or "normalArm" in texpath or "medical" in texpath.lower():
         bsdf.inputs["Metallic"].default_value = 0.35; bsdf.inputs["Roughness"].default_value = 0.4
+    if os.environ.get("TOC_FLAT"): bsdf.inputs["Metallic"].default_value = 0; bsdf.inputs["Roughness"].default_value = 0.8       # el juego no tiene brillos
     mat.blend_method = "OPAQUE" if hasattr(mat, "blend_method") else None
     if alpha:   # como el juego: el alfa de la textura recorta (máscaras del cuerpo, costura de los muñones)
         gt = nt.nodes.new("ShaderNodeMath"); gt.operation = "GREATER_THAN"; gt.inputs[1].default_value = 0.5
@@ -60,6 +61,7 @@ def add_mesh(entry, name, offset=(0, 0, 0), rotz=0.0):
     if not KEEP_WINDING:   # con culling (como el juego) se respeta el orden de vértices del archivo
         bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
     for p in me.polygons: p.use_smooth = True
+    if entry.get("normals"): me.normals_split_custom_set_from_vertices([Vector((n[0], -n[2], n[1])).normalized() for n in entry["normals"]])      # las del archivo, como el juego
     ob = bpy.data.objects.new(name, me); scene.collection.objects.link(ob)
     ob.location = Vector(offset); ob.rotation_euler = (0, 0, math.radians(rotz))
     ob.data.materials.append(material(entry["tex"], name + "_mat", entry.get("alpha", False)))

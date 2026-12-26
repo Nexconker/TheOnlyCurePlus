@@ -16,12 +16,12 @@ ICONS = {
     "BaseMed":      ("baseMed_L_M", "medicalArm", (22, 0, -40), 0.9, 1.6, 0),
     "HeadKnob":     ("headKnob_L_M", "pegArm", (10, 0, -40), 0.85, 1.3, 1),
     "HeadHook":     ("headHook_L_M", "hookArm", (10, 0, -40), 0.85, 1.3, 1),
-    "HeadMechHand": ("headMechHand_L_M", "normalArm", (10, 0, -40), 0.85, 1.3, 1),
-    "HeadMedHand":  ("headMedHand_L_M", "medicalArm", (10, 0, -40), 0.85, 1.6, 0),
+    "HeadMechHand": ("headMechHand_L_M", "normalArm", (75, 0, -40), 0.85, 1.3, 1),
+    "HeadMedHand":  ("headMedHand_L_M", "medicalArm", (75, 0, -40), 0.85, 1.6, 0),
     "HeadChainsaw": ("headChainsaw_R_M", "chainsawArm", (-20, 30, -45), 0.95, 1.3, 1),
     "HeadBayonet":  ("headBayonet_R_M", "knifeArm", (-20, 30, -45), 0.9, 1.25, 1),
     "BaseCyber":    ("baseCyber_L_M", "cyberArm", (22, 0, -40), 0.9, 1.3, 1),
-    "HeadCyberHand": ("headCyberHand_L_M", "cyberArm", (10, 0, -40), 0.85, 1.3, 1),
+    "HeadCyberHand": ("headCyberHand_L_M", "cyberArm", (75, 0, -40), 0.85, 1.3, 1),
 }
 res = []
 for name, (model, tex, r, fill, bright, thick) in ICONS.items():

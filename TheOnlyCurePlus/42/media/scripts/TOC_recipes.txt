@@ -159,6 +159,8 @@ module TOC
 	/* cabezal: motosierra estilo Ash (sólo derecho, pide base de metal; sale con el depósito vacío) */
 	craftRecipe Craft_Prosthetic_HeadChainsaw
 	{
+		OnTest = TOC_RecipeOptions.Chainsaw,
+		OnAddToMenu = TOC_RecipeOptions_Chainsaw,
 		timedAction = Welding,
 		Time = 360,
 		Tags = InHandCraft,
@@ -212,6 +214,8 @@ module TOC
 	/* gama cyber: base de placas blindadas con músculos de cable (tier 5) */
 	craftRecipe Craft_Prosthetic_BaseCyber
 	{
+		OnTest = TOC_RecipeOptions.Cyber,
+		OnAddToMenu = TOC_RecipeOptions_Cyber,
 		timedAction = Welding,
 		Time = 600,
 		Tags = InHandCraft,
@@ -242,6 +246,8 @@ module TOC
 	/* gama cyber: mano de dedos articulados por segmentos */
 	craftRecipe Craft_Prosthetic_HeadCyberHand
 	{
+		OnTest = TOC_RecipeOptions.Cyber,
+		OnAddToMenu = TOC_RecipeOptions_Cyber,
 		timedAction = MakingElectrical,
 		Time = 480,
 		Tags = InHandCraft,
@@ -269,6 +275,8 @@ module TOC
 	/* gama cyber: pierna blindada con actuadores en rodilla y tobillo (tier 5, no modular) */
 	craftRecipe Craft_Prosthetic_CyberLeg
 	{
+		OnTest = TOC_RecipeOptions.Cyber,
+		OnAddToMenu = TOC_RecipeOptions_Cyber,
 		timedAction = Welding,
 		Time = 660,
 		Tags = InHandCraft,

@@ -53,7 +53,12 @@
     "ContextMenu_TOC_Sticker_Biohazard": "Біологічна небезпека",
     "ContextMenu_TOC_Sticker_Bandage": "Пластир",
     "ContextMenu_TOC_Sticker_EightBall": "Куля-вісімка",
+    "ContextMenu_TOC_Place_Socket": "На гільзу",
+    "ContextMenu_TOC_Place_Thigh": "На стегно",
+    "ContextMenu_TOC_Place_Shin": "На гомілку",
     "ContextMenu_TOC_PeelSticker": "Зняти наліпку",
     "ContextMenu_TOC_WipeSigns": "Стерти підписи",
-    "ContextMenu_TOC_SignOther": "Підписати: %1 (%2)"
+    "ContextMenu_TOC_SignOther": "Підписати: %1 (%2)",
+    "ContextMenu_TOC_ShowFoot": "У взутті: показувати стопу протеза",
+    "ContextMenu_TOC_ShowShoe": "У взутті: показувати взуття"
 }

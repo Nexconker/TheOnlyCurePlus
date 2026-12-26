@@ -21,5 +21,6 @@
     "Tooltip_TOC_NeedPen": "펜, 연필, 마커 또는 크레용이 필요하다",
     "Tooltip_TOC_NeedStickers": "스티커 시트가 필요하다",
     "Tooltip_TOC_StickerSheet": "의수족을 우클릭하면 붙일 수 있다.",
-    "Tooltip_TOC_BuildWorkbench": "의수족을 조립, 분해하고 칠하는 작업대."
+    "Tooltip_TOC_BuildWorkbench": "의수족을 조립, 분해하고 칠하는 작업대.",
+    "Tooltip_TOC_ShoeLook": "겉모습만 바뀝니다. 샌들, 슬리퍼 등 앞이 트인 신발은 항상 발이 보입니다."
 }

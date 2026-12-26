@@ -13,7 +13,7 @@ SUBS = {1: (12, 13), 2: (14, 15)}; LEAVES = [i for i in range(16) if i not in SU
 def media(p):
     p = p.replace("\\", "/")
     if p.lower().startswith("media/"): p = p[6:]
-    for r in (MOD, PZ):
+    for r in (MOD, r"C:\Users\nexco\Zomboid\mods\TheOnlyCurePlus\42\media", PZ):      # MOD puede ser una carpeta de pruebas sin los XML
         if os.path.exists(os.path.join(r, p)): return os.path.join(r, p)
 _t = {}
 def tex(p):
@@ -40,6 +40,9 @@ def region(flags, folder):
 def over(dst, src, alpha):
     a = src[..., 3:] * alpha[..., None]
     out = dst.copy(); out[..., :3] = src[..., :3] * a + dst[..., :3] * (1 - a); out[..., 3:] = a + dst[..., 3:] * (1 - a); return out
+def mesh_path(path):
+    p = path.replace("\\", "/"); p = p if p.lower().startswith("media/") else "models_X/" + p
+    return next(media(p + e) for e in ("", ".X", ".x") if media(p + e) and os.path.isfile(media(p + e)))
 def mesh(path):
     p = path.replace("\\", "/"); p = p if p.lower().startswith("media/") else "models_X/" + p
     for e in ("", ".X", ".x"):
@@ -69,7 +72,7 @@ def compose(sex, items, skin=None, stump_tex=0, alt=()):
     b = BA.load_body(sex); out.insert(0, (b["verts"], np.array(b["faces"]), b["uvs"], ch)); return out
 def draw(meshes, view, crop, size=300):
     """z-buffer con recorte por alfa (como el juego). view: 'front'/'back'/'left'."""
-    R = {"front": np.diag([-1., 1, -1]), "back": np.eye(3), "left": np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]]), "left3": np.array([[-.75, 0, -.66], [0, 1, 0], [.66, 0, -.75]])}[view]
+    R = {"front": np.diag([-1., 1, -1]), "back": np.eye(3), "left": np.array([[0, 0, -1.], [0, 1, 0], [1, 0, 0]]), "left3": np.array([[-.75, 0, -.66], [0, 1, 0], [.66, 0, -.75]]), "right3": np.array([[-.75, 0, .66], [0, 1, 0], [-.66, 0, -.75]])}[view]
     img = np.full((size, size, 3), .32); zb = np.full((size, size), -1e9); cx, cy, w = crop; s = size / w
     L = np.array([-.35, .55, .76]); L /= np.linalg.norm(L)
     for v, f, uv, T in meshes:

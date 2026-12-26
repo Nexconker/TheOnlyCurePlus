@@ -21,5 +21,6 @@
     "Tooltip_TOC_NeedPen": "Potrzebny długopis, ołówek, marker lub kredka",
     "Tooltip_TOC_NeedStickers": "Potrzebny arkusz naklejek",
     "Tooltip_TOC_StickerSheet": "Kliknij protezę prawym przyciskiem, aby ją okleić.",
-    "Tooltip_TOC_BuildWorkbench": "Warsztat do składania, rozbierania i malowania protez."
+    "Tooltip_TOC_BuildWorkbench": "Warsztat do składania, rozbierania i malowania protez.",
+    "Tooltip_TOC_ShoeLook": "Zmienia tylko wygląd. Sandały, kapcie i inne odkryte obuwie zawsze odsłaniają stopę."
 }

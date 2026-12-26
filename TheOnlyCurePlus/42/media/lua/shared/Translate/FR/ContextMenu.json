@@ -53,7 +53,12 @@
     "ContextMenu_TOC_Sticker_Biohazard": "Risque biologique",
     "ContextMenu_TOC_Sticker_Bandage": "Pansement",
     "ContextMenu_TOC_Sticker_EightBall": "Boule numéro 8",
+    "ContextMenu_TOC_Place_Socket": "Sur l'emboîture",
+    "ContextMenu_TOC_Place_Thigh": "Sur la cuisse",
+    "ContextMenu_TOC_Place_Shin": "Sur le tibia",
     "ContextMenu_TOC_PeelSticker": "Décoller l'autocollant",
     "ContextMenu_TOC_WipeSigns": "Effacer les signatures",
-    "ContextMenu_TOC_SignOther": "Signer %1 de %2"
+    "ContextMenu_TOC_SignOther": "Signer %1 de %2",
+    "ContextMenu_TOC_ShowFoot": "Avec chaussures : montrer le pied de la prothèse",
+    "ContextMenu_TOC_ShowShoe": "Avec chaussures : montrer la chaussure"
 }

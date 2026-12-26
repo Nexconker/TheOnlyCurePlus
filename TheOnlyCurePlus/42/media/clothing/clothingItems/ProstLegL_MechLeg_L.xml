@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clothingItem>
+    <m_MaleModel>Prosthesis\mechLegHemL_L_M</m_MaleModel>
+    <m_FemaleModel>Prosthesis\mechLegHemL_L_F</m_FemaleModel>
+    <m_GUID>580a9440-77aa-5a76-a0cb-301c27aff97c</m_GUID>
+    <m_Static>false</m_Static>
+    <m_AllowRandomHue>false</m_AllowRandomHue>
+    <m_AllowRandomTint>false</m_AllowRandomTint>
+    <m_DecalGroup>TOCProsthesis</m_DecalGroup>
+    <m_MasksFolder>none</m_MasksFolder>
+    <textureChoices>Prosthesis\mechLeg</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_black</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_white</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_grey</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_red</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_orange</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_yellow</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_green</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_blue</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_purple</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_pink</textureChoices>
+    <textureChoices>Prosthesis\mechLeg</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_black</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_white</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_grey</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_red</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_orange</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_yellow</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_green</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_blue</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_purple</textureChoices>
+    <textureChoices>Prosthesis\Paint\mechLeg_pink</textureChoices>
+</clothingItem>
